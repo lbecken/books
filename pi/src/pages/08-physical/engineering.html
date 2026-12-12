@@ -1,0 +1,94 @@
+<!-- Part 8.8 · Engineering with π. Maths 03 §P9 (Stokes; droplet speeds computed with η_air = 1.81e-5 Pa s). Gear and can figures
+     computed. -->
+<article class="page" id="engineering" data-spread-start data-toc="Engineering with π">
+  <div class="live">
+    <div class="kicker">Engineering</div>
+    <h1>Engineering with π</h1>
+    <p class="standfirst" style="max-width:165mm">Engineers use π every day: to gear a bicycle, calibrate a speedometer, size a pipe, design a can or work out how fast a droplet falls. <b>Wherever there is a wheel, a tube or a ball, π is part of the calculation.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p8-bicycle.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Gears.</b> With 48 teeth at the pedals and 16 on the back wheel, one turn of the pedals turns the wheel 48 ÷ 16 = 3 times.</p>
+      </div>
+      <div class="c6">
+        <h3>How far per pedal turn?</h3>
+        <p>Each turn of a wheel 0.67&nbsp;m across moves the bike one circumference, π × 0.67 = 2.10&nbsp;m. In the gear shown, one turn of the pedals moves it 3 × 2.10 = 6.3&nbsp;m. Cyclists choosing gears are really choosing a multiple of π.</p>
+        <h3>Speedometers</h3>
+        <p>A car's speedometer counts how fast the wheels turn and multiplies by the tyre's circumference. At 100&nbsp;km/h a wheel 0.65&nbsp;m across turns about 816 times a minute. Fit bigger wheels without recalibrating, and the speedometer reads too low.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <h3>Pipes</h3>
+        <p>The water a pipe can carry depends on its cross-section, π<i>r</i>². Double the diameter and the area goes up four times, which is why a mains water pipe is only a few times wider than a garden hose yet carries far more.</p>
+      </div>
+      <div class="c6 box try">
+        <div class="box-head">Try it: gears on your bike</div>
+        <p style="margin:0">Count the teeth on your front and back gears and measure your wheel. Work out how far one pedal turn takes you in your lowest and highest gears. How many pedal turns to cover a kilometre?</p>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">Wheels in numbers</h3>
+      <table class="data">
+        <thead><tr><th>Wheel</th><th class="num">Diameter</th><th class="num">Distance per turn, π<i>d</i></th><th class="num">Turns per kilometre</th></tr></thead>
+        <tbody>
+          <tr><td>skateboard</td><td class="num">54 mm</td><td class="num">17 cm</td><td class="num">5,895</td></tr>
+          <tr><td>car</td><td class="num">0.65 m</td><td class="num">2.04 m</td><td class="num">490</td></tr>
+          <tr class="hl"><td>racing bicycle</td><td class="num">0.67 m</td><td class="num">2.10 m</td><td class="num">475</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">Computed. Real tyres squash a little under load, so the true distance per turn is slightly less.</p>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="engineering-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c6">
+        <h2>The best can</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p8-can.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">Metal needed for a 330&nbsp;ml cylinder of different radii. The least metal is used when the height equals the width. Real drinks cans are taller and thinner, because they must be easy to hold, stack and open.</p>
+      </div>
+      <div class="c6 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span></span></div>
+        <h3>Minimising the metal <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>For volume \(V = \pi r^2 h\), the surface is \(A = 2\pi r^2 + 2\pi r h = 2\pi r^2 + \frac{2V}{r}\). Setting \(\frac{\mathrm{d}A}{\mathrm{d}r} = 4\pi r - \frac{2V}{r^2} = 0\) gives \(V = 2\pi r^3\), so \(h = 2r\): height equals width. For 330&nbsp;ml, \(r = 3.74\)&nbsp;cm.</p>
+        <h3 style="margin-top:2mm">Terminal speed <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p style="margin:0">A small sphere moving slowly through a fluid of viscosity \(\eta\) feels a drag \(F = 6\pi\eta r v\) (Stokes, 1851). It stops speeding up when drag balances weight, at \(v = \frac{2\rho g r^2}{9\eta}\).</p>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">Why clouds float</h3>
+      <table class="data">
+        <thead><tr><th>Water droplet radius</th><th class="num">Falling speed in air</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>0.001 mm</td><td class="num">0.12 mm/s</td><td>haze</td></tr>
+          <tr class="hl"><td>0.01 mm</td><td class="num">1.2 cm/s</td><td>a cloud droplet</td></tr>
+          <tr><td>0.1 mm</td><td class="num">about 1 m/s</td><td>drizzle (Stokes's law starts to fail)</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">From Stokes's law (computed). Cloud droplets fall about a centimetre a second, so gentle rising air easily holds them up.</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c7 box maths">
+        <div class="box-head"><span>The farmer's fence</span><span class="badges"><span class="lvl gcse">GCSE</span></span></div>
+        <p style="margin:0">With 100&nbsp;m of fencing, a square pen has sides of 25&nbsp;m and an area of 625&nbsp;m². Bend the same fence into a circle: 2π<i>r</i> = 100, so <i>r</i> = 15.9&nbsp;m and the area is π<i>r</i>² = 100²⁄4π ≈ 796&nbsp;m², 27% more. Of all shapes with the same perimeter, the circle encloses the most area. That is why tanks, pipes and silos are round.</p>
+      </div>
+      <div class="c5 stat"><div class="num">27% more</div><div class="txt">area inside a circular fence than a square one of the same length: 4⁄π times as much.</div></div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6 box" style="background:var(--cream)">
+        <h3>Millikan's oil drops</h3>
+        <p class="small" style="margin:0">Between 1909 and 1913 Robert Millikan measured the charge of a single electron by watching tiny oil drops float in an electric field. He worked out each drop's size from how fast it fell, using Stokes's 6π, and won the 1923 Nobel Prize in Physics.</p>
+      </div>
+      <div class="c6 fact">Why are manhole covers round? A circular lid cannot fall through its own hole, whichever way it is turned, while a square lid can drop through along its diagonal.</div>
+    </div>
+  </div>
+</article>

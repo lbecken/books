@@ -1,0 +1,88 @@
+<!-- Part 8.7 · Heat and light. Maths 03 §P8 (σ exact since 2019). Sun: L = 3.828e26 W, R = 6.957e8 m (IAU nominal) → 5,772 K;
+     Earth's equilibrium temperature with albedo 0.3 computed. SDO image NASA, public domain. -->
+<article class="page" id="heat-light" data-spread-start data-toc="Heat and light">
+  <div class="live">
+    <div class="kicker">Thermal physics</div>
+    <h1>Heat and light</h1>
+    <p class="standfirst" style="max-width:165mm">Everything warm glows. A hotplate glows red, a light bulb filament yellow-white, and the Sun shines with the light of a surface at nearly 6,000 degrees. <b>The law that links the glow to the temperature contains π to the fifth power.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="photo" style="height:78mm;background:#000"><img src="@img/sun-sdo.jpg" alt="The Sun in ultraviolet light" style="object-fit:contain"></figure>
+        <p class="cap" style="margin-top:1.4mm"><b>The Sun</b>, photographed in ultraviolet light by NASA's Solar Dynamics Observatory in 2010. NASA/SDO, public domain.</p>
+      </div>
+      <div class="c6">
+        <h3>The Stefan–Boltzmann law</h3>
+        <p>In 1879 Josef Stefan found from experiments that a hot object radiates power in proportion to the fourth power of its temperature, and in 1884 Ludwig Boltzmann explained why. Double the temperature and the glow is 16 times stronger. Each square metre of a perfect radiator gives out σ<i>T</i>⁴ watts.</p>
+        <div style="margin:2mm 0">\[ \sigma = \frac{2\pi^5 k^4}{15\,c^2 h^3} = 5.670 \times 10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}} \]</div>
+        <p class="small" style="margin:0">Since 2019, when <i>k</i>, <i>c</i> and <i>h</i> were fixed exactly, σ has been an exact number too.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <h3>Weighing the Sun's heat</h3>
+        <p>The Sun gives out 3.83 × 10<sup>26</sup> watts from a surface of area 4π<i>R</i>², with <i>R</i> = 696,000&nbsp;km. Dividing by σ and taking the fourth root gives the temperature of its surface: about <b>5,772&nbsp;K</b>, or 5,500&nbsp;°C. Two π's are at work: one in the sphere, five in σ.</p>
+      </div>
+      <div class="c6 stat"><div class="num">5,772 K</div><div class="txt">The temperature of the Sun's visible surface, worked out from its brightness, its size and the Stefan–Boltzmann law.</div></div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;grid-template-columns:repeat(4,1fr);column-gap:5mm" data-keep-gap>
+      <div class="stat"><div class="num">×16</div><div class="txt">more glow when the temperature doubles, because of the <i>T</i>⁴</div></div>
+      <div class="stat"><div class="num">306</div><div class="txt">is π⁵, the heart of the Stefan–Boltzmann constant</div></div>
+      <div class="stat"><div class="num">1,361 W</div><div class="txt">of sunlight on each square metre above the atmosphere</div></div>
+      <div class="stat"><div class="num">255 K</div><div class="txt">the Earth's temperature without its atmosphere's blanket</div></div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="heat-light-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c6">
+        <h2>Colours of heat</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p8-blackbody.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">How brightly a perfect radiator glows at each wavelength (computed from Planck's law). Hotter objects glow far more strongly and at shorter wavelengths: a 3,000&nbsp;K filament peaks in the infrared, the Sun near green, a 10,000&nbsp;K star in the ultraviolet.</p>
+      </div>
+      <div class="c6 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>The Sun's temperature <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>\(L = 4\pi R^2\,\sigma T^4\), so</p>
+        \[ T = \left(\frac{L}{4\pi R^2\sigma}\right)^{1/4} = \left(\frac{3.83\times10^{26}}{4\pi\,(6.96\times10^8)^2 \times 5.67\times10^{-8}}\right)^{1/4} \approx 5770\ \mathrm{K}. \]
+        <h3 style="margin-top:2mm">Five π's <span class="lvl uni" style="transform:scale(.85)">Beyond</span></h3>
+        <p style="margin:0">Counting the light waves that fit in a hot box gives a sphere in "frequency space", \(4\pi\nu^2\). Adding up Planck's energies gives \(\int_0^\infty \frac{x^3}{e^x - 1}\mathrm{d}x = \frac{\pi^4}{15}\), Euler's \(\sum \frac{1}{n^4}\) (<a class="ref" href="#basel"></a>) in disguise. One π plus four π's: π⁵.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c7 box" style="background:var(--cream)">
+        <h3>The Earth's temperature, and a factor of 4</h3>
+        <p class="small" style="margin:0">The Earth catches sunlight on a disc of area π<i>R</i>² but gives out heat from its whole sphere, 4π<i>R</i>². Balancing the two, with 30% of the sunlight reflected straight back, gives a temperature of about 255&nbsp;K, or −18&nbsp;°C. The real average is about 15&nbsp;°C: the difference of more than 30 degrees is the greenhouse effect of the atmosphere.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box maths">
+          <div class="box-head"><span>Planck's law</span><span class="badges"><span class="lvl uni">Beyond</span></span></div>
+          <p style="margin:0">The brightness at wavelength λ is \(\dfrac{2hc^2}{\lambda^5}\cdot\dfrac{1}{e^{hc/\lambda kT} - 1}\). Integrating over all wavelengths and directions gives σ<i>T</i>⁴.</p>
+        </div>
+        <div class="box try">
+          <div class="box-head">Try it: the colour of hot things</div>
+          <p style="margin:0">Look at the glowing element of a toaster or electric heater (without touching!). Why does it look red, while a halogen bulb looks almost white? Use the chart on this page.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <table class="data">
+        <thead><tr><th>Glowing object</th><th class="num">Temperature</th><th class="num">Peak wavelength</th></tr></thead>
+        <tbody>
+          <tr><td>you</td><td class="num">about 310 K</td><td class="num">9,300 nm (infrared)</td></tr>
+          <tr><td>a hotplate glowing red</td><td class="num">about 1,000 K</td><td class="num">2,900 nm</td></tr>
+          <tr><td>a light-bulb filament</td><td class="num">about 3,000 K</td><td class="num">970 nm</td></tr>
+          <tr class="hl"><td>the Sun's surface</td><td class="num">5,772 K</td><td class="num">500 nm (green)</td></tr>
+          <tr><td>a hot blue star</td><td class="num">10,000 K</td><td class="num">290 nm (ultraviolet)</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">Peak wavelengths from Wien's law, 2.898 × 10<sup>6</sup>&nbsp;nm&nbsp;K ÷ temperature (computed).</p>
+    </div>
+  </div>
+</article>

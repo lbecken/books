@@ -1,0 +1,84 @@
+<!-- Part 8.6 · Einstein's 8π. Maths 03 §P7. Schwarzschild radii computed (G = 6.67430e-11; M87* = 6.5e9 solar masses, EHT 2019).
+     EHT image CC BY 4.0. -->
+<article class="page" id="einstein" data-spread-start data-toc="Einstein's 8π">
+  <div class="live">
+    <div class="grid" style="column-gap:6mm">
+      <div class="c4">
+        <figure class="photo" style="height:78mm"><img src="@img/einstein.jpg" alt="Albert Einstein, 1947" style="object-position:50% 25%"></figure>
+        <p class="cap" style="margin-top:1.6mm"><b>Albert Einstein</b> (1879–1955), photographed by Orren Jack Turner in 1947. Library of Congress; public domain in the US.</p>
+      </div>
+      <div class="c8">
+        <div class="kicker">General relativity · 1915</div>
+        <h1>Einstein's 8π</h1>
+        <p class="standfirst">In 1915 Albert Einstein replaced Newton's force of gravity with something stranger: mass and energy bend space and time, and everything else follows the bends. <b>His equation for how much they bend has 8π in it.</b></p>
+        <div style="font-size:15pt;margin:4mm 0 2mm">\[ G_{\mu\nu} = \frac{8\pi G}{c^4}\,T_{\mu\nu} \]</div>
+        <p class="small">The left side describes the curvature of space-time, the right side the matter and energy in it. <i>G</i> is Newton's gravitational constant and <i>c</i> the speed of light.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p8-spacetime.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">The usual picture: a mass dents a stretchy sheet. It is only a cartoon, since space-time has four dimensions, but it shows the idea.</p>
+      </div>
+      <div class="c6">
+        <h3>Where 8π comes from</h3>
+        <p>Einstein's theory had to agree with Newton's wherever gravity is weak. Newton's gravity spreads over spheres, which brings in 4π (<a class="ref" href="#four-pi"></a>), and the geometry of space-time doubles it. So the 8π is the area of a sphere, twice over.</p>
+        <h3>A very stiff universe</h3>
+        <p>The number 8π<i>G</i>⁄<i>c</i>⁴ is about 2 × 10<sup>−43</sup>: astonishingly small. Space-time is so stiff that it takes a whole star to bend it noticeably.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2.4mm">A century of tests</h3>
+      <div class="timeline">
+        <div class="ev"><div class="yr">1915</div><div class="tx"><b>Einstein</b> publishes general relativity.</div></div>
+        <div class="ev"><div class="yr">1916</div><div class="tx"><b>Schwarzschild</b> finds the black-hole solution.</div></div>
+        <div class="ev"><div class="yr">1919</div><div class="tx">An <b>eclipse</b> shows starlight bent by the Sun.</div></div>
+        <div class="ev"><div class="yr">2015</div><div class="tx"><b>LIGO</b> detects gravitational waves.</div></div>
+        <div class="ev"><div class="yr">2019</div><div class="tx">First image of a <b>black hole</b>, M87*.</div></div>
+        <div class="ev"><div class="yr">2022</div><div class="tx">Image of <b>Sagittarius A*</b>, at our galaxy's centre.</div></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="einstein-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c6">
+        <figure class="photo" style="height:80mm;background:#000"><img src="@img/m87-eht.jpg" alt="The black hole in galaxy M87" style="object-fit:contain"></figure>
+        <p class="cap" style="margin-top:1.4mm"><b>The first picture of a black hole</b>, in the galaxy M87, published in April 2019 by the Event Horizon Telescope, a network of radio telescopes spread across the Earth. The dark centre is the shadow of a black hole about 6.5 billion times the mass of the Sun. EHT Collaboration, CC BY 4.0.</p>
+      </div>
+      <div class="c6">
+        <h3>Black holes</h3>
+        <p>In 1916 Karl Schwarzschild found the first exact solution of Einstein's equation. It describes a black hole: a region where gravity is so strong that not even light can escape. Its edge, the <b>event horizon</b>, is a sphere of radius <i>r</i> = 2<i>GM</i>⁄<i>c</i>², with area 4π<i>r</i>².</p>
+        <table class="data" style="margin-top:3mm">
+          <thead><tr><th>Squeeze into a black hole</th><th class="num">Horizon radius</th></tr></thead>
+          <tbody>
+            <tr><td>the Earth</td><td class="num">8.9 mm</td></tr>
+            <tr><td>the Sun</td><td class="num">3.0 km</td></tr>
+            <tr class="hl"><td>M87*</td><td class="num">about 130 au</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.4mm">Computed. The black hole in M87 is far wider than the orbit of Neptune.</p>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>The Schwarzschild radius <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>A rough argument: the escape speed from a sphere of mass \(M\) and radius \(r\) is \(\sqrt{2GM/r}\). Setting it equal to the speed of light gives \(r = \frac{2GM}{c^2}\), which happens to be exactly Schwarzschild's answer.</p>
+        <h3 style="margin-top:2mm">From 4π to 8π <span class="lvl uni" style="transform:scale(.85)">Beyond</span></h3>
+        <p style="margin:0">Newton's law in Gauss's form is \(\nabla^2\Phi = 4\pi G\rho\). In Einstein's theory weak gravity changes the time part of space-time by \(2\Phi/c^2\), and matching the two forces the constant \(\frac{8\pi G}{c^4}\).</p>
+      </div>
+      <div class="c5 stack">
+        <div class="fact">Satellite navigation must allow for Einstein: the clocks on GPS satellites run fast by about 38 millionths of a second a day compared with clocks on the ground. Ignore that, and positions would drift by kilometres a day.</div>
+        <div class="stat"><div class="num">1.75″</div><div class="txt">Einstein's prediction for how far the Sun bends starlight grazing its edge, 4<i>GM</i>⁄<i>c</i>²<i>R</i> radians: confirmed in 1919.</div></div>
+        <div class="box" style="background:var(--cream)">
+          <h3>Ripples in space-time</h3>
+          <p class="small" style="margin:0">Einstein's equation also predicts gravitational waves. They were detected for the first time on 14 September 2015 by the LIGO observatories in the USA: the ripples from two black holes merging 1.3 billion light-years away.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

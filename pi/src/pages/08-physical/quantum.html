@@ -1,0 +1,91 @@
+<!-- Part 8.5 · Quantum π. Maths 03 §P6, S3. Constants: SI 2019 exact h; CODATA 2022 electron mass. Orbital densities computed
+     for the book (hydrogen 1s, 2p, 3d). -->
+<article class="page" id="quantum" data-spread-start data-toc="Quantum π">
+  <div class="live">
+    <div class="kicker">Quantum physics</div>
+    <h1>Quantum π</h1>
+    <p class="standfirst" style="max-width:165mm">In the world of atoms, energy comes in tiny packets and particles behave like waves. <b>The key number of quantum physics, Planck's constant, is almost always used divided by 2π, and the shapes of atoms are built from waves going round in circles.</b></p>
+
+    <figure class="photo" style="height:62mm;margin-top:6mm;background:#0b1928"><img src="@img/hydrogen-orbitals.png" alt="Hydrogen orbitals 1s, 2p and 3d" style="object-fit:contain"></figure>
+    <p class="cap" style="margin-top:1.4mm"><b>Three states of the hydrogen atom</b>, computed for this book: 1s (left), 2p and 3d, each a slice through the atom. Brightness shows where the electron is most likely to be found. The panels are drawn at different scales: the 3d panel covers a region about five times wider than the 1s panel.</p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <h3>Planck's packets</h3>
+        <p>In 1900 Max Planck found that light can only carry energy in packets of size <i>E</i> = <i>hf</i>, where <i>f</i> is its frequency and <i>h</i> = 6.62607015 × 10<sup>−34</sup>&nbsp;J&nbsp;s. Since 2019 this number is exact by definition: it is used to define the kilogram. A single photon of green light carries just 4 × 10<sup>−19</sup> joules.</p>
+      </div>
+      <div class="c6">
+        <h3>"h-bar"</h3>
+        <p>Physicists prefer to count waves in radians rather than cycles, using ω = 2π<i>f</i> (<a class="ref" href="#sound"></a>). Then the energy is <i>E</i> = ħω, where ħ, "h-bar", is <i>h</i>⁄2π = 1.0546 × 10<sup>−34</sup>&nbsp;J&nbsp;s. Paul Dirac popularised the symbol in the 1920s and 30s, and it appears in almost every equation of quantum mechanics.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2.4mm">Quantum physics in six steps</h3>
+      <div class="timeline">
+        <div class="ev"><div class="yr">1900</div><div class="tx"><b>Planck</b>: energy comes in packets, <i>E</i> = <i>hf</i>.</div></div>
+        <div class="ev"><div class="yr">1905</div><div class="tx"><b>Einstein</b>: light is made of photons.</div></div>
+        <div class="ev"><div class="yr">1913</div><div class="tx"><b>Bohr</b>'s model of hydrogen.</div></div>
+        <div class="ev"><div class="yr">1925</div><div class="tx"><b>Heisenberg</b>'s quantum mechanics.</div></div>
+        <div class="ev"><div class="yr">1926</div><div class="tx"><b>Schrödinger</b>'s wave equation.</div></div>
+        <div class="ev"><div class="yr">1927</div><div class="tx">The <b>uncertainty principle</b>.</div></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="quantum-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c6">
+        <h2>The uncertainty principle</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p8-packets.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">A wave squeezed into a small space needs many different wavelengths to build it (top); a long, regular wave has a sharp wavelength but no definite position (bottom). For a particle, wavelength means momentum.</p>
+      </div>
+      <div class="c6 stack">
+        <div class="who" style="grid-template-columns:26mm 1fr">
+          <div class="portrait" style="width:26mm;height:26mm"><img src="@img/heisenberg.jpg" alt="" style="object-position:50% 18%"></div>
+          <div><div class="name">Werner Heisenberg</div><div class="dates">1901–1976 · Germany</div></div>
+          <div style="grid-column:1 / -1;margin-top:1.6mm">Stated the uncertainty principle in 1927. Photo by Max Löhrich, about 1933; Smithsonian Libraries, no known copyright restrictions.</div>
+        </div>
+        <div style="font-size:14pt;margin:2mm 0">\[ \Delta x\,\Delta p \ \ge\ \frac{\hbar}{2} = \frac{h}{4\pi} \]</div>
+        <p class="small" style="margin:0">The more precisely a particle's position <i>x</i> is fixed, the less precisely its momentum <i>p</i> can be, and the other way round. It is not clumsy measuring: it is how waves work.</p>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>An electron in an atom <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>Squeeze an electron (mass \(9.11 \times 10^{-31}\)&nbsp;kg) into \(\Delta x = 0.1\)&nbsp;nm, the size of an atom. Then \(\Delta p \ge \frac{\hbar}{2\Delta x} = 5.3 \times 10^{-25}\)&nbsp;kg&nbsp;m/s, so its speed is uncertain by at least \(\Delta v = \Delta p / m \approx 580\)&nbsp;km/s. Electrons in atoms are never still.</p>
+        <h3 style="margin-top:2mm">Where the 2π comes from <span class="lvl uni" style="transform:scale(.85)">Beyond</span></h3>
+        <p style="margin:0">Momentum is tied to the wavenumber, \(p = \hbar k = \frac{h}{\lambda}\), and a wave packet of width \(\Delta x\) needs a spread of wavenumbers \(\Delta k \ge \frac{1}{2\Delta x}\). That is Fourier analysis (<a class="ref" href="#fourier"></a>), with equality for a bell-curve-shaped packet (<a class="ref" href="#bell-curve"></a>).</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box" style="background:var(--cream)">
+          <h3>Bohr's circles</h3>
+          <p class="small" style="margin:0">In 1913 Niels Bohr pictured the electron in hydrogen going round in circles, allowed only when its angular momentum was a whole number times <i>h</i>⁄2π. The picture was too simple, but it gave the right energy levels: −13.6&nbsp;eV divided by 1, 4, 9, 16, …</p>
+        </div>
+        <div class="fact">Wallis's 1656 product for π turns up in a standard calculation of the hydrogen atom's energy levels (<a class="ref" href="#surprises"></a>).</div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">The energy ladder of hydrogen</h3>
+        <table class="data">
+          <thead><tr><th class="num">Level <i>n</i></th><th class="num">Energy</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td class="num">−13.6 eV</td></tr>
+            <tr><td class="num">2</td><td class="num">−3.40 eV</td></tr>
+            <tr class="hl"><td class="num">3</td><td class="num">−1.51 eV</td></tr>
+            <tr><td class="num">4</td><td class="num">−0.85 eV</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.4mm">A jump from level 3 to level 2 releases 1.89&nbsp;eV as a photon of red light, wavelength 656&nbsp;nm: the brightest line in the light of glowing hydrogen.</p>
+      </div>
+      <div class="c6 box try">
+        <div class="box-head">Try it: photons from LEDs</div>
+        <p style="margin:0">A photon of wavelength λ carries energy <i>E</i> = <i>hc</i>⁄λ. Work it out for a red LED (650&nbsp;nm), a green one (520&nbsp;nm) and a blue one (460&nbsp;nm), in joules and in electronvolts (1&nbsp;eV = 1.602 × 10<sup>−19</sup>&nbsp;J). You should get about 1.9, 2.4 and 2.7&nbsp;eV: that is roughly the voltage each LED needs to light up.</p>
+      </div>
+    </div>
+  </div>
+</article>
