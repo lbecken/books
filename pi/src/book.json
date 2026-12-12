@@ -129,7 +129,13 @@
       "num": 8,
       "id": "physical",
       "title": "π in the Physical World",
-      "files": []
+      "files": [
+        "08-physical/opener.html",
+        "08-physical/pendulums.html",
+        "08-physical/orbits.html",
+        "08-physical/sound.html",
+        "08-physical/four-pi.html"
+      ]
     },
     {
       "num": 9,

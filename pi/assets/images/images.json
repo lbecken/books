@@ -645,5 +645,193 @@
   "file": "mandelbrot-render.png",
   "credit": "The Mandelbrot set, computed for this book (src/diagrams/part7d.py)",
   "license": "Made for this book"
+ },
+ {
+  "id": "earth-apollo17",
+  "commons": "The Earth seen from Apollo 17.jpg",
+  "orig": [
+   3000,
+   3002
+  ],
+  "credit": "The Blue Marble: Earth from Apollo 17, 7 December 1972. NASA, public domain",
+  "license": "Public domain (NASA)",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg"
+ },
+ {
+  "id": "foucault-pantheon",
+  "commons": "Foucault pendulum at the Panthéon de Paris, 2012.jpg",
+  "orig": [
+   5184,
+   3456
+  ],
+  "credit": "Foucault's pendulum in the Panthéon, Paris. Photo: Marko Kudjerski, CC BY 2.0",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Foucault_pendulum_at_the_Panth%C3%A9on_de_Paris,_2012.jpg"
+ },
+ {
+  "id": "iss",
+  "commons": "International Space Station after undocking of STS-132.jpg",
+  "orig": [
+   3319,
+   2116
+  ],
+  "credit": "The International Space Station, photographed from Atlantis, 23 May 2010. NASA, public domain",
+  "license": "Public domain (NASA)",
+  "source": "https://commons.wikimedia.org/wiki/File:International_Space_Station_after_undocking_of_STS-132.jpg"
+ },
+ {
+  "id": "kepler-portrait",
+  "commons": "Johannes Kepler Uffizien.jpg",
+  "orig": [
+   2372,
+   2755
+  ],
+  "credit": "Unknown artist, Johannes Kepler, 17th century. Uffizi, Florence. Wikimedia Commons, public domain",
+  "license": "Public domain (PD-old-70; PD Mark; Commons notes a US tag is missing)",
+  "source": "https://commons.wikimedia.org/wiki/File:Johannes_Kepler_Uffizien.jpg"
+ },
+ {
+  "id": "ripples",
+  "commons": "2006-01-14 Surface waves.jpg",
+  "orig": [
+   1920,
+   1320
+  ],
+  "credit": "Circular surface waves on water. Photo: Roger McLassus, CC BY-SA 3.0",
+  "license": "CC BY-SA 3.0 / GFDL",
+  "source": "https://commons.wikimedia.org/wiki/File:2006-01-14_Surface_waves.jpg"
+ },
+ {
+  "id": "heisenberg",
+  "commons": "Werner Heisenberg - B&W Portrait by Max Löhrich, 1933 - SIL.jpg",
+  "orig": [
+   1364,
+   2128
+  ],
+  "credit": "Werner Heisenberg, c. 1933. Photo: Max Löhrich. Smithsonian Libraries",
+  "license": "'No known copyright restrictions' (Smithsonian Libraries, Flickr Commons). FLAG: not a formal licence",
+  "source": "https://commons.wikimedia.org/wiki/File:Werner_Heisenberg_-_B&W_Portrait_by_Max_L%C3%B6hrich,_1933_-_SIL.jpg"
+ },
+ {
+  "id": "einstein",
+  "commons": "Albert Einstein Head.jpg",
+  "orig": [
+   3250,
+   4333
+  ],
+  "credit": "Albert Einstein, 1947. Photo: Orren Jack Turner. Library of Congress. Wikimedia Commons, public domain (US)",
+  "license": "Public domain in the US (published 1947, copyright not renewed). FLAG: copyrighted in Germany and some other countries; Einstein's likeness is commercially licensed",
+  "source": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head.jpg"
+ },
+ {
+  "id": "soap-bubble",
+  "commons": "Reflection in a soap bubble edit.jpg",
+  "orig": [
+   2364,
+   1744
+  ],
+  "credit": "Reflection in a soap bubble. Photo: Brocken Inaglory, CC BY-SA 3.0",
+  "license": "CC BY-SA 3.0 / GFDL",
+  "source": "https://commons.wikimedia.org/wiki/File:Reflection_in_a_soap_bubble_edit.jpg"
+ },
+ {
+  "id": "raindrop",
+  "commons": "Water drop 001.jpg",
+  "orig": [
+   3714,
+   2475
+  ],
+  "credit": "Rebounding water drop. Photo: José Manuel Suárez, CC BY 2.0",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Water_drop_001.jpg"
+ },
+ {
+  "id": "tree-rings",
+  "commons": "Growth Rings tree rings 02.jpg",
+  "orig": [
+   8000,
+   6000
+  ],
+  "credit": "Tree growth rings. Photo: Vijayanrajapuram, CC BY-SA 4.0",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Growth_Rings_tree_rings_02.jpg"
+ },
+ {
+  "id": "iris",
+  "commons": "Iris - left eye of a girl.jpg",
+  "orig": [
+   1985,
+   1194
+  ],
+  "credit": "Human iris. Photo: Laitr Keiows, CC BY-SA 3.0",
+  "license": "CC BY-SA 3.0 / GFDL",
+  "source": "https://commons.wikimedia.org/wiki/File:Iris_-_left_eye_of_a_girl.jpg"
+ },
+ {
+  "id": "saturn",
+  "commons": "Saturn during Equinox.jpg",
+  "orig": [
+   4613,
+   2233
+  ],
+  "credit": "Saturn at equinox, Cassini, 2008 (PIA11141). NASA/JPL/Space Science Institute, public domain",
+  "license": "Public domain (NASA/JPL/Space Science Institute)",
+  "source": "https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg"
+ },
+ {
+  "id": "river-mamore",
+  "commons": "Changes in the Mamore River, Bolivia (3717 - lrg).jpg",
+  "orig": [
+   3032,
+   2001
+  ],
+  "credit": "Meanders of the Mamoré River, Bolivia, seen from the ISS, 2003. NASA, public domain",
+  "license": "Public domain (NASA/ISS, Earth Observatory)",
+  "source": "https://commons.wikimedia.org/wiki/File:Changes_in_the_Mamore_River,_Bolivia_(3717_-_lrg).jpg"
+ },
+ {
+  "id": "pyramid-giza",
+  "commons": "Great Pyramid of Giza May 2015.JPG",
+  "orig": [
+   6000,
+   4000
+  ],
+  "credit": "Great Pyramid of Giza. Photo: MusikAnimal, CC BY-SA 3.0",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza_May_2015.JPG"
+ },
+ {
+  "id": "sunflower",
+  "commons": "Sonnenblume fibonacci89 2496px.jpg",
+  "orig": [
+   2496,
+   2156
+  ],
+  "credit": "Sunflower with its 89 spirals marked. Photo: Josef Gräf, public domain",
+  "license": "Public domain (PD-self)",
+  "source": "https://commons.wikimedia.org/wiki/File:Sonnenblume_fibonacci89_2496px.jpg"
+ },
+ {
+  "id": "m87-eht",
+  "commons": "Black hole - Messier 87 crop max res.jpg",
+  "orig": null,
+  "credit": "The black hole at the centre of galaxy M87, imaged by the Event Horizon Telescope (2019). EHT Collaboration, CC BY 4.0",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg"
+ },
+ {
+  "id": "sun-sdo",
+  "commons": "The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819.jpg",
+  "orig": null,
+  "credit": "The Sun in ultraviolet light, NASA Solar Dynamics Observatory (2010). NASA/SDO, public domain",
+  "license": "Public domain (NASA)",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg"
+ },
+ {
+  "id": "hydrogen-orbitals",
+  "local": true,
+  "file": "hydrogen-orbitals.png",
+  "credit": "Hydrogen orbitals 1s, 2p and 3d, computed for this book (src/diagrams/part8.py)",
+  "license": "Made for this book"
  }
 ]

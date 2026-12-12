@@ -1,0 +1,96 @@
+<!-- Part 8.2 · Orbits. Maths 03 §P2–P3 (values computed with GM_Earth = 3.986004418e14, GM_Sun from JPL). Planet data: standard
+     semi-major axes and sidereal periods. -->
+<article class="page" id="orbits" data-spread-start data-toc="Going round: orbits">
+  <div class="live">
+    <div class="kicker">Gravity and circular motion</div>
+    <h1>Going round: orbits</h1>
+    <p class="standfirst" style="max-width:165mm">The Moon, the planets and thousands of satellites are falling all the time, but they are moving sideways so fast that they keep missing. <b>Every orbit has a 2π in it, because one lap is one full turn.</b></p>
+
+    <figure class="photo" style="height:72mm;margin-top:6mm"><img src="@img/iss.jpg" alt="The International Space Station" style="object-position:50% 50%"></figure>
+    <p class="cap" style="margin-top:1.4mm"><b>The International Space Station</b>, photographed from the Space Shuttle Atlantis on 23 May 2010. It orbits about 400&nbsp;km up and goes once round the Earth in about 92 minutes, at 7.7&nbsp;km every second. NASA, public domain.</p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <h3>Falling round the Earth</h3>
+        <p>Newton imagined a cannon on a mountain top. Fire a ball faster and faster and it lands further and further away, until the Earth curves away beneath it as fast as it falls. Then it never lands: it is in orbit. For the Space Station that takes about 7.7&nbsp;km/s, and a lap of 2π × 6,790&nbsp;km takes about 92 minutes.</p>
+      </div>
+      <div class="c6">
+        <h3>Kepler's third law</h3>
+        <p>In 1619 Johannes Kepler found that the square of a planet's year is proportional to the cube of its distance from the Sun. Seventy years later Newton showed why, and the constant turned out to contain 4π²: one lap is 2π radians, and the law squares it.</p>
+        <div style="margin:1mm 0">\[ T^2 = \frac{4\pi^2}{GM}\,a^3 \]</div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6 who" style="grid-template-columns:24mm 1fr">
+        <div class="portrait" style="width:24mm;height:24mm"><img src="@img/kepler-portrait.jpg" alt="" style="object-position:50% 25%"></div>
+        <div><div class="name">Johannes Kepler</div><div class="dates">1571–1630 · Germany</div></div>
+        <div style="grid-column:1 / -1;margin-top:1.6mm">Worked for years on Tycho Brahe's observations to find his three laws of planetary motion. Portrait, 17th century, Uffizi Gallery; public domain.</div>
+      </div>
+      <div class="c6 fact">Kepler's first law says orbits are ellipses (<a class="ref" href="#ellipse"></a>). For a nearly circular orbit like the Earth's, the circle formulas on these pages are accurate to a fraction of a per cent.</div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="orbits-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c6">
+        <h2>All eight planets on one line</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p8-kepler.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">Orbit time against distance from the Sun, both on log scales. The planets lie on a straight line of slope 3⁄2: <i>T</i>² is proportional to <i>a</i>³.</p>
+      </div>
+      <div class="c6">
+        <h2>Speed and pull</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p8-circular.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">An orbiting body moves along the circle while gravity pulls it towards the centre. The speed is one circumference, 2π<i>r</i>, per lap.</p>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span></span></div>
+        <h3>Deriving Kepler's law <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>A body moving round a circle of radius \(a\) in time \(T\) has angular speed \(\omega = \frac{2\pi}{T}\) and needs a pull towards the centre of \(m\omega^2 a\). Gravity supplies it:</p>
+        \[ \frac{GMm}{a^2} = m\left(\frac{2\pi}{T}\right)^2 a \quad\Longrightarrow\quad T^2 = \frac{4\pi^2 a^3}{GM}. \]
+        <p style="margin:0">For the Earth round the Sun this gives 365.26 days. The real year, 365.256 days, differs only because the Earth's own mass and its slightly oval orbit were ignored.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="stat"><div class="num">29.8 km/s</div><div class="txt">your speed round the Sun right now: 2π × 150 million km every year, over 107,000 km/h.</div></div>
+        <div class="box try">
+          <div class="box-head">Try it: a geostationary orbit</div>
+          <p style="margin:0">TV satellites go round once a day, so they seem to hang still in the sky. Put <i>T</i> = 86,164&nbsp;s and <i>GM</i> = 3.986 × 10<sup>14</sup> into <i>a</i>³ = <i>GMT</i>²⁄4π². You should find <i>a</i> ≈ 42,164&nbsp;km from the Earth's centre, about 35,800&nbsp;km up.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <table class="data">
+        <thead><tr><th>Orbit</th><th class="num">Radius</th><th class="num">Time for one lap</th><th class="num">Speed</th></tr></thead>
+        <tbody>
+          <tr><td>Space Station</td><td class="num">about 6,790 km</td><td class="num">92 minutes</td><td class="num">7.7 km/s</td></tr>
+          <tr><td>geostationary satellite</td><td class="num">42,164 km</td><td class="num">23 h 56 min</td><td class="num">3.1 km/s</td></tr>
+          <tr><td>the Moon</td><td class="num">384,400 km</td><td class="num">27.3 days</td><td class="num">1.0 km/s</td></tr>
+          <tr class="hl"><td>the Earth round the Sun</td><td class="num">149.6 million km</td><td class="num">365.26 days</td><td class="num">29.8 km/s</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">Computed from Kepler's third law with the measured masses of the Earth and the Sun.</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6 box myth">
+        <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict myth">Myth</span></div>
+        <p style="margin:0"><b>"Astronauts float because there is no gravity in space."</b> At the Space Station's height gravity is still 89% as strong as on the ground. Astronauts float because they and the station are falling round the Earth together.</p>
+      </div>
+      <div class="c6">
+        <table class="data">
+          <thead><tr><th>Height above the ground</th><th class="num">Gravity</th></tr></thead>
+          <tbody>
+            <tr><td>ground level</td><td class="num">100%</td></tr>
+            <tr class="hl"><td>Space Station, 400 km</td><td class="num">89%</td></tr>
+            <tr><td>geostationary, 35,800 km</td><td class="num">2.3%</td></tr>
+            <tr><td>the Moon's distance</td><td class="num">0.03%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</article>

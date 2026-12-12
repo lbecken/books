@@ -1,0 +1,89 @@
+<!-- Part 8.4 · The 4π of space. Maths 03 §P5 (CODATA 2022; SI 2019). Solar constant computed from L = 3.828e26 W (IAU nominal)
+     and 1 au. -->
+<article class="page" id="four-pi" data-spread-start data-toc="The 4π of space">
+  <div class="live">
+    <div class="kicker">Fields and forces</div>
+    <h1>The 4π of space</h1>
+    <p class="standfirst" style="max-width:165mm">Light from a bulb, sound from a speaker, the pull of gravity and the push of an electric charge all spread out evenly in every direction. <b>Whatever spreads out over a sphere is shared over its surface, 4π<i>r</i>², and that is where the famous inverse-square laws, and their 4π, come from.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p8-spreading.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>The inverse-square law.</b> The same light crosses a sphere of radius 1&nbsp;m, 2&nbsp;m and 3&nbsp;m. Twice as far away, it is shared over four times the area, so each square metre gets a quarter as much.</p>
+      </div>
+      <div class="c6">
+        <h3>Sharing out the Sun</h3>
+        <p>The Sun gives out 3.83 × 10<sup>26</sup> watts. By the time that power reaches the Earth's distance, 150 million km, it is spread over a sphere of area 4π × (1.5 × 10<sup>11</sup>)² square metres. Each square metre facing the Sun gets about 1,361 watts: the <b>solar constant</b>, which drives our weather and climate.</p>
+        <h3>Gravity and electricity</h3>
+        <p>Newton's gravity and Coulomb's law for electric charges both weaken as 1⁄<i>r</i>² for the same reason. In the SI units used in science, Coulomb's law is written with the sphere's area in full view:</p>
+        <div style="margin:1mm 0">\[ F = \frac{1}{4\pi\varepsilon_0}\,\frac{q_1 q_2}{r^2}. \]</div>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <table class="data">
+        <thead><tr><th>Planet</th><th class="num">Distance from the Sun</th><th class="num">Sunlight per square metre</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td>Earth</td><td class="num">1 au</td><td class="num">1,361 W</td></tr>
+          <tr><td>Mars</td><td class="num">1.52 au</td><td class="num">586 W</td></tr>
+          <tr><td>Jupiter</td><td class="num">5.20 au</td><td class="num">50 W</td></tr>
+          <tr><td>Neptune</td><td class="num">30.1 au</td><td class="num">1.5 W</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">The Sun's power divided by 4π<i>r</i>² (computed). Solar panels on a spacecraft at Jupiter receive about one twenty-seventh of what they would at the Earth.</p>
+    </div>
+
+    <div class="box" style="margin-top:6mm;background:var(--cream)">
+      <h3>What if space were flat?</h3>
+      <p class="small" style="margin:0">The square in "inverse square" comes from living in three dimensions. In an imaginary two-dimensional world, light from a lamp would spread round a circle of length 2π<i>r</i>, and it would fade only as 1⁄<i>r</i>. The power of <i>r</i> in a law of nature tells you how many dimensions space has, and the π tells you the spreading is the same in every direction.</p>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="four-pi-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>The inverse-square law <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>A source of power \(P\) spreads over a sphere of area \(4\pi r^2\), so the intensity is \(I = \dfrac{P}{4\pi r^2}\). Double \(r\) and \(I\) falls to a quarter.</p>
+        <h3 style="margin-top:2mm">Field strength <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>The electric field of a point charge is \(E = \dfrac{Q}{4\pi\varepsilon_0 r^2}\) and the gravitational field of a planet is \(g = \dfrac{GM}{r^2}\). Both are "something spread over \(4\pi r^2\)".</p>
+        <h3 style="margin-top:2mm">Gauss's law <span class="lvl uni" style="transform:scale(.85)">Beyond</span></h3>
+        <p style="margin:0">The total "flow" of electric field out through any closed surface equals the charge inside divided by \(\varepsilon_0\): \(\oint \mathbf{E}\cdot\mathrm{d}\mathbf{A} = Q/\varepsilon_0\). Putting the \(4\pi\) into Coulomb's law is what keeps it out of Maxwell's equations, a choice made deliberately by Oliver Heaviside in the 1880s.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box" style="background:var(--cream)">
+          <h3>The constant that stopped being exact</h3>
+          <p class="small" style="margin:0">Until 20 May 2019 the magnetic constant μ<sub>0</sub> was defined to be exactly 4π × 10<sup>−7</sup>. When the SI units were redefined that day, μ<sub>0</sub> became something to be measured. It still agrees with 4π × 10<sup>−7</sup> to about one part in ten billion.</p>
+        </div>
+        <div class="stat"><div class="num">8.99 × 10<sup>9</sup></div><div class="txt">The value of 1⁄(4πε<sub>0</sub>) in N&nbsp;m²&nbsp;C⁻², the constant in Coulomb's law.</div></div>
+        <div class="box myth">
+          <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict myth">Myth</span></div>
+          <p style="margin:0"><b>"The 4π in physics is a deep mystery."</b> It is the area of a sphere, the same 4π<i>r</i>² Archimedes found. Physicists choose where to write it.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">The π's of physics</h3>
+      <div class="bookcards gallery" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div><b>Pendulums and orbits: 2π</b>\[ T = 2\pi\sqrt{L/g} \]<span class="small">one swing or lap is one turn</span></div>
+        <div><b>Waves: 2π</b>\[ \omega = 2\pi f \]<span class="small">one wavelength is one turn of the phase</span></div>
+        <div><b>Spreading out: 4π</b>\[ I = \frac{P}{4\pi r^2} \]<span class="small">the area of a sphere</span></div>
+        <div><b>Quantum: 2π</b>\[ \hbar = \frac{h}{2\pi} \]<span class="small">Planck's constant per radian (<a class="ref" href="#quantum"></a>)</span></div>
+        <div><b>Gravity: 8π</b>\[ G_{\mu\nu} = \frac{8\pi G}{c^4}T_{\mu\nu} \]<span class="small">Einstein, inherited from 4π (<a class="ref" href="#einstein"></a>)</span></div>
+        <div><b>Heat: π⁵</b>\[ \sigma = \frac{2\pi^5 k^4}{15c^2h^3} \]<span class="small">counting light in a sphere (<a class="ref" href="#heat-light"></a>)</span></div>
+      </div>
+      <p class="cap" style="margin-top:1.6mm">Almost every π in physics comes from one of three sources: going round (2π), spreading over a sphere (4π) or a bell-curve integral (√π).</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6 box try">
+        <div class="box-head">Try it: a torch and a ruler</div>
+        <p style="margin:0">In a dark room, shine a small torch at a wall from 50&nbsp;cm, then from 1&nbsp;m. Mark the edge of the bright patch each time. Compare the areas: twice the distance, four times the area, so a quarter of the brightness on each part.</p>
+      </div>
+      <div class="c6 fact">Sound obeys the same law outdoors: each time you double your distance from a small loudspeaker, the sound intensity drops to a quarter, about 6 decibels quieter.</div>
+    </div>
+  </div>
+</article>

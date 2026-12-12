@@ -145,7 +145,7 @@ pages.forEach((pg, i) => {
 });
 
 // ---------- Greek letters keep their case inside capitalised headings (CSS uppercase would turn π into Π) ----------
-document.querySelectorAll('th, .box-head, .kicker, .inthis h3, .dates').forEach(el => {
+document.querySelectorAll('th, .box-head, .kicker, .inthis h3, .dates, .folio .run').forEach(el => {
   const walker = [];
   const visit = n => { for (const c of [...n.childNodes]) { if (c.nodeType === 3) walker.push(c); else if (c.nodeType === 1) visit(c); } };
   visit(el);

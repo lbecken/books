@@ -1,0 +1,91 @@
+<!-- Part 8.1 · Pendulums. Maths 03 §P1 (periods computed; exact period by the AGM). Foucault: 67 m, 28 kg (Panthéon);
+     precession at Paris computed from the sidereal day and latitude. Big Ben pendulum length 3.9 m (standard figure). -->
+<article class="page" id="pendulums" data-spread-start data-toc="Pendulums and clocks">
+  <div class="live">
+    <div class="kicker">Mechanics · oscillations</div>
+    <h1>Pendulums and clocks</h1>
+    <p class="standfirst" style="max-width:165mm">A weight on a string swings with a steady beat that depends only on the length of the string. <b>That beat made the first accurate clocks possible, and its formula, T = 2π√(L⁄g), has π right at the front.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="photo" style="height:62mm"><img src="@img/foucault-pantheon.jpg" alt="Foucault's pendulum in the Panthéon, Paris" style="object-position:50% 60%"></figure>
+        <p class="cap" style="margin-top:1.4mm"><b>Foucault's pendulum</b> in the Panthéon, Paris. In 1851 Léon Foucault hung a 28&nbsp;kg ball on a 67&nbsp;m wire here. As it swung, its swing slowly turned, proving that the Earth rotates underneath. Photo: Marko Kudjerski, CC BY 2.0.</p>
+      </div>
+      <div class="c6">
+        <h3>Galileo's discovery</h3>
+        <p>According to his first biographer, the young Galileo noticed that a swinging lamp in Pisa cathedral took the same time for big swings and small ones. Pendulums are not quite that perfect, but for small swings the period hardly changes.</p>
+        <h3>Huygens's clock</h3>
+        <p>In 1656 the Dutch scientist Christiaan Huygens built the first pendulum clock, far more accurate than any clock before it. In his book <i>Horologium Oscillatorium</i> (1673) he worked out the period of a swinging pendulum, and π appeared in the answer.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p8-pendulum.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Where the 2π comes from.</b> A swinging pendulum moves exactly like the shadow of a point going steadily round a circle. One full swing, there and back, is one full turn: 2π radians.</p>
+      </div>
+      <div class="c6 box try">
+        <div class="box-head">Try it: measure <i>g</i> with a pendulum</div>
+        <ol class="small" style="margin:0">
+          <li>Hang a weight from a string 1&nbsp;m long.</li>
+          <li>Pull it aside a little (less than 10°) and time 20 complete swings. Divide by 20 to get <i>T</i>.</li>
+          <li>Work out <i>g</i> = 4π²<i>L</i> ⁄ <i>T</i>². You should get close to 9.8&nbsp;m/s².</li>
+          <li>Or turn it round: with <i>g</i> = 9.81, work out π = (<i>T</i>⁄2)√(<i>g</i>⁄<i>L</i>).</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="pendulums-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c6">
+        <h2>Length and beat</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p8-period-length.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">The period for small swings. A pendulum 0.994&nbsp;m long takes exactly 2 seconds there and back, one second each way: the "seconds pendulum".</p>
+      </div>
+      <div class="c6">
+        <h2>Big swings run slow</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p8-period-amplitude.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">The exact period, computed with Gauss's AGM (Part 6), against the simple formula. At 20° it is 0.8% slower; at 90°, 18% slower.</p>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>Simple harmonic motion <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>For a pendulum of length \(L\), \(\ddot\theta = -\frac{g}{L}\sin\theta \approx -\frac gL\theta\) for small angles (in radians). The solution is \(\theta = \theta_0\cos\omega t\) with \(\omega = \sqrt{g/L}\), and one cycle takes</p>
+        \[ T = \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{L}{g}}. \]
+        <h3 style="margin-top:2mm">The exact period <span class="lvl uni" style="transform:scale(.85)">Beyond</span></h3>
+        <p style="margin:0">For an amplitude \(\theta_0\), \(T = \dfrac{2\pi\sqrt{L/g}}{\mathrm{AGM}\bigl(1, \cos\frac{\theta_0}{2}\bigr)}\): the same arithmetic–geometric mean that computes π (<a class="ref" href="#agm"></a>).</p>
+      </div>
+      <div class="c5 stack">
+        <div class="fact">A pendulum 1&nbsp;m long ticks almost exactly once a second. That is why <i>g</i>, 9.81, is so close to π² = 9.87. In the 1790s the seconds pendulum was considered as a way to define the metre.</div>
+        <div class="box" style="background:var(--cream)">
+          <h3>Big Ben's pennies</h3>
+          <p class="small" style="margin:0">The Great Clock of Westminster has a pendulum about 3.9&nbsp;m long, which takes about 4 seconds for a full swing. Its timing is adjusted by putting old pennies on a small tray on the pendulum: each penny makes the clock gain about two-fifths of a second a day.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <table class="data">
+        <thead><tr><th>Pendulum</th><th class="num">Length</th><th class="num">Period, 2π√(<i>L</i>⁄<i>g</i>)</th></tr></thead>
+        <tbody>
+          <tr><td>a short string</td><td class="num">25 cm</td><td class="num">1.00 s</td></tr>
+          <tr><td>the seconds pendulum</td><td class="num">99.4 cm</td><td class="num">2.00 s</td></tr>
+          <tr><td>Big Ben</td><td class="num">about 3.9 m</td><td class="num">about 4.0 s</td></tr>
+          <tr class="hl"><td>Foucault, Panthéon</td><td class="num">67 m</td><td class="num">16.4 s</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">Computed with <i>g</i> = 9.81&nbsp;m/s².</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;grid-template-columns:repeat(4,1fr);column-gap:5mm" data-keep-gap>
+      <div class="stat"><div class="num">23.9 h</div><div class="txt">for a Foucault pendulum's swing to turn once at the North Pole</div></div>
+      <div class="stat"><div class="num">30.6 h</div><div class="txt">in London</div></div>
+      <div class="stat"><div class="num">31.8 h</div><div class="txt">in Paris, where Foucault showed it in 1851</div></div>
+      <div class="stat"><div class="num">never</div><div class="txt">on the equator, where the swing does not turn at all</div></div>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,88 @@
+<!-- Part 8.3 · Waves, sound and the mains. Maths 03 §P4. Equal-temperament frequencies computed from A4 = 440 Hz; UK mains
+     230 V r.m.s., 50 Hz; speed of sound 343 m/s at 20 °C. -->
+<article class="page" id="sound" data-spread-start data-toc="Waves, sound and the mains">
+  <div class="live">
+    <div class="kicker">Waves</div>
+    <h1>Waves, sound and the mains</h1>
+    <p class="standfirst" style="max-width:165mm">Music, electricity, light and the ripples on a pond are all waves, and every wave is a circle in disguise (Part 7). <b>Each time a wave moves on by one wavelength, its hidden circle turns once: 2π radians.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="photo" style="height:62mm"><img src="@img/ripples.jpg" alt="Circular ripples on water" style="object-position:50% 50%"></figure>
+        <p class="cap" style="margin-top:1.4mm"><b>Ripples</b> spread out from a drop in rings, because waves on still water travel at the same speed in every direction. Photo: Roger McLassus, CC BY-SA 3.0.</p>
+      </div>
+      <div class="c6">
+        <h3>Two numbers for every wave</h3>
+        <p>A wave repeats in space, every <b>wavelength</b> λ, and in time, every <b>period</b> <i>T</i>. Physicists describe it with the <b>wavenumber</b> <i>k</i> = 2π⁄λ, radians per metre, and the <b>angular frequency</b> ω = 2π<i>f</i>, radians per second. The wave itself is <i>y</i> = <i>A</i> sin(<i>kx</i> − ω<i>t</i>).</p>
+        <h3>The mains</h3>
+        <p>The electricity in a British socket alternates 50 times a second, so ω = 100π, about 314 radians per second. Its voltage is quoted as 230&nbsp;V, but that is an average: it actually swings between +325&nbsp;V and −325&nbsp;V, since 230 × √2 = 325.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6 stat"><div class="num">17 m to 1.7 cm</div><div class="txt">The wavelengths of sound that people can hear, from about 20&nbsp;Hz to 20,000&nbsp;Hz. The highest sounds fade as we get older.</div></div>
+      <div class="c6 fact">Light is a wave too, so it also carries a 2π: green light vibrates about 600 million million times a second, turning through about 3.8 × 10<sup>15</sup> radians every second.</div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2.4mm">An octave from middle C</h3>
+      <figure class="fig-fill"><include src="@dg/p8-piano.svg"/></figure>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="sound-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c6">
+        <h2>Two cycles of the mains</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p8-mains.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">The voltage of the UK mains, as an oscilloscope would show it: <i>V</i> = 325 sin(100π<i>t</i>).</p>
+      </div>
+      <div class="c6 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span></span></div>
+        <h3>Speed, frequency, wavelength <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>A wave travels one wavelength in one period, so \(v = f\lambda\). Sound in air at 20&nbsp;°C travels at 343&nbsp;m/s, so concert A at 440&nbsp;Hz has a wavelength of \(343 \div 440 = 0.78\)&nbsp;m.</p>
+        <h3 style="margin-top:2mm">Where 2π comes in <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p style="margin:0">\(\sin\) repeats every \(2\pi\). For \(A\sin(kx - \omega t)\) to repeat every \(\lambda\) along the wave, \(k\lambda = 2\pi\); to repeat every \(T\) in time, \(\omega T = 2\pi\). So \(k = \frac{2\pi}{\lambda}\), \(\omega = \frac{2\pi}{T} = 2\pi f\), and the speed is \(v = \frac{\omega}{k}\).</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">Harmonics</h3>
+        <figure class="fig-fill"><include src="@dg/p8-harmonics.svg"/></figure>
+      </div>
+      <div class="c6">
+        <h3>Why instruments sound different</h3>
+        <p>A guitar string fixed at both ends can only vibrate with a whole number of half-waves along it. So besides its main note, here 110&nbsp;Hz, it also sounds 220, 330, 440&nbsp;Hz and more, all at once. The mix of these <b>harmonics</b> is what makes a guitar sound different from a flute playing the same note, and Fourier's mathematics (Part 7) is how scientists measure it.</p>
+      </div>
+
+      <div class="c7">
+        <h3 style="margin-bottom:2mm">Waves in numbers</h3>
+        <table class="data">
+          <thead><tr><th>Wave</th><th class="num">Frequency</th><th class="num">Wavelength</th></tr></thead>
+          <tbody>
+            <tr><td>UK mains electricity</td><td class="num">50 Hz</td><td class="num">–</td></tr>
+            <tr><td>lowest note on a piano</td><td class="num">27.5 Hz</td><td class="num">12.5 m</td></tr>
+            <tr><td>concert A</td><td class="num">440 Hz</td><td class="num">78 cm</td></tr>
+            <tr><td>highest note on a piano</td><td class="num">4,186 Hz</td><td class="num">8.2 cm</td></tr>
+            <tr><td>Wi-Fi radio</td><td class="num">2.4 billion Hz</td><td class="num">12.5 cm</td></tr>
+            <tr class="hl"><td>green light</td><td class="num">600 million million Hz</td><td class="num">0.0005 mm</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.4mm">Sound wavelengths in air at 20&nbsp;°C; Wi-Fi and light travel at the speed of light.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box" style="background:var(--cream)">
+          <h3>Twelve equal steps</h3>
+          <p class="small" style="margin:0">On a modern piano each semitone is a frequency ratio of \(\sqrt[12]{2} = 1.0595\), so twelve steps double the frequency: an octave. Concert A is fixed by international agreement at 440&nbsp;Hz, which makes middle C 261.63&nbsp;Hz.</p>
+        </div>
+        <div class="box try">
+          <div class="box-head">Try it: see a sound</div>
+          <p style="margin:0">Free phone apps can show sound as a wave. Hum a steady note and measure the time for ten waves. What is your frequency? Is it close to a note on the piano?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
