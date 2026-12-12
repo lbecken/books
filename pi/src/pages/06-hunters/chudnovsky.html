@@ -1,0 +1,84 @@
+<!-- Part 6.3 · The Chudnovsky brothers. Facts: research 01 §12 (Chudnovsky detail from R. Preston, "The Mountains of Pi",
+     The New Yorker, 2 March 1992), §13; maths 03 §A12. Decimals per term and partial sums computed. -->
+<article class="page" id="chudnovsky" data-spread-start data-toc="The Chudnovsky brothers">
+  <div class="live">
+    <div class="kicker">New York · 1988 – 1994</div>
+    <h1>The Chudnovsky brothers</h1>
+    <p class="standfirst" style="max-width:165mm">Two mathematicians from Kyiv found a formula that adds fourteen digits of π with every term, then built their own supercomputer from mail-order parts in a New York flat. <b>Their formula has been used for every π record since 2009.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p6-m-zero.svg"/></figure>
+        <p class="cap" style="margin-top:1.4mm"><b>"m zero"</b>, an impression of the brothers' machine. No photograph is freely available, so this is a drawing based on Richard Preston's description in <i>The New Yorker</i> (1992).</p>
+      </div>
+      <div class="c6">
+        <h3>Brothers from Kyiv</h3>
+        <p>David and Gregory Chudnovsky grew up in Kyiv and left the Soviet Union in 1977. They settled in New York, where they worked together on number theory. Gregory has a severe muscle disease, myasthenia gravis, and much of their work was done at home.</p>
+        <h3>A supercomputer in the flat</h3>
+        <p>Renting time on a Cray supercomputer cost them about $750 an hour. So they built their own machine, which they called "m zero", from parts ordered by mail, for about $70,000. It filled Gregory's Manhattan apartment with cables, drew about 2,000 watts and heated the room to around 100 °F (38 °C) in summer.</p>
+      </div>
+    </div>
+
+    <div class="cols2" style="margin-top:5mm">
+      <h3>Ramanujan's heirs</h3>
+      <p>The brothers studied Ramanujan's 1914 series (Part 5) and the deep theory behind them. In 1988 they published a series of the same kind, built on the strange number 640,320. Where Ramanujan's best series adds about 8 decimals per term, theirs adds about 14.</p>
+      <h3>A billion and beyond</h3>
+      <p>In August 1989, using time on a Cray-2 and an IBM 3090, they became the first to compute more than a billion decimals: 1,011,196,691. Kanada's team in Tokyo overtook them three months later. With m zero the brothers reached 2.26 billion in 1991 and 4.04 billion in 1994.</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;grid-template-columns:repeat(4,1fr);column-gap:5mm" data-keep-gap>
+      <div class="stat"><div class="num">$750</div><div class="txt">an hour: the cost of borrowed supercomputer time</div></div>
+      <div class="stat"><div class="num">$70,000</div><div class="txt">for the parts of m zero, against more than $30 million for a top Cray</div></div>
+      <div class="stat"><div class="num">2,000 W</div><div class="txt">of power, turning the flat into a sauna in summer</div></div>
+      <div class="stat"><div class="num">4.04 bn</div><div class="txt">decimals, their record of 1994</div></div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="chudnovsky-2">
+  <div class="live">
+    <h2>Fourteen digits a term</h2>
+    <div style="font-size:13pt;margin:4mm 0 2mm">\[ \frac{1}{\pi} = 12\sum_{k=0}^{\infty} \frac{(-1)^k\,(6k)!\,(13\,591\,409 + 545\,140\,134\,k)}{(3k)!\,(k!)^3\,640\,320^{3k + 3/2}} \]</div>
+    <p class="cap" style="text-align:center">The Chudnovsky series (1988). The first term alone gives π = 3.1415926535897<b>3</b>…, correct to 13 decimals.</p>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">Terms needed for a million decimals</h3>
+        <figure class="fig-fill"><include src="@dg/p6-terms-million.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">More decimals per term means fewer terms, and every term saved is a huge calculation with numbers millions of digits long.</p>
+      </div>
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">Term by term</h3>
+        <table class="data">
+          <thead><tr><th>Terms</th><th class="num">Correct decimals</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="num">13</td></tr>
+            <tr><td>2</td><td class="num">27</td></tr>
+            <tr><td>3</td><td class="num">41</td></tr>
+            <tr><td>4</td><td class="num">55</td></tr>
+            <tr class="hl"><td>70,514</td><td class="num">1,000,000</td></tr>
+          </tbody>
+        </table>
+        <div class="fact" style="margin-top:4mm">Every π record since Fabrice Bellard's in 2009 has used the Chudnovsky series, including the current record of 314 trillion decimals.</div>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>Where 14 comes from <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>For large \(k\), each term is about \(\frac{1728}{640320^3}\) times the one before: \(\frac{(6k)!}{(3k)!\,(k!)^3}\) grows by about \(6^6 / 3^3 = 1728\) each step, and the power grows by \(640320^3\). So each term is smaller by a factor of about \(1.5 \times 10^{14}\): fourteen more decimals.</p>
+        <h3 style="margin-top:2mm">A whole number in disguise <span class="lvl uni" style="transform:scale(.85)">Beyond</span></h3>
+        <p style="margin:0">The magic number comes from the same theory as Ramanujan's: \(e^{\pi\sqrt{163}} = 262\,537\,412\,640\,768\,743.99999999999925\ldots\), which is extremely close to the whole number \(640320^3 + 744\).</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box" style="background:var(--cream)">
+          <h3>Binary splitting</h3>
+          <p class="small" style="margin:0">Record programs do not add the terms one by one. They combine pairs of terms into single fractions, then pairs of pairs, and so on, like a knockout tournament. Only at the very end is one gigantic division done. This trick, called <b>binary splitting</b>, is what makes trillions of digits possible.</p>
+        </div>
+        <div class="box myth">
+          <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict fact">Fact</span></div>
+          <p style="margin:0"><b>"e<sup>π√163</sup> is almost a whole number."</b> It misses by less than a trillionth. The mathematician Martin Gardner once fooled readers with an April Fool's claim that it was exactly whole.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

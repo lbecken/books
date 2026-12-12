@@ -1,0 +1,81 @@
+<!-- Part 6.2 · The million-digit race. Facts: research 01 §12 (records table). Trend computed from the table. -->
+<article class="page" id="million" data-spread-start data-toc="The million-digit race">
+  <div class="live">
+    <div class="kicker">New York, Paris and Tokyo · 1954 – 1988</div>
+    <h1>The million-digit race</h1>
+    <p class="standfirst" style="max-width:165mm">Each new generation of computers was tested on π. <b>Records that had taken Shanks twenty years were beaten in minutes, and within a quarter of a century the record passed one million decimals.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:6mm">
+      <div class="c6">
+        <figure class="photo" style="height:58mm"><img src="@img/ibm7090.jpg" alt="An IBM 7090 computer" style="object-position:50% 50%"></figure>
+        <p class="cap" style="margin-top:1.4mm"><b>An IBM 7090</b>, at NASA's Ames Research Center in 1961, the year Daniel Shanks and John Wrench used one to pass 100,000 decimals. NASA, public domain.</p>
+      </div>
+      <div class="c6">
+        <h3>Minutes, not years</h3>
+        <p>In November 1954 IBM's Naval Ordnance Research Calculator, NORC, produced 3,089 decimals in just 13 minutes. In 1958 François Genuys in Paris reached 10,000 decimals in 100 minutes on an IBM 704, and the next year Jean Guilloud pushed on to 16,167.</p>
+        <h3>A slip in Britain</h3>
+        <p>In 1957–58 George Felton used a British Ferranti Pegasus to compute 10,021 decimals, but an error crept in: only the first 7,480 were right. Even computers needed checking.</p>
+      </div>
+    </div>
+
+    <div class="cols2" style="margin-top:5mm">
+      <h3>100,000 decimals</h3>
+      <p>On 29 July 1961 Daniel Shanks (no relation to William) and John Wrench ran an IBM 7090 in New York for 8 hours 43 minutes and obtained 100,265 decimals. Then they checked the result with a second formula, which took another 4 hours 22 minutes. Their paper printed the first 100,000 digits in full.</p>
+      <h3>One million</h3>
+      <p>In 1973 Jean Guilloud and Martine Bouyer in Paris passed the million mark, with 1,001,250 decimals on a CDC 7600 supercomputer, in about a day of computing. Ten years later Yasumasa Kanada's team in Tokyo was into the tens of millions, and by 1988 they had passed 200 million.</p>
+    </div>
+
+    <div class="grid" style="margin-top:5mm;column-gap:6mm">
+      <div class="c5">
+        <figure class="photo" style="height:62mm;background:#fff"><img src="@img/cdc7600-museum.jpg" alt="A CDC 7600 supercomputer" style="object-position:50% 40%"></figure>
+        <p class="cap" style="margin-top:1.4mm"><b>A CDC 7600</b>, the kind of machine that reached a million decimals. Photo: Jitze Couperus, CC BY 2.0.</p>
+      </div>
+      <div class="c7">
+        <figure class="photo" style="height:62mm"><img src="@img/norc.jpg" alt="The IBM NORC" style="object-position:50% 50%"></figure>
+        <p class="cap" style="margin-top:1.4mm"><b>NORC</b>, IBM's Naval Ordnance Research Calculator: 3,089 decimals in 13 minutes in 1954. U.S. Navy photo, public domain.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="million-2">
+  <div class="live">
+    <h2>Seventy-six years of records</h2>
+    <figure class="fig-fill" style="margin-top:3mm"><include src="@dg/p6-records.svg"/></figure>
+    <p class="cap" style="margin-top:1.4mm"><b>The world record for decimals of π, 1949–2025</b>, on a logarithmic scale, where each step up multiplies by 1,000. The points lie close to a straight line: the record has grown about 37 times every ten years, doubling roughly every 23 months.</p>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span></span></div>
+        <h3>Why a straight line? <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>On a logarithmic scale, equal steps up mean equal <i>multiplications</i>, not equal additions. Something that grows by the same factor every year, like money earning compound interest, makes a straight line.</p>
+        <h3 style="margin-top:2mm">Doubling time <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p style="margin:0">A best-fit line gives \(\log_{10} D \approx 0.157\,t + c\), where \(D\) is the record and \(t\) the year. The record doubles when \(\log_{10} D\) rises by \(\log_{10} 2 = 0.301\), which takes \(0.301 \div 0.157 \approx 1.9\) years.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="fact">From 2,037 decimals in 1949 to 314 trillion in 2025 is a factor of about 150 billion.</div>
+        <div class="box myth">
+          <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict myth">Myth</span></div>
+          <p style="margin:0"><b>"The records just follow faster computers."</b> Only partly. Better formulas and much faster ways to multiply huge numbers mattered just as much (the next three spreads).</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">The early electronic records</h3>
+      <table class="data">
+        <thead><tr><th>Year</th><th>Who, where</th><th>Machine</th><th class="num">Decimals</th><th class="num">Time</th></tr></thead>
+        <tbody>
+          <tr><td>1949</td><td>Reitwiesner and colleagues, Aberdeen</td><td>ENIAC</td><td class="num">2,037</td><td class="num">about 70 hours</td></tr>
+          <tr><td>1954</td><td>Nicholson and Jeenel, New York</td><td>IBM NORC</td><td class="num">3,089</td><td class="num">13 minutes</td></tr>
+          <tr><td>1958</td><td>François Genuys, Paris</td><td>IBM 704</td><td class="num">10,000</td><td class="num">100 minutes</td></tr>
+          <tr><td>1959</td><td>Jean Guilloud, Paris</td><td>IBM 704</td><td class="num">16,167</td><td class="num">4.3 hours</td></tr>
+          <tr class="hl"><td>1961</td><td>Daniel Shanks and John Wrench, New York</td><td>IBM 7090</td><td class="num">100,265</td><td class="num">8 h 43 min</td></tr>
+          <tr><td>1966</td><td>Guilloud and Filliatre, Paris</td><td>IBM 7030 "Stretch"</td><td class="num">250,000</td><td class="num">–</td></tr>
+          <tr><td>1967</td><td>Guilloud and Dichampt, Paris</td><td>CDC 6600</td><td class="num">500,000</td><td class="num">–</td></tr>
+          <tr class="hl"><td>1973</td><td>Jean Guilloud and Martine Bouyer, Paris</td><td>CDC 7600</td><td class="num">1,001,250</td><td class="num">about a day</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>

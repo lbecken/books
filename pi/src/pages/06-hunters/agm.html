@@ -1,0 +1,106 @@
+<!-- Part 6.4 · The AGM and fast multiplication. Facts: research 01 §13; maths 03 §A11. Correct decimals per step computed
+     (digit-by-digit agreement with π). -->
+<article class="page" id="agm" data-spread-start data-toc="Doubling every step">
+  <div class="live">
+    <div class="grid" style="column-gap:6mm">
+      <div class="c4">
+        <figure class="photo" style="height:80mm"><img src="@img/gauss-portrait.jpg" alt="Carl Friedrich Gauss, portrait by Jensen" style="object-position:50% 25%"></figure>
+        <p class="cap" style="margin-top:1.6mm"><b>Carl Friedrich Gauss</b> (1777–1855), painted by Christian Albrecht Jensen in 1840. Wikimedia Commons, public domain.</p>
+      </div>
+      <div class="c8">
+        <div class="kicker">From Gauss to Tokyo · 1800 – 1999</div>
+        <h1>Doubling every step</h1>
+        <p class="standfirst">A series adds roughly the same number of digits with every term. <b>In 1976 two mathematicians found a method that doubles the number of correct digits at every step, using a pair of averages that Gauss had studied 170 years earlier.</b></p>
+        <h3 style="margin-top:4mm">Two kinds of average</h3>
+        <p>The <b>arithmetic mean</b> of two numbers is half their sum; the <b>geometric mean</b> is the square root of their product. Start with 1 and 1⁄√2, take both means, then both means of those, and so on. The two numbers squeeze together astonishingly fast, towards what is called their <b>arithmetic–geometric mean</b>, or AGM.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p6-agm-squeeze.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>The squeeze.</b> After two steps the numbers agree to four decimals, after three to ten.</p>
+      </div>
+      <div class="c6">
+        <h3>Gauss's discovery</h3>
+        <p>Around 1800 the young Gauss found that the AGM is connected to the lengths of curves such as the ellipse. Together with a formula of Adrien-Marie Legendre, this gives a way to reach π.</p>
+        <h3>Salamin and Brent</h3>
+        <p>In 1976 Eugene Salamin and Richard Brent, working separately, turned this into a practical algorithm. Its error is roughly squared at every step, so the number of correct decimals roughly doubles: 2, 7, 18, 40, 83, …</p>
+      </div>
+    </div>
+
+    <div class="cols2" style="margin-top:5mm">
+      <h3>Into the billions</h3>
+      <p>Yasumasa Kanada's team in Tokyo used the Gauss–Legendre algorithm from 1982 for many of its records. Jonathan and Peter Borwein then found related methods that triple or even quadruple the number of correct digits at each step. David Bailey used a Borwein algorithm on a Cray-2 in 1986 to reach 29 million decimals.</p>
+      <h3>The catch</h3>
+      <p>Every step of the AGM needs a square root and a multiplication of numbers as long as the answer. Doubling the digits is only useful if you can multiply numbers with millions or billions of digits quickly. That needed a second revolution.</p>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2.4mm">From an old average to trillions</h3>
+      <div class="timeline">
+        <div class="ev"><div class="yr">c. 1800</div><div class="tx"><b>Gauss</b> studies the AGM.</div></div>
+        <div class="ev"><div class="yr">1976</div><div class="tx"><b>Salamin</b> and <b>Brent</b> turn it into a π algorithm.</div></div>
+        <div class="ev"><div class="yr">1982</div><div class="tx"><b>Kanada</b>'s team starts using it.</div></div>
+        <div class="ev"><div class="yr">1986</div><div class="tx"><b>Bailey</b>: 29 million decimals with a Borwein method.</div></div>
+        <div class="ev"><div class="yr">2009</div><div class="tx"><b>Takahashi</b>: 2.58 trillion with Gauss–Legendre.</div></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="agm-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c6">
+        <h2>Ten steps, 2,787 decimals</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p6-agm-bars.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">Correct decimals after each step of the Gauss–Legendre algorithm, on a log scale. Doubling makes a straight line.</p>
+      </div>
+      <div class="c6 box try">
+        <div class="box-head">Try it: the Gauss–Legendre algorithm</div>
+        <p class="small">Start with \(a = 1\), \(b = 1/\sqrt2\), \(t = \tfrac14\), \(p = 1\). Each step:</p>
+        <ol class="small" style="margin:1mm 0 2mm">
+          <li>new \(a\) = \((a + b)/2\); new \(b\) = \(\sqrt{ab}\) (using the old \(a\) and \(b\));</li>
+          <li>\(t\) = \(t - p\,(\text{old } a - \text{new } a)^2\); then double \(p\);</li>
+          <li>estimate \(\pi \approx (a + b)^2 / 4t\).</li>
+        </ol>
+        <p class="small" style="margin:0">On a calculator you should get 3.14057925, then 3.14159264(6), then 3.14159265358979: as many digits as most calculators show, after three steps.</p>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>The arithmetic mean is never smaller <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>For positive \(a\) and \(b\), \(\left(\sqrt a - \sqrt b\right)^2 \ge 0\). Expanding gives \(a - 2\sqrt{ab} + b \ge 0\), so</p>
+        \[ \frac{a + b}{2} \ge \sqrt{ab}, \]
+        <p>with equality only when \(a = b\). So at every step the arithmetic mean is the larger number and the geometric mean the smaller, and they close in from both sides.</p>
+        <h3 style="margin-top:2mm">Quadratic convergence <span class="lvl uni" style="transform:scale(.85)">Beyond</span></h3>
+        <p style="margin:0">If the error after one step is about \(10^{-n}\), after the next it is about \(10^{-2n}\). Mathematicians call this <b>quadratic convergence</b>. A series, by contrast, converges <i>linearly</i>: the same number of new digits each time.</p>
+      </div>
+      <div class="c5 stack">
+        <h3>Multiplying giants</h3>
+        <figure class="fig-fill"><include src="@dg/p6-mult-cost.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">Steps needed to multiply two <i>n</i>-digit numbers. For a billion digits, school long multiplication needs about 10<sup>18</sup> steps; methods based on the <b>fast Fourier transform</b> need about 3 × 10<sup>10</sup>.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+    <div class="c7 box" style="background:var(--cream)">
+      <h3>The fast Fourier transform</h3>
+      <p class="small" style="margin:0">Long multiplication of two <i>n</i>-digit numbers multiplies every digit by every other digit: <i>n</i>² small products. In 1965 it was realised that the fast Fourier transform, a method for breaking a signal into waves, could multiply huge numbers far faster, in roughly <i>n</i> log <i>n</i> steps. Without it, neither the AGM nor the Chudnovsky series could reach trillions of digits. The same mathematics is used in mobile phones, music files and medical scanners.</p>
+    </div>
+    <div class="c5">
+      <table class="data">
+        <thead><tr><th class="num">Digits <i>n</i></th><th class="num">Long multiplication</th><th class="num">FFT method</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1,000</td><td class="num">10<sup>6</sup></td><td class="num">10<sup>4</sup></td></tr>
+          <tr><td class="num">1 million</td><td class="num">10<sup>12</sup></td><td class="num">2 × 10<sup>7</sup></td></tr>
+          <tr><td class="num">1 billion</td><td class="num">10<sup>18</sup></td><td class="num">3 × 10<sup>10</sup></td></tr>
+          <tr class="hl"><td class="num">314 trillion</td><td class="num">10<sup>29</sup></td><td class="num">1.5 × 10<sup>16</sup></td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">Approximate number of steps to multiply two <i>n</i>-digit numbers (<i>n</i>² against <i>n</i> log₂ <i>n</i>).</p>
+    </div>
+    </div>
+  </div>
+</article>

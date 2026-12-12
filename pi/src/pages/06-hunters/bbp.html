@@ -1,0 +1,96 @@
+<!-- Part 6.5 · BBP and spigots. Facts: research 01 §13; maths 03 §A13–A14. Hex digits computed with our own BBP code and
+     checked against a full hexadecimal expansion. -->
+<article class="page" id="bbp" data-spread-start data-toc="One digit at a time">
+  <div class="live">
+    <div class="kicker">Canada · 1995</div>
+    <h1>One digit at a time</h1>
+    <p class="standfirst" style="max-width:165mm">For two thousand years, finding the 1,000th digit of π meant finding the 999 before it first. <b>In 1995 a computer search turned up a formula that can jump straight to any digit you like, as long as you count in base 16.</b></p>
+
+    <div style="margin-top:6mm">
+      <figure class="fig-fill"><include src="@dg/p6-bbp-jump.svg"/></figure>
+      <p class="cap" style="margin-top:1mm"><b>Skipping a million digits.</b> In base 16, π begins 3.243F6A88… The BBP formula computes the digits from position 1,000,000 onwards, 26C65E52…, without working out any of the earlier ones. On an ordinary computer it takes a few seconds.</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <h3>Counting in sixteens</h3>
+        <p>We write numbers in base 10, using the digits 0 to 9. Computers prefer base 2, and programmers often use base 16, <b>hexadecimal</b>, which needs sixteen digits: 0 to 9, then A to F for ten to fifteen. In hexadecimal, π = 3.243F6A8885A308D3… Every hexadecimal digit stands for exactly four binary digits.</p>
+        <h3>Found by a computer</h3>
+        <p>The formula was found in 1995 by Simon Plouffe, working with Peter Borwein and David Bailey. It was not worked out by reasoning: a computer program called PSLQ searched for whole-number combinations of simpler series, and this one popped out. The proof came afterwards. It was published in 1997 and is known by their initials, <b>BBP</b>.</p>
+      </div>
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">Jumping into π</h3>
+        <table class="data">
+          <thead><tr><th>Hexadecimal positions</th><th class="num">Digits</th><th class="num">Time</th></tr></thead>
+          <tbody>
+            <tr><td>1 to 8</td><td class="num mono">243F6A88</td><td class="num">instant</td></tr>
+            <tr><td>1,000 to 1,007</td><td class="num mono">349F1C09</td><td class="num">instant</td></tr>
+            <tr><td>10,000 to 10,007</td><td class="num mono">68AC8FCF</td><td class="num">0.02 s</td></tr>
+            <tr><td>100,000 to 100,007</td><td class="num mono">535EA16C</td><td class="num">0.2 s</td></tr>
+            <tr class="hl"><td>1,000,000 to 1,000,007</td><td class="num mono">26C65E52</td><td class="num">2.6 s</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.4mm">Computed for this book with a short Python program, and checked against a full hexadecimal expansion.</p>
+        <div class="fact" style="margin-top:4mm">Euler had published two formulas with the same digit-jumping power in 1779. Nobody noticed until Nick Craig-Wood pointed it out in 2023.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">π in other number bases</h3>
+      <table class="data">
+        <thead><tr><th>Base</th><th>Digits used</th><th>π</th></tr></thead>
+        <tbody>
+          <tr><td>2 (binary)</td><td>0, 1</td><td class="mono">11.001001000011111101101010100010…</td></tr>
+          <tr><td>3</td><td>0, 1, 2</td><td class="mono">10.010211012222010211002111…</td></tr>
+          <tr><td>8 (octal)</td><td>0 to 7</td><td class="mono">3.11037552421026430215…</td></tr>
+          <tr class="hl"><td>10 (decimal)</td><td>0 to 9</td><td class="mono">3.14159265358979323846…</td></tr>
+          <tr><td>12 (duodecimal)</td><td>0 to 9, A, B</td><td class="mono">3.184809493B918664573A…</td></tr>
+          <tr><td>16 (hexadecimal)</td><td>0 to 9, A to F</td><td class="mono">3.243F6A8885A308D31319…</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">The same number in six different bases (computed). In every base, the digits go on for ever without repeating.</p>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="bbp-2">
+  <div class="live">
+    <h2>The BBP formula</h2>
+    <div style="font-size:13.5pt;margin:4mm 0 2mm">\[ \pi = \sum_{k=0}^{\infty} \frac{1}{16^k}\left(\frac{4}{8k+1} - \frac{2}{8k+4} - \frac{1}{8k+5} - \frac{1}{8k+6}\right) \]</div>
+    <p class="cap" style="text-align:center">Bailey, Borwein and Plouffe (1995, published 1997). The factor 1⁄16<sup><i>k</i></sup> is what ties it to hexadecimal.</p>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl further">Further</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>Check the first terms <span class="lvl further" style="transform:scale(.85)">Further</span></h3>
+        <p>For \(k = 0\) the bracket is \(4 - \frac12 - \frac15 - \frac16 = \frac{47}{15} = 3.1333\ldots\) Adding the \(k = 1\) term, \(\frac{1}{16}\left(\frac49 - \frac{2}{12} - \frac{1}{13} - \frac{1}{14}\right)\), gives 3.14142… Each term is roughly 16 times smaller than the last: about 1.2 more decimals each time.</p>
+        <h3 style="margin-top:2mm">The digit-jumping trick <span class="lvl uni" style="transform:scale(.85)">Beyond</span></h3>
+        <p style="margin:0">The hexadecimal digits from position \(n\) onwards are the fractional part of \(16^{n-1}\pi\). Multiplying the formula by \(16^{n-1}\) turns the early terms into \(\frac{16^{n-1-k}}{8k+j}\), and only their remainders matter. Those can be found with <b>modular arithmetic</b>, keeping every number small. The later terms are tiny and quickly added.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box try">
+          <div class="box-head">Try it: read hexadecimal</div>
+          <p style="margin:0">π in hexadecimal starts 3.243F. The places after the point are worth \(\frac1{16}, \frac1{256}, \frac1{4096}, \frac1{65536}\), and F means 15. Work out \(\frac{2}{16} + \frac{4}{256} + \frac{3}{4096} + \frac{15}{65536}\) and add 3. Do you get 3.14159?</p>
+        </div>
+        <div class="fact">A spigot cannot print a 9 until it knows the next digit will not carry into it. At decimal place 762, where π has six 9s in a row, it has to wait six digits before it can print anything.</div>
+        <div class="box myth">
+          <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict myth">Myth</span></div>
+          <p style="margin:0"><b>"BBP lets you find any decimal digit of π."</b> It works only in base 16 (and base 2). No formula like it is known for our everyday base 10.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6 box" style="background:var(--cream)">
+        <h3>A check for record-breakers</h3>
+        <p class="small" style="margin:0">Record calculations take months, and one faulty memory chip could spoil them. So at the end, the record-breakers use a BBP-type formula to compute a few hexadecimal digits far along, and compare them with the main result. If they match, the whole calculation is almost certainly right. Fabrice Bellard found a version of the formula about 43% faster in 1997.</p>
+      </div>
+      <div class="c6 box" style="background:var(--cream)">
+        <h3>The π tap</h3>
+        <p class="small">In 1995 Stanley Rabinowitz and Stan Wagon published a <b>spigot</b> algorithm, which drips out the ordinary decimal digits of π one by one, using only small whole numbers. It is based on</p>
+        <p class="small" style="margin:0;text-align:center">\(\pi = 2 + \frac13\left(2 + \frac25\left(2 + \frac37\left(2 + \cdots\right)\right)\right).\)</p>
+      </div>
+    </div>
+
+  </div>
+</article>

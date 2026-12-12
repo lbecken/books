@@ -1,0 +1,72 @@
+<!-- Part 6.1 · ENIAC 1949. Facts: research 01 §12 (ENIAC detail from Reitwiesner, MTAC 4 (1950) 11–15, via Wittenberg University);
+     ENIAC hardware figures are the standard ones; timings "today" measured with mpmath on an ordinary computer (Dec 2026). -->
+<article class="page" id="eniac" data-spread-start data-toc="ENIAC and the first computer π">
+  <div class="live">
+    <div class="kicker">Aberdeen, Maryland · 1949</div>
+    <h1>ENIAC and the first computer π</h1>
+    <p class="standfirst" style="max-width:165mm">The first electronic computers were built to calculate the paths of shells and bombs. <b>In 1949 a few scientists borrowed one over a holiday weekend to find out something nobody needed but everybody wanted to know: π to two thousand places.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c7">
+        <figure class="photo" style="height:76mm"><img src="@img/eniac-programmers.jpg" alt="Glen Beck and Betty Snyder programming ENIAC" style="object-position:50% 50%"></figure>
+        <p class="cap" style="margin-top:1.4mm"><b>Programming ENIAC</b> meant plugging in cables and setting switches. Here Glen Beck and Betty Snyder work on it at the Ballistic Research Laboratory. U.S. Army photo, public domain.</p>
+      </div>
+      <div class="c5">
+        <h3>A giant made of valves</h3>
+        <p>ENIAC, the Electronic Numerical Integrator and Computer, was built at the University of Pennsylvania during the Second World War and unveiled in 1946. It had about 18,000 vacuum tubes, weighed some 27 tonnes and filled a large room. It could do about 5,000 additions a second, thousands of times faster than a person with a desk calculator.</p>
+      </div>
+    </div>
+
+    <div class="cols2" style="margin-top:5mm">
+      <h3>A question from von Neumann</h3>
+      <p>"Early in June, 1949," wrote George Reitwiesner, "Professor John von Neumann expressed an interest in the possibility that the ENIAC might sometime be employed to determine the value of π and <i>e</i> to many decimal places." Nicholas Metropolis took up the idea in July and helped plan the program.</p>
+      <h3>Seventy hours</h3>
+      <p>Reitwiesner ran the calculation over the Labor Day holiday weekend in September 1949, using Machin's formula from 1706 (Part 4). ENIAC's memory was tiny, so results were punched out on cards and fed back in. After about 70 hours it had produced π to 2,037 decimal places, nearly twice the 1,120 reached with desk calculators a few months earlier.</p>
+      <h3>Is π random?</h3>
+      <p>The team then tested the digits for patterns. In the first 2,000 decimals of π they found no significant departure from randomness. The digits of <i>e</i>, which they had computed too, looked surprisingly less random.</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;grid-template-columns:repeat(4,1fr);column-gap:5mm" data-keep-gap>
+      <div class="stat"><div class="num">17,468</div><div class="txt">vacuum tubes, the glass valves that did the switching</div></div>
+      <div class="stat"><div class="num">27 t</div><div class="txt">in weight, about as much as four elephants</div></div>
+      <div class="stat"><div class="num">150 kW</div><div class="txt">of electrical power, as much as hundreds of homes use on average today</div></div>
+      <div class="stat"><div class="num">5,000</div><div class="txt">additions a second, its top speed</div></div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="eniac-2">
+  <div class="live">
+    <h2>π on a punched card</h2>
+    <figure class="fig-fill" style="margin-top:3mm"><include src="@dg/p6-punched-card.svg"/></figure>
+    <p class="cap" style="margin-top:1.4mm"><b>A punched card holding the first 50 decimals.</b> Each column stores one character as a pattern of holes; a single hole in row 3 means "3". Cards like this carried ENIAC's numbers in and out. (Redrawn; the decimal point uses three holes.)</p>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">Seventy hours then, a blink now</h3>
+        <figure class="fig-fill"><include src="@dg/p6-then-now.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">Time taken, on a log scale. The ordinary computer used for this book does ENIAC's whole job in about a thousandth of a second.</p>
+      </div>
+      <div class="c6 stack">
+        <div class="who" style="grid-template-columns:24mm 1fr">
+          <div class="portrait" style="width:24mm;height:24mm"><img src="@img/vonneumann-badge.jpg" alt="" style="object-position:50% 30%"></div>
+          <div><div class="name">John von Neumann</div><div class="dates">1903–1957 · Hungary, USA</div></div>
+          <div style="grid-column:1 / -1;margin-top:1.6mm">Mathematician and computer pioneer, who asked for the π calculation. Los Alamos ID badge photo, courtesy Los Alamos National Laboratory.</div>
+        </div>
+        <div class="fact">ENIAC's six original programmers were women: Kathleen McNulty, Jean Jennings, Betty Snyder, Marlyn Wescoff, Frances Bilas and Ruth Lichterman. Their work was barely mentioned for decades.</div>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span></span></div>
+        <h3>How much faster? <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>ENIAC did about \(5 \times 10^3\) additions a second. The fastest supercomputers now manage more than \(10^{18}\) calculations a second. Dividing,</p>
+        \[ \frac{10^{18}}{5 \times 10^{3}} = 2 \times 10^{14}, \]
+        <p style="margin:0">two hundred trillion times faster. Seventy hours is \(70 \times 3600 = 252\,000\) seconds, or about \(2.5 \times 10^5\)&nbsp;s; a thousandth of a second is \(10^{-3}\)&nbsp;s.</p>
+      </div>
+      <div class="c5 box" style="background:var(--cream)">
+        <h3>Why bother?</h3>
+        <p class="small" style="margin:0">Nobody needed 2,037 decimals of π. But calculating π is a perfect test for a new computer: the answer is known, any error shows up at once, and the job uses every part of the machine for hours. Computer makers have used π this way ever since.</p>
+      </div>
+    </div>
+  </div>
+</article>

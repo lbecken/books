@@ -528,5 +528,115 @@
   "credit": "Trinity College, Cambridge, Photochrom print, c. 1890–1900. Library of Congress, public domain",
   "license": "Public domain (Photochrom, c. 1890–1900; PD-1923 US)",
   "source": "https://commons.wikimedia.org/wiki/File:Cambridge,_England-_Trinity_College_LCCN2002715631.jpg"
+ },
+ {
+  "id": "eniac-wide",
+  "commons": "ARL ENIAC 01.png",
+  "orig": [
+   3704,
+   2969
+  ],
+  "credit": "ENIAC at the Ballistic Research Laboratory, Aberdeen. U.S. Army photo, public domain",
+  "license": "Public domain (US Army work)",
+  "source": "https://commons.wikimedia.org/wiki/File:ARL_ENIAC_01.png"
+ },
+ {
+  "id": "eniac-programmers",
+  "commons": "Glen Beck and Betty Snyder program the ENIAC in building 328 at the Ballistic Research Laboratory.jpg",
+  "orig": [
+   1340,
+   1024
+  ],
+  "credit": "Glen Beck and Betty Snyder program ENIAC, Ballistic Research Laboratory. U.S. Army photo, public domain",
+  "license": "Public domain (US Army work)",
+  "source": "https://commons.wikimedia.org/wiki/File:Glen_Beck_and_Betty_Snyder_program_the_ENIAC_in_building_328_at_the_Ballistic_Research_Laboratory.jpg"
+ },
+ {
+  "id": "vonneumann-badge",
+  "commons": "John von Neumann Los Alamos identity badge photo.jpg",
+  "orig": [
+   3274,
+   4341
+  ],
+  "credit": "John von Neumann, Los Alamos ID badge photo, c. 1944. Courtesy Los Alamos National Laboratory",
+  "license": "Los Alamos: free use with attribution (PD LosAlamos)",
+  "source": "https://commons.wikimedia.org/wiki/File:John_von_Neumann_Los_Alamos_identity_badge_photo.jpg"
+ },
+ {
+  "id": "norc",
+  "commons": "IBM NORC.jpg",
+  "orig": [
+   661,
+   520
+  ],
+  "credit": "IBM NORC (Naval Ordnance Research Calculator). U.S. Navy photo, public domain",
+  "license": "Public domain (US Navy/federal work)",
+  "source": "https://commons.wikimedia.org/wiki/File:IBM_NORC.jpg"
+ },
+ {
+  "id": "ibm7090",
+  "commons": "IBM 7090 computer.jpg",
+  "orig": [
+   2566,
+   2009
+  ],
+  "credit": "IBM 7090 at NASA Ames Research Center, 1961. NASA, public domain",
+  "license": "Public domain (NASA)",
+  "source": "https://commons.wikimedia.org/wiki/File:IBM_7090_computer.jpg"
+ },
+ {
+  "id": "cdc7600-museum",
+  "commons": "CDC 7600.jc.jpg",
+  "orig": [
+   2912,
+   4158
+  ],
+  "credit": "CDC 7600 supercomputer. Photo: Jitze Couperus, CC BY 2.0",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:CDC_7600.jc.jpg"
+ },
+ {
+  "id": "cdc7600-llnl",
+  "commons": "1970s CDC 7600 at LLNL.jpg",
+  "orig": [
+   1017,
+   764
+  ],
+  "credit": "CDC 7600 at Lawrence Livermore National Laboratory, 1970s. Berkeley Lab Computing Sciences, CC BY 2.0",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:1970s_CDC_7600_at_LLNL.jpg"
+ },
+ {
+  "id": "frontier",
+  "commons": "Frontier Supercomputer (2).jpg",
+  "orig": [
+   3000,
+   2460
+  ],
+  "credit": "Frontier exascale supercomputer, Oak Ridge National Laboratory. Photo: OLCF at ORNL, CC BY 2.0",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Frontier_Supercomputer_(2).jpg"
+ },
+ {
+  "id": "voyager",
+  "commons": "Voyager spacecraft.jpg",
+  "orig": [
+   3017,
+   2494
+  ],
+  "credit": "Artist's concept of Voyager (PIA04495). NASA/JPL, public domain",
+  "license": "Public domain (NASA/JPL)",
+  "source": "https://commons.wikimedia.org/wiki/File:Voyager_spacecraft.jpg"
+ },
+ {
+  "id": "gauss-portrait",
+  "commons": "Carl Friedrich Gauss 1840 by Jensen.jpg",
+  "orig": [
+   1639,
+   2088
+  ],
+  "credit": "Christian Albrecht Jensen, Carl Friedrich Gauss, 1840. Wikimedia Commons, public domain",
+  "license": "Public domain (PD-Art; PD-1923 US)",
+  "source": "https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg"
  }
 ]

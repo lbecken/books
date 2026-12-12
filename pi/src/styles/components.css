@@ -295,3 +295,9 @@ h2, h3, .h2, .h3 { break-after: avoid; break-inside: avoid; }
 .qz { font: 500 10.5pt/1.3 var(--serif); color: var(--ink); padding: 1.6mm 2.4mm; background: var(--paper); border-left: 0.6mm solid var(--accent); }
 .upside { transform: rotate(180deg); text-align: right; color: var(--ink-2); }
 .bookcards.gallery > div.long .katex-display { font-size: 9.6pt; }
+
+/* the "Fact" verdict must not pick up the green pi-fact callout styling */
+.box.myth .verdict.fact { position: static; background: none; color: #2E8B57; padding: 1mm 1.6mm; font: 800 6.8pt/1 var(--sans-tight); }
+.box.myth .verdict.fact::before { content: none; }
+/* a row of four big numbers needs slightly smaller figures */
+.grid[data-keep-gap] > .stat .num { font-size: 21pt; }

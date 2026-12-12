@@ -88,7 +88,16 @@
       "num": 6,
       "id": "digits",
       "title": "The Digit Hunters",
-      "files": []
+      "files": [
+        "06-hunters/opener.html",
+        "06-hunters/eniac.html",
+        "06-hunters/million.html",
+        "06-hunters/chudnovsky.html",
+        "06-hunters/agm.html",
+        "06-hunters/bbp.html",
+        "06-hunters/trillions.html",
+        "06-hunters/how-many.html"
+      ]
     },
     {
       "num": 7,

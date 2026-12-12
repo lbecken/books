@@ -1,0 +1,91 @@
+<!-- Part 6.7 · How many digits do we need? Facts: research 01 §12 (JPL, Marc Rayman); maths 03 §P11 (all errors recomputed;
+     Voyager 1 one light-day on 18 Nov 2026 per NASA). Decimals needed per circle computed with a hydrogen atom = 2 Bohr radii. -->
+<article class="page" id="how-many" data-spread-start data-toc="How many digits do we need?">
+  <div class="live">
+    <div class="grid" style="column-gap:6mm">
+      <div class="c5">
+        <figure class="photo" style="height:84mm;background:#05070f"><img src="@img/voyager.jpg" alt="Artist's impression of a Voyager spacecraft" style="object-position:45% 50%"></figure>
+        <p class="cap" style="margin-top:1.6mm"><b>Voyager</b>, as imagined by a NASA artist. Launched in 1977, Voyager 1 is the most distant human-made object. NASA/JPL, public domain.</p>
+      </div>
+      <div class="c7">
+        <div class="kicker">Pasadena · today</div>
+        <h1>How many digits do we need?</h1>
+        <p class="standfirst">The record stands at 314 trillion decimals. <b>Engineers who steer spacecraft across the Solar System use fifteen. And thirty-seven would measure the whole visible universe to the width of an atom.</b></p>
+        <h3 style="margin-top:4mm">NASA's fifteen decimals</h3>
+        <p>Marc Rayman, an engineer at NASA's Jet Propulsion Laboratory, has explained that "for JPL's highest accuracy calculations, which are for interplanetary navigation, we use 3.141592653589793", that is, π to 15 decimal places.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <h3>A light-day from home</h3>
+        <p>On 18 November 2026 Voyager 1 became the first spacecraft to be a full light-day from Earth: about 25.9 billion km away. Imagine a circle centred on the Earth and passing through Voyager. Working out its circumference with NASA's 15 decimals, instead of the true π, gives an error of only <b>1.24 cm</b>, the width of a fingertip, on a circle 163 billion km round.</p>
+      </div>
+      <div class="c6">
+        <h3>The whole universe</h3>
+        <p>The observable universe is a sphere about 46 billion light-years in radius. To get the circumference of a circle that size right to within the width of one hydrogen atom, about a ten-billionth of a metre, you need <b>37 decimals</b> of π. Nothing in the physical world needs more.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2.4mm">Decimals needed to measure a circle's circumference to the width of one atom</h3>
+      <figure class="fig-fill"><include src="@dg/p6-decimals-needed.svg"/></figure>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="how-many-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl ks3">KS3</span><span class="lvl gcse">GCSE</span></span></div>
+        <h3>How big is the error? <span class="lvl ks3" style="transform:scale(.85)">KS3</span></h3>
+        <p>The circumference is \(C = 2\pi r\). If we use a value of π that is wrong by a small amount \(\varepsilon\), the circumference is wrong by</p>
+        \[ \Delta C = 2r \times \varepsilon. \]
+        <h3 style="margin-top:2mm">NASA's error <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>π − 3.141592653589793 = \(2.38 \times 10^{-16}\). One light-day is \(r = 2.59 \times 10^{13}\) m, so</p>
+        \[ \Delta C = 2 \times 2.59 \times 10^{13} \times 2.38 \times 10^{-16} \approx 1.24 \times 10^{-2}\ \text{m}. \]
+        <p style="margin:0">For the Earth itself (\(r = 6.38 \times 10^{6}\) m) the error is \(3 \times 10^{-9}\) m: about the size of a large molecule.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box try">
+          <div class="box-head">Try it: your own circle</div>
+          <p style="margin:0">Measure the diameter of a bicycle wheel. Work out its circumference with π = 3, 3.14 and 3.14159. How big is each error, in millimetres? How many decimals would you need before the error is smaller than the width of a hair (about 0.07&nbsp;mm)?</p>
+        </div>
+        <div class="box myth">
+          <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict myth">Myth</span></div>
+          <p style="margin:0"><b>"Scientists need trillions of digits of π."</b> No physical calculation needs more than about 40. The trillions are a test of computers and algorithms, and a search for patterns.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">How good is each value of π?</h3>
+      <table class="data">
+        <thead><tr><th>Value used</th><th class="num">Error in π</th><th>Error in the circumference of the Earth (40,075 km)</th></tr></thead>
+        <tbody>
+          <tr><td>3</td><td class="num mono">0.14</td><td>about 1,800 km: further than London to Rome</td></tr>
+          <tr><td>22⁄7</td><td class="num mono">0.0013</td><td>about 16 km: a long walk</td></tr>
+          <tr><td>3.14159</td><td class="num mono">0.0000027</td><td>about 34 m: a tennis court and a half</td></tr>
+          <tr><td>355⁄113</td><td class="num mono">0.00000027</td><td>about 3.4 m: a car</td></tr>
+          <tr class="hl"><td>NASA's 3.141592653589793</td><td class="num mono">0.00000000000000024</td><td>about 3 nanometres: a molecule</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6 box" style="background:var(--cream)">
+        <h3>So why keep going?</h3>
+        <p class="small" style="margin:0">Calculating π tests new computers and new ways of doing arithmetic with gigantic numbers, and pushes hardware to its limits for months on end. And there is a deep question nobody can answer: do all the digits 0 to 9 appear equally often for ever? The trillions are evidence, but not proof (Part 7).</p>
+      </div>
+      <div class="c6">
+        <div class="quote" style="font-size:12pt">For JPL's highest accuracy calculations, which are for interplanetary navigation, we use 3.141592653589793.<span class="who-said">Marc Rayman, NASA Jet Propulsion Laboratory</span></div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6 stat"><div class="num">85 million km</div><div class="txt">If the 37 decimals that measure the universe were written in a line 1&nbsp;cm long, the record's 314 trillion decimals would stretch 85 million km, more than halfway to the Sun.</div></div>
+      <div class="c6 fact">NASA's 3.141592653589793 is no special choice: it is the value of π built into almost every programming language, the closest a standard 64-bit computer number can get to π.</div>
+    </div>
+  </div>
+</article>
