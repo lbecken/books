@@ -4,23 +4,35 @@
     "commons": "Domenico-Fetti Archimedes 1620.jpg",
     "credit": "Domenico Fetti, Archimedes (Portrait of a Scholar), c. 1620. Gemäldegalerie Alte Meister, Dresden",
     "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg",
+    "orig": [
+      1364,
+      1818
+    ],
+    "keep": true,
+    "note": "original file (1364 px), downloaded before Wikimedia began refusing originals"
   },
   {
     "id": "euclid-ribera",
     "commons": "Jusepe de Ribera - Euclid - 2001.26 - J. Paul Getty Museum.jpg",
-    "width": 1280,
     "credit": "Jusepe de Ribera, Euclid, c. 1630–35. J. Paul Getty Museum, Los Angeles (Open Content)",
     "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Jusepe_de_Ribera_-_Euclid_-_2001.26_-_J._Paul_Getty_Museum.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Jusepe_de_Ribera_-_Euclid_-_2001.26_-_J._Paul_Getty_Museum.jpg",
+    "orig": [
+      3174,
+      4306
+    ]
   },
   {
     "id": "byrne-pythagoras",
     "commons": "Byrne 1847 Satz des Pythagoras Hochformat.jpg",
-    "width": 1280,
     "credit": "Oliver Byrne, The First Six Books of the Elements of Euclid (London, 1847), Proposition I.47",
     "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Byrne_1847_Satz_des_Pythagoras_Hochformat.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Byrne_1847_Satz_des_Pythagoras_Hochformat.jpg",
+    "orig": [
+      2526,
+      5272
+    ]
   },
   {
     "id": "rhind-section",
@@ -28,7 +40,10 @@
     "credit": "Rhind Mathematical Papyrus, British Museum",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Egyptian_A'h-mosè_or_Rhind_Papyrus_(1065x1330).png",
-    "width": 960
+    "orig": [
+      1065,
+      1330
+    ]
   },
   {
     "id": "rhind-detail",
@@ -36,7 +51,10 @@
     "credit": "Rhind Mathematical Papyrus (detail), British Museum EA 10057",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Rhind_Mathematical_Papyrus.jpg",
-    "width": 500
+    "orig": [
+      750,
+      449
+    ]
   },
   {
     "id": "moscow-papyrus",
@@ -44,7 +62,10 @@
     "credit": "Moscow Mathematical Papyrus, Problem 14. Pushkin State Museum of Fine Arts, Moscow",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Papyrus_moscow_4676-problem_14_part_1.jpg",
-    "width": 960
+    "orig": [
+      1024,
+      842
+    ]
   },
   {
     "id": "ybc7289",
@@ -52,7 +73,10 @@
     "credit": "YBC 7289, Yale Babylonian Collection. Photo: A. Urcia, Yale Peabody Museum of Natural History",
     "license": "CC0 1.0",
     "source": "https://commons.wikimedia.org/wiki/File:YBC-7289-OBV-REV.jpg",
-    "width": 1280
+    "orig": [
+      1920,
+      2665
+    ]
   },
   {
     "id": "palimpsest-pseudo",
@@ -60,7 +84,10 @@
     "credit": "Archimedes Palimpsest, fol. 1v, pseudocolour image. © The Owner of the Archimedes Palimpsest",
     "license": "CC BY 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:001v_pseudocolor_(9737597558).jpg",
-    "width": 1920
+    "orig": [
+      5116,
+      3844
+    ]
   },
   {
     "id": "archimedes-ribera",
@@ -68,7 +95,10 @@
     "credit": "Jusepe de Ribera, Archimedes, 1630. Museo del Prado, Madrid",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:José_de_Ribera_-_Arquímedes.jpg",
-    "width": 1280
+    "orig": [
+      2301,
+      2952
+    ]
   },
   {
     "id": "archimedes-mosaic",
@@ -76,7 +106,10 @@
     "credit": "Death of Archimedes, mosaic (18th century, formerly thought Roman). Liebieghaus, Frankfurt",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Archimedes_before_his_death_with_the_Roman_soldier,_Roman_mosaic.jpg",
-    "width": 1280
+    "orig": [
+      1570,
+      1200
+    ]
   },
   {
     "id": "cicero-tomb-west",
@@ -84,7 +117,10 @@
     "credit": "Benjamin West, Cicero Discovering the Tomb of Archimedes, 1804. Yale University Art Gallery",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Cicero_Discovering_the_Tomb_of_Archimedes_by_Benjamin_West.jpeg",
-    "width": 1920
+    "orig": [
+      5937,
+      4081
+    ]
   },
   {
     "id": "archimedes-1615",
@@ -92,22 +128,31 @@
     "credit": "Archimedes, Opera quae extant (Paris, 1615), title page. BEIC",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Archimedous_Panta_Sozomena.tif",
-    "width": 1280
+    "orig": [
+      4442,
+      6814
+    ]
   },
   {
     "id": "pantheon-dome",
     "commons": "Dome of Pantheon (Rome) - interior.jpg",
-    "width": 1920,
     "credit": "Dome and oculus of the Pantheon, Rome. Photo: Livioandronico2013",
     "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Dome_of_Pantheon_(Rome)_-_interior.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Dome_of_Pantheon_(Rome)_-_interior.jpg",
+    "orig": [
+      6016,
+      4000
+    ]
   },
   {
     "id": "stonehenge",
     "commons": "Stonehenge2007 07 30.jpg",
-    "width": 1920,
     "credit": "Stonehenge, Wiltshire. Photo: garethwiscombe",
     "license": "CC BY-SA 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg",
+    "orig": [
+      2816,
+      2112
+    ]
   }
 ]

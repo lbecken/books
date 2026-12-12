@@ -55,13 +55,13 @@ function expand(html, fileDir) {
     if (!fs.existsSync(p)) throw new Error(`include not found: ${src}`);
     return fs.readFileSync(p, 'utf8').replace(/<\?xml[^>]*\?>/, '');
   });
-  html = html.replace(/@img\//g, 'img/');
+  html = html.replace(/@img\//g, args.screen ? 'img-screen/' : rel(path.join(ROOT, 'assets', 'images')) + '/');
   html = html.replace(/@dg\//g, rel(path.join(ROOT, 'assets', 'diagrams')) + '/');
   return html;
 }
 
-// ---------- print copies of the pictures (build/img) ----------
-execFileSync('python3', [path.join(SRC, 'scripts', 'optimise_images.py')], { stdio: 'inherit' });
+// ---------- pictures: used as downloaded; --screen makes a lighter edition ----------
+if (args.screen) execFileSync('python3', [path.join(SRC, 'scripts', 'optimise_images.py')], { stdio: 'inherit' });
 
 // ---------- assemble ----------
 const only = args.only ? new Set(String(args.only).split(',')) : null;
@@ -240,6 +240,19 @@ console.log(`HTML: ${pages.length} pages, ${digitOffset.toLocaleString('en-GB')}
           }
         }
       }
+      // unbalanced pages: a big empty band above the folio (pages can opt out with data-allow-space)
+      if (live0 && !pg.hasAttribute('data-allow-space')) {
+        const L0 = live0.getBoundingClientRect();
+        let bottom = L0.top;
+        for (const el of live0.querySelectorAll('*')) {
+          if (el.closest('.katex') || el.closest('svg') && el.tagName.toLowerCase() !== 'svg') continue;
+          if (getComputedStyle(el).display === 'inline') continue;
+          const r = el.getBoundingClientRect();
+          if (r.height > 0 && r.width > 0) bottom = Math.max(bottom, r.bottom);
+        }
+        const gap = (L0.bottom - bottom) * 25.4 / 96;
+        if (gap > 22) out.push(`p${n}: ${Math.round(gap)} mm empty at the bottom of the page`);
+      }
       // content that runs out of the live area (unless marked as allowed)
       const live = pg.querySelector('.live');
       if (live) {
@@ -263,7 +276,7 @@ console.log(`HTML: ${pages.length} pages, ${digitOffset.toLocaleString('en-GB')}
 
   if (!args['no-pdf']) {
     fs.mkdirSync(DIST, { recursive: true });
-    const pdfPath = path.join(DIST, book.output || 'pi.pdf');
+    const pdfPath = path.join(DIST, args.screen ? 'pi-screen.pdf' : (book.output || 'pi.pdf'));
     await page.pdf({ path: pdfPath, width: '210mm', height: '297mm', printBackground: true,
                      preferCSSPageSize: true, outline: true, tagged: true });
     try {

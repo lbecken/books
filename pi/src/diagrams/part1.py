@@ -445,3 +445,26 @@ if __name__ == "__main__":
     s3 = 1.0
     print("Reuleaux triangle area / circle area (same width):", ((math.pi - math.sqrt(3)) / 2) / (math.pi / 4))
     print("Reuleaux triangle area (w=1):", (math.pi - math.sqrt(3)) / 2, " circle:", math.pi / 4)
+
+
+def polygon_ratio() -> SVG:
+    """Perimeter / distance across the corners for regular polygons, creeping up to pi."""
+    W, H = 178, 44
+    s = SVG(W, H)
+    ns = [3, 4, 5, 6, 8, 10, 12, 16, 24, 48, 96]
+    ch = Chart(s, 14, 4, 158, 30, (2.6, 120), (2.5, 3.2), xlog=True)
+    ch.grid(yticks=[2.6, 2.8, 3.0, 3.2], xticks=ns, yfmt=lambda v: f"{v:.1f}", xfmt=str, size=5.8)
+    ch.labels("number of sides (log scale)", "", size=6)
+    ch.hline(math.pi, stroke=ACCENT, sw=0.5, dash="1.2 0.8")
+    s.text(ch.x0 + 1.5, ch.Y(math.pi) - 1.4, "π = 3.14159…", size=6.4, weight=700, fill=ACCENT_DEEP)
+    vals = [n * math.sin(math.pi / n) for n in ns]
+    ch.line(ns, vals, stroke=INK3, sw=0.3)
+    ch.dots(ns, vals, r=1.0, fill=NAVY)
+    for n, v in zip(ns, vals):
+        if n in (3, 4, 6, 12, 96):
+            s.text(ch.X(n), ch.Y(v) - 2.2, f"{v:.3f}", size=5.6, anchor="middle", fill=INK2, family="mono")
+    return s
+
+
+if __name__ == "__main__":
+    polygon_ratio().save("p1-polygon-ratio.svg")

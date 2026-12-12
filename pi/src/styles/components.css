@@ -270,3 +270,9 @@ a.ref, a.ref:visited { color: var(--accent-deep); text-decoration: none; font-we
 
 /* Keep subheads with the text that follows them, also inside multi-column text */
 h2, h3, .h2, .h3 { break-after: avoid; break-inside: avoid; }
+
+/* Small cards in a grid, e.g. lists of books or works */
+.bookcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.bookcards > div { background: var(--tint); border-top: 0.6mm solid var(--accent); padding: 2.2mm 2.6mm 2.6mm;
+  font: 400 7.4pt/1.35 var(--sans); color: var(--ink-2); }
+.bookcards > div > b { display: block; font: 760 9pt/1.2 var(--serif); color: var(--ink); margin-bottom: 1mm; }
