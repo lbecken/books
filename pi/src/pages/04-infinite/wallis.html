@@ -1,0 +1,91 @@
+<!-- Part 4.1 · Wallis and Brouncker. Facts: research 01 §9.1–9.2, 10.3; maths 03 §A4; numbers computed. -->
+<article class="page" id="wallis" data-spread-start data-toc="Wallis's infinite product">
+  <div class="live">
+    <div class="grid" style="column-gap:6mm">
+      <div class="c4">
+        <figure class="photo" style="height:92mm;background:#fff"><img src="@img/wallis-engraving.jpg" alt="John Wallis, engraving by David Loggan" style="object-fit:contain"></figure>
+        <p class="cap" style="margin-top:1.6mm"><b>John Wallis</b> (1616–1703), engraved by David Loggan in 1678. Wellcome Collection, CC BY 4.0.</p>
+      </div>
+      <div class="c8">
+        <div class="kicker">Oxford · 1655</div>
+        <h1>Wallis's infinite product</h1>
+        <p class="standfirst">In 1655 the Oxford professor John Wallis found a way to write π using nothing but whole numbers, multiplied together for ever. <b>His friend Lord Brouncker immediately turned it into something even stranger: a fraction that never ends.</b></p>
+        <h3 style="margin-top:4mm">A mathematician and codebreaker</h3>
+        <p>During the English Civil War, Wallis decoded captured Royalist letters for Parliament. In 1649 he became Savilian Professor of Geometry at Oxford, a post he held for more than fifty years. He introduced the symbol ∞ for infinity, and he was a founding member of the Royal Society.</p>
+      </div>
+    </div>
+
+    <div style="margin:5mm 0 1mm;text-align:center;font-size:15pt">\[ \frac{\pi}{2} = \frac{2}{1}\cdot\frac{2}{3}\cdot\frac{4}{3}\cdot\frac{4}{5}\cdot\frac{6}{5}\cdot\frac{6}{7}\cdot\frac{8}{7}\cdot\frac{8}{9}\cdots \]</div>
+    <p class="cap" style="text-align:center">Wallis's product, from his book <i>Arithmetica Infinitorum</i>, "The Arithmetic of the Infinite" (1656).</p>
+
+    <div class="grid" style="margin-top:5mm;column-gap:7mm">
+      <div class="c7">
+        <figure class="fig-fill"><include src="@dg/p4-wallis-curves.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>The missing curve.</b> The areas under (1 − <i>x</i>²)<sup><i>n</i></sup> from 0 to 1 are 1, ⅔, 8⁄15, 16⁄35, … for whole numbers <i>n</i>. The quarter circle is the case <i>n</i> = ½, and its area is π⁄4.</p>
+      </div>
+      <div class="c5">
+        <h3>Filling in the gap</h3>
+        <p>Wallis wanted the area of a quarter circle, which is π/4. He could already find the areas under curves like (1 − <i>x</i>²), (1 − <i>x</i>²)² and (1 − <i>x</i>²)³, but the quarter circle is (1 − <i>x</i>²) to the power ½, which sat awkwardly between them. Wallis studied the pattern of the whole-number answers and guessed how to "fill in" the missing one. He called the idea <b>interpolation</b>, a word he invented.</p>
+        <h3>An answer nobody believed</h3>
+        <p>The result was a product of fractions that goes on for ever, creeping up towards π/2. It was so unexpected that the Dutch scientist Christiaan Huygens at first refused to believe it, until he was shown that it really did give the right numbers.</p>
+      </div>
+    </div>
+  </div>
+  </div>
+</article>
+
+<article class="page" id="wallis-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c7">
+        <h2>Creeping up on π</h2>
+        <figure class="fig-fill"><include src="@dg/p4-wallis.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Always too small, never there.</b> Twice the product after 1, 2, 5, 10 and 100 pairs of fractions.</p>
+      </div>
+      <div class="c5">
+        <h3 style="margin-top:2mm">Brouncker's endless fraction</h3>
+        <div style="font-size:11pt;margin:3mm 0">\[ \frac{4}{\pi} = 1 + \cfrac{1^2}{2 + \cfrac{3^2}{2 + \cfrac{5^2}{2 + \cfrac{7^2}{2 + \cdots}}}} \]</div>
+        <p class="small">William, Viscount Brouncker, answered Wallis's product with this <b>continued fraction</b>, a fraction whose bottom contains another fraction, and so on for ever. Wallis printed it in his book. Brouncker later became the first President of the Royal Society.</p>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span><span class="lvl further">Further</span></span></div>
+        <h3>Wallis from a modern integral <span class="lvl further" style="transform:scale(.85)">Further</span></h3>
+        <p>Let \(I_n = \int_0^{\pi/2}\sin^n x\,\mathrm{d}x\). Integrating by parts gives \(I_n = \frac{n-1}{n}I_{n-2}\), with \(I_0 = \frac{\pi}{2}\) and \(I_1 = 1\). So</p>
+        \[ I_{2n} = \frac{1\cdot3\cdots(2n-1)}{2\cdot4\cdots 2n}\cdot\frac{\pi}{2}, \qquad I_{2n+1} = \frac{2\cdot4\cdots 2n}{3\cdot5\cdots(2n+1)}. \]
+        <p>Since \(I_{2n+1} \le I_{2n} \le I_{2n-1}\), the ratio \(I_{2n}/I_{2n+1} \to 1\), and rearranging gives Wallis's product.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="fact">Brouncker's fraction is the Mādhava–Leibniz series in disguise. Stop it after 1, 2, 3, … layers and you get exactly 4(1 − ⅓ + ⅕), 4(1 − ⅓ + ⅕ − 1⁄7), …: 3.4667, 2.8952, and so on.</div>
+        <div class="box" style="background:var(--cream)">
+          <h3>Wallis versus Hobbes</h3>
+          <p class="small" style="margin:0">The philosopher Thomas Hobbes claimed to have squared the circle, and Wallis took his "proofs" apart. Their quarrel ran from 1655 to 1679. Wallis wrote of Hobbes: "If he is mad, he is not likely to be convinced by reason."</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:5mm">
+      <div class="c7">
+        <h3 style="margin-bottom:2mm">Slow but sure</h3>
+        <table class="data">
+          <thead><tr><th>Fractions multiplied</th><th class="num">2 × product</th><th class="num">Correct decimals</th></tr></thead>
+          <tbody>
+            <tr><td>2</td><td class="num mono">2.6667</td><td class="num">0</td></tr>
+            <tr><td>4</td><td class="num mono">2.8444</td><td class="num">0</td></tr>
+            <tr><td>10</td><td class="num mono">3.0022</td><td class="num">0</td></tr>
+            <tr><td>20</td><td class="num mono">3.0677</td><td class="num">0</td></tr>
+            <tr><td>200</td><td class="num mono">3.1338</td><td class="num">1</td></tr>
+            <tr class="hl"><td>2,000</td><td class="num mono">3.1408</td><td class="num">2</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.4mm">Wallis's product is beautiful but slow: two thousand fractions give only 3.14.</p>
+      </div>
+      <div class="c5 box try">
+        <div class="box-head">Try it: Wallis on a calculator</div>
+        <p class="small">Start with 2. Multiply by 2⁄1, then 2⁄3, then 4⁄3, then 4⁄5, and so on, writing down the answer each time.</p>
+        <p class="small" style="margin:0">The answers jump above and below π: 4, 2.67, 3.56, 2.84, 3.41, … Each pair of steps lands a little closer. Can you see why the product must end up between any two neighbouring answers?</p>
+      </div>
+    </div>
+  </div>
+  </div>
+</article>

@@ -230,7 +230,7 @@ console.log(`HTML: ${pages.length} pages, ${digitOffset.toLocaleString('en-GB')}
       if (free < px(4)) continue;
       // slots: gaps before top-level blocks (not the title block) and between rows of grids
       const targets = flow.filter((k, i) => i > 0 && !k.matches('h1, .standfirst, .kicker'));
-      const grids = flow.filter(k => getComputedStyle(k).display === 'grid').map(g => [g, rowsOf(g) - 1]).filter(([, r]) => r > 0);
+      const grids = flow.filter(k => getComputedStyle(k).display === 'grid' && !k.matches('.bookcards, [data-keep-gap]')).map(g => [g, rowsOf(g) - 1]).filter(([, r]) => r > 0);
       const slots = targets.length + grids.reduce((a, [, r]) => a + r, 0) + (abs.length ? 1 : 0);
       if (!slots) continue;
       const add = Math.min(free / slots, px(14));
@@ -316,6 +316,36 @@ console.log(`HTML: ${pages.length} pages, ${digitOffset.toLocaleString('en-GB')}
   if (!args['no-pdf']) {
     fs.mkdirSync(DIST, { recursive: true });
     const pdfPath = path.join(DIST, args.screen ? 'pi-screen.pdf' : (book.output || 'pi.pdf'));
+    // print prepress: every image at PPI (default 300, the print standard) for the size it is printed at;
+    // originals in assets/images are untouched. --ppi=400 for more, --full-res to embed the originals.
+    if (!args.screen && !args['full-res']) {
+      const PPI = Number(args.ppi || 300);
+      const need = await page.evaluate((PPI) => {
+        const out = {};
+        for (const img of document.querySelectorAll('article.page img')) {
+          const r = img.getBoundingClientRect();
+          if (!r.width || !img.naturalWidth) continue;
+          const fit = getComputedStyle(img).objectFit;
+          const sx = r.width / img.naturalWidth, sy = r.height / img.naturalHeight;
+          const s = (fit === 'contain' || fit === 'scale-down') ? Math.min(sx, sy) : Math.max(sx, sy);
+          const file = decodeURIComponent(new URL(img.src).pathname);
+          out[file] = Math.max(out[file] || 0, img.naturalWidth * s * PPI / 96);
+        }
+        return out;
+      }, PPI);
+      const needFile = path.join(BUILD, 'prepress.json');
+      fs.writeFileSync(needFile, JSON.stringify(need, null, 1));
+      const map = JSON.parse(execFileSync('python3', [path.join(SRC, 'scripts', 'prepress_images.py'), needFile],
+                                          { stdio: ['ignore', 'pipe', 'inherit'] }).toString());
+      await page.evaluate(async (map) => {
+        const imgs = [...document.querySelectorAll('article.page img')];
+        for (const img of imgs) {
+          const file = decodeURIComponent(new URL(img.src).pathname);
+          if (map[file] && map[file] !== file) img.src = 'file://' + map[file];
+        }
+        await Promise.all(imgs.map(i => i.decode().catch(() => {})));
+      }, map);
+    }
     await page.pdf({ path: pdfPath, width: '210mm', height: '297mm', printBackground: true,
                      preferCSSPageSize: true, outline: true, tagged: true });
     try {

@@ -272,7 +272,7 @@ a.ref, a.ref:visited { color: var(--accent-deep); text-decoration: none; font-we
 h2, h3, .h2, .h3 { break-after: avoid; break-inside: avoid; }
 
 /* Small cards in a grid, e.g. lists of books or works */
-.bookcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.bookcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm; }
 .bookcards > div { background: var(--tint); border-top: 0.6mm solid var(--accent); padding: 2.2mm 2.6mm 2.6mm;
   font: 400 7.4pt/1.35 var(--sans); color: var(--ink-2); }
 .bookcards > div > b { display: block; font: 760 9pt/1.2 var(--serif); color: var(--ink); margin-bottom: 1mm; }
@@ -285,3 +285,13 @@ h2, h3, .h2, .h3 { break-after: avoid; break-inside: avoid; }
   box-shadow: inset 0 0 0 0.6mm rgba(255,255,255,.35), inset 0 0 6mm rgba(0,0,0,.12);
 }
 .stone .digits { font: 600 10.6pt/1.45 var(--mono); letter-spacing: 0.04em; color: #3A362F; }
+
+/* A gallery of formulas: bigger maths, centred */
+.bookcards.gallery > div { text-align: center; padding: 3mm 3mm 3.4mm; }
+.bookcards.gallery > div > b { text-align: left; }
+.bookcards.gallery .katex-display { margin: 2.4mm 0 0.6mm; font-size: 11.5pt; color: var(--ink); }
+
+/* quiz items and upside-down answers */
+.qz { font: 500 10.5pt/1.3 var(--serif); color: var(--ink); padding: 1.6mm 2.4mm; background: var(--paper); border-left: 0.6mm solid var(--accent); }
+.upside { transform: rotate(180deg); text-align: right; color: var(--ink-2); }
+.bookcards.gallery > div.long .katex-display { font-size: 9.6pt; }

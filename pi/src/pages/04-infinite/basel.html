@@ -1,0 +1,95 @@
+<!-- Part 4.5 · The Basel problem. Facts: research 01 §9.11; maths 03 §A5–A6, N6; numbers computed. -->
+<article class="page" id="basel" data-spread-start data-toc="The Basel problem">
+  <div class="live">
+    <div class="kicker">St Petersburg · 1734</div>
+    <h1>The Basel problem</h1>
+    <p class="standfirst" style="max-width:165mm">What do you get if you add up one over every square number, 1 + ¼ + ⅑ + 1⁄16 + …, for ever? The question defeated the best mathematicians in Europe for more than eighty years. <b>In 1734 the young Euler found the astonishing answer: π²⁄6.</b></p>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c7">
+        <figure class="fig-fill"><include src="@dg/p4-basel-squares.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Every square fits in a box.</b> Squares with sides 1, ½, ⅓, ¼, … have areas 1, ¼, ⅑, 1⁄16, … Stacked in columns of widths 1, ½, ¼, …, they all fit inside a 2-by-1 box, so the total is less than 2. Euler showed it is exactly π²⁄6 = 1.6449…</p>
+      </div>
+      <div class="c5">
+        <h3>A problem from Basel</h3>
+        <p>The Italian Pietro Mengoli posed the question in 1650. It became famous through the Bernoulli family of Basel, Switzerland, who tried hard and failed. It is named after their city, which was also Euler's home town.</p>
+        <h3>Where is the circle?</h3>
+        <p>There are no circles in 1 + ¼ + ⅑ + …, just whole numbers squared. Yet π appears. Euler's answer was the first sign that π is not only about circles: it is woven into the arithmetic of whole numbers themselves.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:5mm;column-gap:7mm">
+      <div class="c6">
+        <h3>Euler's daring argument</h3>
+        <p>Euler treated the sine function as if it were a polynomial with infinitely many factors, one for each place where it crosses zero, and compared it with its infinite series. Matching the two gave the answer in a few lines. The argument was bold rather than rigorous, but the numbers agreed to many decimals, and Euler later found sound proofs.</p>
+        <h3>More gifts from the same idea</h3>
+        <p>The same method gave the sums for fourth powers, sixth powers and every other even power, each one a power of π divided by a whole number. Odd powers turned out to be much harder: nobody has found a neat formula for 1 + ⅛ + 1⁄27 + … to this day.</p>
+      </div>
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">Euler's sums of powers</h3>
+        <table class="data">
+          <thead><tr><th>Add up</th><th class="num">Exact value</th><th class="num">Decimal</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td>1 + ¼ + ⅑ + …</td><td class="num">π²⁄6</td><td class="num mono">1.644934</td></tr>
+            <tr><td>1 + ⅛ + 1⁄27 + …</td><td class="num"><i>unknown</i></td><td class="num mono">1.202057</td></tr>
+            <tr><td>1 + 1⁄16 + 1⁄81 + …</td><td class="num">π⁴⁄90</td><td class="num mono">1.082323</td></tr>
+            <tr><td>1 + 1⁄64 + 1⁄729 + …</td><td class="num">π⁶⁄945</td><td class="num mono">1.017343</td></tr>
+            <tr><td>1 + 1⁄256 + 1⁄6561 + …</td><td class="num">π⁸⁄9450</td><td class="num mono">1.004077</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.4mm"><b>Squares, cubes, fourth powers …</b> Every even power gives π. For cubes, Roger Apéry proved in 1978 that the sum is irrational, but whether it has any simple link to π is still a mystery.</p>
+      </div>
+    </div>
+
+    <div class="quote" style="margin-top:6mm;max-width:160mm">If anyone finds and communicates to us that which has so far eluded our efforts, great will be our gratitude.<span class="who-said">Jacob Bernoulli on the Basel problem, 1689</span></div>
+  </div>
+</article>
+
+<article class="page" id="basel-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c7">
+        <h2>Closing in on π²⁄6</h2>
+        <figure class="fig-fill"><include src="@dg/p4-basel-chart.svg"/></figure>
+      </div>
+      <div class="c5">
+        <table class="data" style="margin-top:10mm">
+          <thead><tr><th class="num">Terms</th><th class="num">Sum</th><th class="num">√(6 × sum)</th></tr></thead>
+          <tbody>
+            <tr><td class="num">10</td><td class="num mono">1.549768</td><td class="num mono">3.04936</td></tr>
+            <tr><td class="num">1,000</td><td class="num mono">1.643935</td><td class="num mono">3.14064</td></tr>
+            <tr class="hl"><td class="num">1,000,000</td><td class="num mono">1.644933</td><td class="num mono">3.14159</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.4mm"><b>π from square numbers.</b> Multiply the sum by 6 and take the square root: a million terms give π to five decimals.</p>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl further">Further</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>Euler's argument <span class="lvl further" style="transform:scale(.85)">Further</span></h3>
+        <p>The function \(\frac{\sin x}{x}\) is zero at \(x = \pm\pi, \pm2\pi, \dots\), so Euler wrote it as a product:</p>
+        \[ \frac{\sin x}{x} = \Bigl(1 - \frac{x^2}{\pi^2}\Bigr)\Bigl(1 - \frac{x^2}{4\pi^2}\Bigr)\Bigl(1 - \frac{x^2}{9\pi^2}\Bigr)\cdots \]
+        <p>Its Maclaurin series is \(1 - \frac{x^2}{6} + \cdots\). Multiplying out the product, the \(x^2\) term is \(-\frac{x^2}{\pi^2}\left(1 + \frac14 + \frac19 + \cdots\right)\). Comparing,</p>
+        \[ 1 + \frac14 + \frac19 + \cdots = \frac{\pi^2}{6}. \]
+        <p class="small" style="margin:0"><span class="lvl uni">Beyond</span> Making the product step rigorous needs the Weierstrass factorisation theorem (1876).</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box try">
+          <div class="box-head">Try it: the Basel sum</div>
+          <p style="margin:0">In a spreadsheet, put 1 to 1,000 in column A, <span class="mono">=1/A1^2</span> in column B, and the running total in column C. Then work out <span class="mono">=SQRT(6*C1000)</span>. How many decimals of π do you get?</p>
+        </div>
+        <div class="fact">The same number turns up in a surprising place: pick two whole numbers at random, and the chance that they have no common factor is 6⁄π², about 61% (Part 7).</div>
+      </div>
+    </div>
+
+    <div style="margin-top:5mm">
+      <figure class="fig-fill"><include src="@dg/p4-sinc.svg"/></figure>
+      <p class="cap" style="margin-top:1mm"><b>Euler's starting point.</b> The graph of sin <i>x</i> ⁄ <i>x</i> crosses zero at π, 2π, 3π, … and at −π, −2π, −3π, …, just as a polynomial crosses zero at its roots. Each pair of crossings gives Euler one factor of his product.</p>
+    </div>
+
+    <div class="box" style="margin-top:5mm;background:var(--cream)">
+      <h3>From Basel to a million-dollar problem</h3>
+      <p class="small" style="margin:0">Euler's sums are values of what is now called the <b>zeta function</b>, ζ(<i>s</i>) = 1 + 1⁄2<sup><i>s</i></sup> + 1⁄3<sup><i>s</i></sup> + …, so the Basel problem says ζ(2) = π²⁄6. Euler also linked ζ to the prime numbers. In 1859 Bernhard Riemann extended the function, and his guess about where it equals zero, the Riemann hypothesis, is one of the seven Millennium Prize Problems, with a reward of one million dollars. It is still unsolved.</p>
+    </div>
+  </div>
+</article>

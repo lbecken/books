@@ -61,7 +61,15 @@
       "num": 4,
       "id": "infinite",
       "title": "The Infinite Revolution",
-      "files": []
+      "files": [
+        "04-infinite/opener.html",
+        "04-infinite/wallis.html",
+        "04-infinite/calculus.html",
+        "04-infinite/machin-jones.html",
+        "04-infinite/euler.html",
+        "04-infinite/basel.html",
+        "04-infinite/lambert.html"
+      ]
     },
     {
       "num": 5,

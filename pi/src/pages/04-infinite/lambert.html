@@ -1,0 +1,101 @@
+<!-- Part 4.6 · Lambert, Legendre. Facts: research 01 §9.15–9.17, 7.3, 3.1. -->
+<article class="page" id="lambert" data-spread-start data-toc="π is not a fraction">
+  <div class="live">
+    <div class="grid" style="column-gap:6mm">
+      <div class="c4">
+        <figure class="photo" style="height:72mm;background:#fff"><img src="@img/lambert-portrait.png" alt="Johann Heinrich Lambert" style="object-fit:contain"></figure>
+        <p class="cap" style="margin-top:1.6mm"><b>Johann Heinrich Lambert</b> (1728–1777), lithograph by Godefroy Engelmann, 1829. Public domain.</p>
+      </div>
+      <div class="c8">
+        <div class="kicker">Berlin · 1768</div>
+        <h1>π is not a fraction</h1>
+        <p class="standfirst">For two thousand years people suspected that π could never be written exactly as a fraction. <b>In the 1760s Johann Heinrich Lambert, a largely self-taught scientist working in Berlin, finally proved it.</b></p>
+        <h3 style="margin-top:4mm">A self-taught genius</h3>
+        <p>Lambert was born in Mulhouse in 1728, the son of a tailor, and left school at twelve. He taught himself mathematics, physics, astronomy and philosophy, and in 1765 joined the Berlin Academy. Map-makers still use his map projections, and chemists his law of how light is absorbed.</p>
+      </div>
+    </div>
+
+    <div class="cols2" style="margin-top:5mm">
+      <h3>The proof</h3>
+      <p>Lambert used a continued fraction for the tangent function. He showed that if <i>x</i> is any fraction other than zero, then tan <i>x</i> cannot be a fraction. But tan(π⁄4) = 1, which certainly is a fraction. So π⁄4 cannot be a fraction, and neither can π.</p>
+      <h3>A date that confuses everyone</h3>
+      <p>Many books say Lambert proved π irrational in 1761. In fact his paper was read to the Berlin Academy in 1767 and printed in 1768, in a volume of the Academy's proceedings labelled with the year 1761.</p>
+      <h3>Long suspected</h3>
+      <p>Around 1030 the Persian scholar al-Bīrūnī wrote that the ratio of circumference to diameter is irrational, and in 1168 Maimonides said it "is never possible to express it precisely". They were right, but nobody could prove it until Lambert.</p>
+      <h3>Then π²</h3>
+      <p>In 1794 the French mathematician Adrien-Marie Legendre went further and proved that π² is irrational too. Lambert himself guessed that π was even stranger, not the answer to any equation with whole numbers. That was proved in 1882 (Part 5).</p>
+    </div>
+
+    <div class="grid" style="margin-top:5mm;column-gap:7mm">
+      <div class="c7">
+        <figure class="fig-fill"><include src="@dg/p4-convergents.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Close, but never equal.</b> The best fractions for π, by size of denominator, land alternately above and below it. Each is far closer than the last (the scale is logarithmic), but none of them ever hits π exactly.</p>
+      </div>
+      <div class="c5">
+        <h3>The best fractions</h3>
+        <p>π has its own endless continued fraction:</p>
+        <div style="font-size:10pt;margin:1mm 0 2mm">\[ \pi = 3 + \cfrac{1}{7 + \cfrac{1}{15 + \cfrac{1}{1 + \cfrac{1}{292 + \cdots}}}} \]</div>
+        <p>Cutting it off gives 22⁄7, 333⁄106, 355⁄113, … The big 292 is why Zu Chongzhi's 355⁄113 (Part 3) is so astonishingly good. Lambert's proof shows that the fraction never stops.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="lambert-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c7">
+        <h2>Lambert's key</h2>
+        <div style="font-size:13pt;margin:3mm 0 2mm">\[ \tan x = \cfrac{x}{1 - \cfrac{x^2}{3 - \cfrac{x^2}{5 - \cfrac{x^2}{7 - \cdots}}}} \]</div>
+        <p class="cap" style="text-align:center">Lambert's continued fraction for the tangent, the key to his proof.</p>
+      </div>
+      <div class="c5 box try" style="align-self:start;margin-top:2mm">
+        <div class="box-head">Try it: Lambert's fraction</div>
+        <p class="small">Take <i>x</i> = 1 (an angle of 1 radian). Work from the bottom up: 7, then 5 − 1⁄7, then 3 − 1 ÷ (that), then 1 − 1 ÷ (that), and finally 1 ÷ (that).</p>
+        <p class="small" style="margin:0">You should get 1.55738. Now press tan 1 on a calculator in radian mode: 1.55741. Add the next layer, 9, and you get 1.557407, correct to six decimals.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:5mm">
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>What "irrational" means <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>A number is <b>rational</b> if it can be written as \(\frac{a}{b}\) with whole numbers \(a\) and \(b\). Its decimals then either stop or repeat. <b>Irrational</b> numbers, such as \(\sqrt2\) and π, cannot be written this way, and their decimals never repeat.</p>
+        <h3 style="margin-top:2mm">The idea of Lambert's proof <span class="lvl uni" style="transform:scale(.85)">Beyond</span></h3>
+        <p>If \(x = \frac{p}{q}\), the continued fraction for \(\tan x\) has terms \(\frac{p^2}{q^2}\), \(3\), \(5\), \(7\), … The odd numbers grow without limit while \(p^2/q^2\) stays fixed, and Lambert showed that such a fraction can never end, so its value cannot be rational. A modern one-page proof, by Ivan Niven (1947), is in Part 7.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="who" style="grid-template-columns:24mm 1fr">
+          <div class="portrait" style="width:24mm;height:24mm"><img src="@img/legendre-caricature.jpg" alt="" style="object-position:25% 35%"></div>
+          <div><div class="name">Adrien-Marie Legendre</div><div class="dates">1752–1833 · Paris</div></div>
+          <div style="grid-column:1 / -1;margin-top:1.6mm">Proved π² irrational in 1794. The only surviving likeness of him is this watercolour caricature of 1820, by Julien-Léopold Boilly. Public domain.</div>
+        </div>
+        <div class="box myth">
+          <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict myth">Myth</span></div>
+          <p style="margin:0"><b>"Irrational numbers have no pattern in their digits."</b> They never <i>repeat</i>, but they can have patterns: 0.101001000100001…, with ever longer runs of zeros, is irrational.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:5mm">
+      <h3 style="margin-bottom:5mm">What kind of number is π?</h3>
+      <div class="timeline">
+        <div class="ev"><div class="yr">c. 1030</div><div class="tx"><b>al-Bīrūnī</b> calls the ratio irrational.</div></div>
+        <div class="ev"><div class="yr">1168</div><div class="tx"><b>Maimonides</b>: it can never be expressed precisely.</div></div>
+        <div class="ev"><div class="yr">1768</div><div class="tx"><b>Lambert</b> proves π irrational.</div></div>
+        <div class="ev"><div class="yr">1794</div><div class="tx"><b>Legendre</b> proves π² irrational.</div></div>
+        <div class="ev"><div class="yr">1882</div><div class="tx"><b>Lindemann</b> proves π transcendental (Part 5).</div></div>
+        <div class="ev"><div class="yr">today</div><div class="tx">Is π <b>normal</b>, with all digits equally common? Unknown (Part 7).</div></div>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top:6mm;background:var(--cream)">
+      <h3>Quick quiz: rational or irrational?</h3>
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:2mm 4mm;margin-top:2.4mm" data-keep-gap>
+        <div class="qz">a. 22⁄7</div><div class="qz">b. √2</div><div class="qz">c. 0.333…</div><div class="qz">d. π⁄2</div>
+        <div class="qz">e. √9</div><div class="qz">f. 0.1010010001…</div><div class="qz">g. 0.142857142857…</div><div class="qz">h. 355⁄113</div>
+      </div>
+      <p class="small upside" style="margin:3mm 0 0">Answers: rational: a, c (= ⅓), e (= 3), g (= 1⁄7), h. Irrational: b, d, f.</p>
+    </div>
+  </div>
+</article>

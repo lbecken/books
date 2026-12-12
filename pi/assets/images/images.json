@@ -308,5 +308,137 @@
     "credit": "Bas-relief of Aryabhata, Shaheedi Park, Delhi. Wikimedia Commons, CC0",
     "license": "CC0 1.0",
     "source": "https://commons.wikimedia.org/wiki/File:Bas-relief_of_Aryabhatta.jpg"
+  },
+  {
+    "id": "wallis-engraving",
+    "commons": "Portrait of John Wallis by D. Loggan; 1678 Wellcome M0011983.jpg",
+    "orig": [
+      2877,
+      3782
+    ],
+    "credit": "David Loggan, John Wallis, engraving, 1678. Wellcome Collection, CC BY 4.0",
+    "license": "CC BY 4.0 (Wellcome Collection)",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_John_Wallis_by_D._Loggan;_1678_Wellcome_M0011983.jpg"
+  },
+  {
+    "id": "gregory-portrait",
+    "commons": "James Gregory. Stipple engraving by E. Harding after Count H Wellcome V0002397.jpg",
+    "orig": [
+      2212,
+      3371
+    ],
+    "credit": "Edward Harding after the Earl of Buchan, James Gregory, stipple engraving. Wellcome Collection, CC BY 4.0",
+    "license": "CC BY 4.0 (Wellcome Collection)",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Gregory._Stipple_engraving_by_E._Harding_after_Count_H_Wellcome_V0002397.jpg"
+  },
+  {
+    "id": "leibniz-portrait",
+    "commons": "Gottfried Wilhelm Leibniz, Bernhard Christoph Francke.jpg",
+    "orig": [
+      4486,
+      5538
+    ],
+    "credit": "Christoph Bernhard Francke, Gottfried Wilhelm Leibniz, c. 1695. Herzog Anton Ulrich-Museum, Braunschweig. Wikimedia Commons, public domain",
+    "license": "Public domain (PD-old-100; PD Mark; Commons notes a US tag is missing)",
+    "source": "https://commons.wikimedia.org/wiki/File:Gottfried_Wilhelm_Leibniz,_Bernhard_Christoph_Francke.jpg"
+  },
+  {
+    "id": "newton-portrait",
+    "commons": "Portrait of Sir Isaac Newton, 1689.jpg",
+    "orig": [
+      2218,
+      2671
+    ],
+    "credit": "Sir Godfrey Kneller, Isaac Newton, 1689. Wikimedia Commons, public domain",
+    "license": "Public domain (PD-Art; PD-1923 US)",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689.jpg"
+  },
+  {
+    "id": "jones-portrait",
+    "commons": "William Jones by William Hogarth.jpg",
+    "orig": [
+      2400,
+      3039
+    ],
+    "credit": "William Hogarth, William Jones, c. 1740. National Portrait Gallery, London (NPG 5734). Wikimedia Commons, public domain",
+    "license": "Public domain (PD-Art, PD-old-100). FLAG: third-party copyright claim (NPG)",
+    "source": "https://commons.wikimedia.org/wiki/File:William_Jones_by_William_Hogarth.jpg"
+  },
+  {
+    "id": "synopsis-pi",
+    "commons": "Synopsis Palmariorum Matheseos pi.jpg",
+    "orig": [
+      767,
+      443
+    ],
+    "credit": "William Jones, Synopsis Palmariorum Matheseos (London 1706), p. 263: the first use of π for the circle ratio. Wikimedia Commons, public domain",
+    "license": "Public domain (PD Mark; PD-1923 US)",
+    "source": "https://commons.wikimedia.org/wiki/File:Synopsis_Palmariorum_Matheseos_pi.jpg"
+  },
+  {
+    "id": "euler-portrait",
+    "commons": "Leonhard Euler.jpg",
+    "orig": [
+      4672,
+      6040
+    ],
+    "credit": "Jakob Emanuel Handmann, Leonhard Euler, pastel, 1753. Kunstmuseum Basel. Wikimedia Commons, public domain",
+    "license": "Public domain (PD-Art, PD-old-100; PD-1923 US)",
+    "source": "https://commons.wikimedia.org/wiki/File:Leonhard_Euler.jpg"
+  },
+  {
+    "id": "euler-introductio",
+    "commons": "Introductio in analysin infinitorum. T. 1 - Leonhard Euler, 1748 (title page).jpg",
+    "orig": [
+      2273,
+      3007
+    ],
+    "credit": "Leonhard Euler, Introductio in analysin infinitorum, vol. 1 (Lausanne 1748), title page. Wikimedia Commons, public domain",
+    "license": "Public domain (PD-old-100; PD-1923 US)",
+    "source": "https://commons.wikimedia.org/wiki/File:Introductio_in_analysin_infinitorum._T._1_-_Leonhard_Euler,_1748_(title_page).jpg"
+  },
+  {
+    "id": "lambert-portrait",
+    "commons": "Johann Heinrich Lambert 1829 Engelmann.png",
+    "orig": [
+      1151,
+      1164
+    ],
+    "credit": "Godefroy Engelmann, Johann Heinrich Lambert, lithograph, 1829. Wikimedia Commons, public domain",
+    "license": "Public domain by age (licence page not opened)",
+    "source": "https://commons.wikimedia.org/wiki/File:Johann_Heinrich_Lambert_1829_Engelmann.png"
+  },
+  {
+    "id": "legendre-caricature",
+    "commons": "Legendre and Fourier (1820).jpg",
+    "orig": [
+      691,
+      563
+    ],
+    "credit": "Julien-Léopold Boilly, caricatures of Adrien-Marie Legendre and Joseph Fourier, watercolour, 1820. Bibliothèque de l'Institut de France. Wikimedia Commons, public domain",
+    "license": "Public domain (PD-old; Commons notes a US tag is missing)",
+    "source": "https://commons.wikimedia.org/wiki/File:Legendre_and_Fourier_(1820).jpg"
+  },
+  {
+    "id": "gregory-vera",
+    "commons": "Gregory - Vera circuli et hyperbolae quadratura, in propria sua proportionis specie, inventa et demonstrata, 1667 - 878952.jpg",
+    "orig": [
+      1181,
+      1652
+    ],
+    "credit": "James Gregory, Vera circuli et hyperbolae quadratura (Padua 1667), title page. BEIC, Wikimedia Commons, public domain",
+    "license": "Public domain (PD-old-100; PD-1923 US)",
+    "source": "https://commons.wikimedia.org/wiki/File:Gregory_-_Vera_circuli_et_hyperbolae_quadratura,_in_propria_sua_proportionis_specie,_inventa_et_demonstrata,_1667_-_878952.jpg"
+  },
+  {
+    "id": "buffon-portrait",
+    "commons": "Buffon 1707-1788.jpg",
+    "orig": [
+      765,
+      1134
+    ],
+    "credit": "François-Hubert Drouais, Buffon, 1753. Musée Buffon, Montbard. Wikimedia Commons, public domain",
+    "license": "Public domain (PD-Art; PD-1923 US)",
+    "source": "https://commons.wikimedia.org/wiki/File:Buffon_1707-1788.jpg"
   }
 ]
