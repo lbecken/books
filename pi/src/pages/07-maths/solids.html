@@ -1,0 +1,89 @@
+<!-- Part 7.3 · Spheres, cones and doughnuts. Maths 03 §G6 (torus checked by slicing). Volume of the sphere is in Part 2. -->
+<article class="page" id="solids" data-spread-start data-toc="Spheres, cones and doughnuts">
+  <div class="live">
+    <div class="kicker">Solid geometry</div>
+    <h1>Spheres, cones and doughnuts</h1>
+    <p class="standfirst" style="max-width:165mm">π is not only flat. Every solid with a round edge has π in its formulas: the ball, the can, the ice-cream cone and the doughnut. <b>The most beautiful of these results, Archimedes's theorem about the sphere, is so good he wanted it on his grave.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p7-hatbox.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>The hat-box theorem.</b> Put a sphere snugly in a cylinder and slice both with two parallel cuts a distance <i>h</i> apart. The band of the sphere and the band of the cylinder have exactly the same area, 2π<i>rh</i>, wherever you cut.</p>
+      </div>
+      <div class="c6">
+        <h3>Why the bands match</h3>
+        <p>Near the top of the sphere, a band is narrower than the cylinder's, but it is also steeply tilted, so it is wider from edge to edge. The two effects cancel exactly. Add up all the bands from top to bottom and the sphere's whole surface equals the side of the cylinder: 2π<i>r</i> × 2<i>r</i> = 4π<i>r</i>².</p>
+        <h3>Four circles of peel</h3>
+        <p>So a sphere's surface is exactly four times the area of a circle through its middle. That is why the peel of an orange, flattened out, can just fill four circles as wide as the orange.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <h3>Archimedes's favourite</h3>
+        <p>Archimedes showed that a sphere has two-thirds of the volume of the cylinder around it, and two-thirds of its surface too, counting the cylinder's ends. He asked for a sphere inside a cylinder to be carved on his tomb, and Cicero found it that way 140 years later (Part 2).</p>
+      </div>
+      <div class="c6 box try">
+        <div class="box-head">Try it: the orange peel test</div>
+        <p style="margin:0">Draw round an orange four times on paper, through its widest part. Peel the orange and tear the peel into small pieces. Can you fill all four circles, and no more?</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <table class="data">
+          <thead><tr><th>Radius 1</th><th class="num">Sphere</th><th class="num">Cylinder</th><th class="num">Ratio</th></tr></thead>
+          <tbody>
+            <tr><td>volume</td><td class="num">4.189</td><td class="num">6.283</td><td class="num">2 : 3</td></tr>
+            <tr><td>surface (with ends)</td><td class="num">12.566</td><td class="num">18.850</td><td class="num">2 : 3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="c6 fact">Map-makers use the hat-box theorem. Lambert's equal-area map (1772) projects the globe sideways onto a cylinder, band by band, so every country keeps its true area, even though shapes near the poles get squashed.</div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="solids-2">
+  <div class="live">
+    <h2>A gallery of round solids</h2>
+    <div class="bookcards gallery" style="margin-top:3mm;grid-template-columns:repeat(4,minmax(0,1fr))">
+      <div><b>Cylinder</b>\[ V = \pi r^2 h \]\[ A_{\text{side}} = 2\pi r h \]</div>
+      <div><b>Cone</b>\[ V = \tfrac13\pi r^2 h \]\[ A_{\text{side}} = \pi r l \]</div>
+      <div><b>Sphere</b>\[ V = \tfrac43\pi r^3 \]\[ A = 4\pi r^2 \]</div>
+      <div><b>Torus</b>\[ V = 2\pi^2 R r^2 \]\[ A = 4\pi^2 R r \]</div>
+    </div>
+    <p class="cap" style="margin-top:1.6mm"><i>r</i> is the radius, <i>h</i> the height and <i>l</i> the slant height of the cone. For the torus, <i>r</i> is the radius of the tube and <i>R</i> the radius of the circle through its middle.</p>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">Unrolling a cone</h3>
+        <figure class="fig-fill"><include src="@dg/p7-cone-net.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">Cut a cone along its slant and flatten it: you get a sector of a circle of radius <i>l</i>, whose curved edge is the base circumference 2π<i>r</i>.</p>
+      </div>
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">A doughnut by Pappus</h3>
+        <figure class="fig-fill"><include src="@dg/p7-torus.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">A torus is made by sweeping a disc of radius <i>r</i> round a circle of radius <i>R</i>. Its volume is the disc's area times the distance its centre travels: π<i>r</i>² × 2π<i>R</i>.</p>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl further">Further</span></span></div>
+        <h3>The cone's curved surface <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>The sector has radius \(l\) and arc length \(2\pi r\). A sector's area is half its radius times its arc, so \(A = \tfrac12 \times l \times 2\pi r = \pi r l\).</p>
+        <h3 style="margin-top:2mm">Volumes of revolution <span class="lvl further" style="transform:scale(.85)">Further</span></h3>
+        <p style="margin:0">Spin the semicircle \(y = \sqrt{r^2 - x^2}\) about the \(x\)-axis. The volume is \(\displaystyle\int_{-r}^{r} \pi y^2\,\mathrm{d}x = \pi\int_{-r}^{r}(r^2 - x^2)\,\mathrm{d}x = \pi\left[r^2x - \tfrac{x^3}{3}\right]_{-r}^{r} = \tfrac43\pi r^3.\)</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box" style="background:var(--cream)">
+          <h3>Pappus of Alexandria</h3>
+          <p class="small" style="margin:0">Pappus, a Greek mathematician of about 320 CE, noticed that the volume swept out by a shape turning round an axis is its area times the distance travelled by its centre. A ring doughnut with <i>R</i> = 3&nbsp;cm and <i>r</i> = 1&nbsp;cm has a volume of 2π² × 3 × 1 = 59.2&nbsp;cm³.</p>
+        </div>
+        <div class="box myth">
+          <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict myth">Myth</span></div>
+          <p style="margin:0"><b>"4π<i>r</i>² is just an approximation."</b> It is exact: a sphere's surface is precisely four times its great circle.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

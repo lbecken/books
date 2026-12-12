@@ -1,0 +1,96 @@
+<!-- Part 7.4 · The ellipse. Maths 03 §G7 (exact perimeters by elliptic integral, errors recomputed with mpmath). Orbits: Earth
+     a = 1 au, e = 0.0167; Halley a = 17.8 au, e = 0.967 (standard values). -->
+<article class="page" id="ellipse" data-spread-start data-toc="The ellipse problem">
+  <div class="live">
+    <div class="kicker">Squashed circles</div>
+    <h1>The ellipse problem</h1>
+    <p class="standfirst" style="max-width:165mm">Squash a circle and you get an ellipse, the shape of every planet's orbit. Its area is easy: π<i>ab</i>. <b>But its perimeter has no simple formula at all, and some of the best approximations were found by Ramanujan.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p7-gardener.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>The gardener's ellipse.</b> Push two pins into a board, put a loop of string round them, pull it tight with a pencil and go round. The two pins are the ellipse's <b>foci</b>. Gardeners mark out oval flower beds the same way with pegs and rope.</p>
+      </div>
+      <div class="c6">
+        <h3>The easy part: area</h3>
+        <p>An ellipse with half-widths <i>a</i> and <i>b</i> is a circle of radius 1 stretched <i>a</i> times sideways and <i>b</i> times up and down. Stretching multiplies every area by <i>a</i> × <i>b</i>, so the area is π × 1² × <i>ab</i> = π<i>ab</i>. When <i>a</i> = <i>b</i> = <i>r</i>, this is the circle's π<i>r</i>².</p>
+        <h3>The hard part: perimeter</h3>
+        <p>Measuring round an ellipse leads to an integral that cannot be written with any of the usual functions: no roots, logarithms or trigonometry will do. Mathematicians call it an <b>elliptic integral</b>. It can be computed as accurately as you like, but there is no neat formula.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <figure class="fig-fill"><include src="@dg/p7-orbits.svg"/></figure>
+      <p class="cap" style="margin-top:1mm"><b>Two orbits to scale.</b> The Earth's orbit is so nearly circular it looks like one; Halley's comet swings from inside Venus's orbit to beyond Neptune's. Both are ellipses with the Sun at one focus. (1 au is the Earth's average distance from the Sun.)</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <h3>Kepler's ellipses</h3>
+        <p>In 1609 Johannes Kepler announced that the planets move not in circles, as astronomers had believed for two thousand years, but in ellipses, with the Sun at one focus. How squashed an ellipse is, its <b>eccentricity</b> <i>e</i>, runs from 0 for a circle towards 1 for a very long, thin one.</p>
+      </div>
+      <div class="c6">
+        <table class="data">
+          <thead><tr><th>Orbit</th><th class="num">Eccentricity</th><th class="num"><i>b</i> ÷ <i>a</i></th></tr></thead>
+          <tbody>
+            <tr><td>the Earth</td><td class="num">0.017</td><td class="num">0.9999</td></tr>
+            <tr><td>the Moon (round the Earth)</td><td class="num">0.055</td><td class="num">0.998</td></tr>
+            <tr><td>Mars</td><td class="num">0.093</td><td class="num">0.996</td></tr>
+            <tr class="hl"><td>Halley's comet</td><td class="num">0.967</td><td class="num">0.25</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="ellipse-2">
+  <div class="live">
+    <h2>Ramanujan's guesses</h2>
+    <div class="grid" style="margin-top:3mm">
+      <div class="c6">
+        <div style="font-size:10.5pt">\[ \text{I:}\quad P \approx \pi\left[3(a+b) - \sqrt{(3a+b)(a+3b)}\right] \]</div>
+        <div style="font-size:10.5pt;margin-top:2mm">\[ \text{II:}\quad P \approx \pi(a+b)\left(1 + \frac{3h}{10 + \sqrt{4 - 3h}}\right),\quad h = \frac{(a-b)^2}{(a+b)^2} \]</div>
+        <p class="small" style="margin-top:3mm">Ramanujan published both in his 1914 paper on π (Part 5), without proof. For an ellipse twice as wide as it is tall, the second is wrong by less than one part in two billion.</p>
+      </div>
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p7-ellipse-errors.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">How far each formula is from the exact perimeter, on a log scale. The thinner the ellipse (left), the harder it gets.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">Perimeters of ellipses with <i>a</i> = 1</h3>
+      <table class="data">
+        <thead><tr><th class="num"><i>b</i></th><th class="num">Exact perimeter</th><th class="num">π(<i>a</i> + <i>b</i>)</th><th class="num">Ramanujan I</th><th class="num">Ramanujan II</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0.75</td><td class="num mono">5.525873</td><td class="num">0.5% too small</td><td class="num">1.7 × 10⁻⁸</td><td class="num">8 × 10⁻¹⁴</td></tr>
+          <tr class="hl"><td class="num">0.5</td><td class="num mono">4.844224</td><td class="num">2.7% too small</td><td class="num">2.8 × 10⁻⁶</td><td class="num">4.6 × 10⁻¹⁰</td></tr>
+          <tr><td class="num">0.25</td><td class="num mono">4.289211</td><td class="num">8.4% too small</td><td class="num">1.1 × 10⁻⁴</td><td class="num">2.5 × 10⁻⁷</td></tr>
+          <tr><td class="num">0.1</td><td class="num mono">4.063974</td><td class="num">15% too small</td><td class="num">8.4 × 10⁻⁴</td><td class="num">1.2 × 10⁻⁵</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">Relative errors (all too small). Exact values computed from the elliptic integral.</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>The area by integration <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>The ellipse is \(\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1\), or \(x = a\cos t\), \(y = b\sin t\). Its area is \(4\int_0^a b\sqrt{1 - x^2/a^2}\,\mathrm{d}x\); putting \(x = a\sin\theta\) turns this into \(4ab\int_0^{\pi/2}\cos^2\theta\,\mathrm{d}\theta = \pi ab\).</p>
+        <h3 style="margin-top:2mm">The perimeter integral <span class="lvl uni" style="transform:scale(.85)">Beyond</span></h3>
+        <p style="margin:0">\(P = \displaystyle\int_0^{2\pi}\sqrt{a^2\sin^2 t + b^2\cos^2 t}\,\mathrm{d}t\). When \(a = b\) the square root is just \(a\) and \(P = 2\pi a\); otherwise it has no elementary antiderivative. Gauss's AGM (Part 6) computes it very fast.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box try">
+          <div class="box-head">Try it: draw an ellipse</div>
+          <p style="margin:0">Use two drawing pins 10&nbsp;cm apart on a board and a loop of string 30&nbsp;cm round. Measure the widths: you should get about 20&nbsp;cm by 17.3&nbsp;cm. Then measure the perimeter with more string. Does Ramanujan's formula agree?</p>
+        </div>
+        <div class="box myth">
+          <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict myth">Myth</span></div>
+          <p style="margin:0"><b>"The perimeter is π(<i>a</i> + <i>b</i>)."</b> It is always too small, by up to about 21% for a very flat ellipse.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

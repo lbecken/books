@@ -144,6 +144,20 @@ pages.forEach((pg, i) => {
   }
 });
 
+// ---------- Greek letters keep their case inside capitalised headings (CSS uppercase would turn π into Π) ----------
+document.querySelectorAll('th, .box-head, .kicker, .inthis h3, .dates').forEach(el => {
+  const walker = [];
+  const visit = n => { for (const c of [...n.childNodes]) { if (c.nodeType === 3) walker.push(c); else if (c.nodeType === 1) visit(c); } };
+  visit(el);
+  for (const t of walker) {
+    if (!/[\u03B1-\u03C9]/.test(t.textContent)) continue;
+    const span = document.createElement('span');
+    span.innerHTML = t.textContent.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/([\u03B1-\u03C9]+)/g, '<span style="text-transform:none">$1</span>');
+    t.parentNode.replaceChild(span, t);
+  }
+});
+
 // ---------- verified digits wherever a page asks for them: data-digits="N" or "from-to" ----------
 document.querySelectorAll('[data-digits]').forEach(el => {
   const spec = el.getAttribute('data-digits');

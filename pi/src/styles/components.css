@@ -301,3 +301,5 @@ h2, h3, .h2, .h3 { break-after: avoid; break-inside: avoid; }
 .box.myth .verdict.fact::before { content: none; }
 /* a row of four big numbers needs slightly smaller figures */
 .grid[data-keep-gap] > .stat .num { font-size: 21pt; }
+/* variables in capitalised headers stay as written */
+th i, .box-head i, .kicker i { text-transform: none; }

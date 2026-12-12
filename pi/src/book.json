@@ -105,6 +105,10 @@
       "title": "The Mathematics of π",
       "files": [
         "07-maths/opener.html",
+        "07-maths/radians.html",
+        "07-maths/waves.html",
+        "07-maths/solids.html",
+        "07-maths/ellipse.html",
         "07-maths/other-worlds.html"
       ]
     },

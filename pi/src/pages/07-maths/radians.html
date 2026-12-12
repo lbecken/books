@@ -1,0 +1,90 @@
+<!-- Part 7.1 · Radians. Maths 03 §G12–G13. History of the name (Cotes; James Thomson's 1873 exam papers) is the standard account. -->
+<article class="page" id="radians" data-spread-start data-toc="Radians: measuring angles with π">
+  <div class="live">
+    <div class="kicker">Measuring angles</div>
+    <h1>Radians: angles with π</h1>
+    <p class="standfirst" style="max-width:165mm">Why should a full turn be 360? The Babylonians liked the number, but nature does not care. <b>Mathematicians measure angles with the circle itself, by how far you travel round its edge, and in that system a full turn is exactly 2π.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p7-radian-wrap.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Bend the radius round the rim.</b> One radius fits round the edge 6 times, with 0.283 of a radius left over: 2π = 6.283… radii in all. The angle that cuts off one radius of edge is <b>one radian</b>, about 57.3°.</p>
+      </div>
+      <div class="c6">
+        <h3>A natural unit</h3>
+        <p>An angle in <b>radians</b> is the length of arc it cuts off, divided by the radius. Half a turn cuts off half the circumference, πr, so half a turn is π radians. A right angle is π⁄2 and a full turn 2π. Because it is a ratio of two lengths, a radian has no size of its own: it is the same for a coin and for a planet.</p>
+        <h3>Who thought of it?</h3>
+        <p>The idea of measuring angles this way is usually credited to the English mathematician Roger Cotes, Newton's editor, in the early 1700s. The name "radian" first appeared in print in 1873, in exam questions set by James Thomson, the brother of Lord Kelvin, at Queen's College, Belfast.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">Degrees and radians</h3>
+        <table class="data">
+          <thead><tr><th>Turn</th><th class="num">Degrees</th><th class="num">Radians</th></tr></thead>
+          <tbody>
+            <tr><td>one twelfth</td><td class="num">30°</td><td class="num">π⁄6 = 0.524</td></tr>
+            <tr><td>one eighth</td><td class="num">45°</td><td class="num">π⁄4 = 0.785</td></tr>
+            <tr><td>a quarter</td><td class="num">90°</td><td class="num">π⁄2 = 1.571</td></tr>
+            <tr><td>a half</td><td class="num">180°</td><td class="num">π = 3.142</td></tr>
+            <tr class="hl"><td>a whole turn</td><td class="num">360°</td><td class="num">2π = 6.283</td></tr>
+            <tr><td>one radian</td><td class="num">57.296°</td><td class="num">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="c6 box try">
+        <div class="box-head">Try it: a radian of string</div>
+        <ol style="margin:0">
+          <li>Draw round a plate and mark its centre. Cut a piece of string as long as the radius.</li>
+          <li>Lay the string along the edge again and again, marking each end.</li>
+          <li>How many whole radii fit? How much is left over? (You should get 6, and a bit more than a quarter of a radius.)</li>
+          <li>Measure the angle of one piece at the centre with a protractor: about 57°.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="radians-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c6">
+        <h2>The radian clock</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p7-dial.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">Special angles in degrees (inside) and radians (outside). Going once round is 2π.</p>
+      </div>
+      <div class="c6 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span></span></div>
+        <h3>Arcs and sectors <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>In degrees, an arc is the fraction \(\frac{\theta}{360}\) of the whole circle:</p>
+        \[ s = \frac{\theta}{360} \times 2\pi r, \qquad A = \frac{\theta}{360} \times \pi r^2. \]
+        <h3 style="margin-top:2mm">The same in radians <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>In radians the fraction is \(\frac{\theta}{2\pi}\), and the 2π cancels:</p>
+        \[ s = r\theta, \qquad A = \tfrac12 r^2\theta. \]
+        <p style="margin:0">No 360, no π: radians make the formulas as simple as they can be.</p>
+      </div>
+
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">Why calculus needs radians</h3>
+        <figure class="fig-fill"><include src="@dg/p7-small-angle.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">For small angles in radians, sin <i>x</i> is almost exactly <i>x</i>: sin 0.1 = 0.0998. In degrees there is an awkward factor of π⁄180 everywhere.</p>
+      </div>
+      <div class="c6 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span></span></div>
+        <h3>The derivative of sine <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>Because \(\dfrac{\sin h}{h} \to 1\) as \(h \to 0\) when \(h\) is in radians, the derivative of \(\sin x\) is exactly \(\cos x\). With \(x\) in degrees,</p>
+        \[ \frac{\mathrm{d}}{\mathrm{d}x}\sin x^\circ = \frac{\pi}{180}\cos x^\circ. \]
+        <p style="margin:0">The small-angle approximations \(\sin\theta \approx \theta\), \(\cos\theta \approx 1 - \frac{\theta^2}{2}\) and \(\tan\theta \approx \theta\) also work only in radians.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6 box myth">
+        <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict myth">Myth</span></div>
+        <p style="margin:0"><b>"π equals 180°."</b> No: π <i>radians</i> equals 180°. π itself is just a number, 3.14159…, with no units at all.</p>
+      </div>
+      <div class="c6 fact">Scientific calculators have a DRG or "mode" key for degrees, radians and gradians (a right angle is 100 gradians). Forgetting to switch modes is a classic exam mistake.</div>
+    </div>
+  </div>
+</article>

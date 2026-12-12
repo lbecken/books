@@ -1,0 +1,91 @@
+<!-- Part 7.2 · From circles to waves. Maths 03 §G13, P2, P4. Wheel numbers are an illustrative example (diameter 100 m, 30 min a turn). -->
+<article class="page" id="waves" data-spread-start data-toc="From circles to waves">
+  <div class="live">
+    <div class="kicker">Trigonometry</div>
+    <h1>From circles to waves</h1>
+    <p class="standfirst" style="max-width:165mm">Watch a point going steadily round a circle and follow its height. It rises, falls and rises again in a perfect wave. <b>That wave is the sine curve, and because it comes from a circle, every repeating wave in nature carries a 2π.</b></p>
+
+    <div style="margin-top:6mm">
+      <figure class="fig-fill"><include src="@dg/p7-circle-sine.svg"/></figure>
+      <p class="cap" style="margin-top:1mm"><b>Unrolling a circle.</b> On a circle of radius 1, the height of the point at angle θ is sin θ, and its sideways position is cos θ. Plot the height as θ goes from 0 to 2π, and the sine wave appears. Then it repeats, for ever.</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <h3>The unit circle</h3>
+        <p>On the circle of radius 1 centred at (0, 0), the point at angle θ, measured anticlockwise from the <i>x</i>-axis, is (cos θ, sin θ). This works for every angle, not just those in a right-angled triangle, and Pythagoras gives the most famous rule of trigonometry: cos²θ + sin²θ = 1.</p>
+        <h3>Period 2π</h3>
+        <p>Going once round the circle brings you back to where you started. So sin(θ + 2π) = sin θ and cos(θ + 2π) = cos θ: both graphs repeat every 2π. Mathematicians say they have <b>period</b> 2π.</p>
+        <div class="fact" style="margin-top:4mm">"Sine" comes from a mistranslation. The Sanskrit <i>jyā</i>, a bowstring, became Arabic <i>jība</i>, which was misread as <i>jayb</i>, a fold or pocket, and translated into Latin as <i>sinus</i>, which means the same.</div>
+      </div>
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">A ride on a big wheel</h3>
+        <figure class="fig-fill"><include src="@dg/p7-ferris.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">Your height on a wheel 100&nbsp;m across, with its centre 55&nbsp;m up, turning once every 30 minutes: <i>h</i> = 55 − 50 cos(2π<i>t</i>⁄30). The 2π turns minutes into angle.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="waves-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c6">
+        <h2>Waves all around</h2>
+        <p>Anything that goes round, or swings back and forth, makes a sine wave: a swing, a guitar string, the tides, the alternating current from a wall socket, which in Britain completes 50 cycles a second. Light and sound are waves too. Wherever there is a wave, π is in its formula.</p>
+        <figure class="fig-fill" style="margin-top:3mm"><include src="@dg/p7-two-waves.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Adding waves.</b> Two notes played together make a more complicated wave. Going the other way, splitting a complicated wave into simple ones, is the idea behind Fourier analysis (later in this part).</p>
+      </div>
+      <div class="c6 stack">
+        <div class="box maths">
+          <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span><span class="lvl further">Further</span></span></div>
+          <h3>Frequency and angle <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+          <p>Something going round \(f\) times a second turns through \(2\pi f\) radians a second. This <b>angular frequency</b> is written \(\omega = 2\pi f\), and the wave is</p>
+          \[ y = A\sin(\omega t) = A\sin(2\pi f t). \]
+          <p>Its period is \(T = \dfrac{1}{f} = \dfrac{2\pi}{\omega}\).</p>
+          <h3 style="margin-top:2mm">Simple harmonic motion <span class="lvl further" style="transform:scale(.85)">Further</span></h3>
+          <p style="margin:0">If \(x = A\sin\omega t\), differentiating twice gives \(\ddot{x} = -\omega^2 x\): the acceleration is proportional to the displacement and points back to the middle. Springs and pendulums obey this rule, so they swing in sine waves (Part 8).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">Exact values from the unit circle</h3>
+        <figure class="fig-fill"><include src="@dg/p7-unit-exact.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">Half a square and half an equilateral triangle give the exact coordinates at π⁄6, π⁄4 and π⁄3.</p>
+      </div>
+      <div class="c6">
+        <table class="data" style="margin-top:9mm">
+          <thead><tr><th>Angle</th><th class="num">sin</th><th class="num">cos</th><th class="num">tan</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td></tr>
+            <tr><td>π⁄6 (30°)</td><td class="num">½</td><td class="num">√3⁄2</td><td class="num">1⁄√3</td></tr>
+            <tr><td>π⁄4 (45°)</td><td class="num">√2⁄2</td><td class="num">√2⁄2</td><td class="num">1</td></tr>
+            <tr><td>π⁄3 (60°)</td><td class="num">√3⁄2</td><td class="num">½</td><td class="num">√3</td></tr>
+            <tr class="hl"><td>π⁄2 (90°)</td><td class="num">1</td><td class="num">0</td><td class="num">undefined</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.4mm">The exact values that GCSE students learn by heart, read straight off the circle.</p>
+      </div>
+
+      <div class="c6 box try">
+        <div class="box-head">Try it: the bicycle valve</div>
+        <p style="margin:0">Turn a bicycle upside down and spin the front wheel slowly. Every eighth of a turn, measure the height of the tyre valve above the floor. Plot height against the number of eighths. Do you get a sine wave? What are its highest and lowest points?</p>
+      </div>
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">Waves and their 2π</h3>
+        <table class="data">
+          <thead><tr><th>Wave</th><th class="num">Frequency</th><th class="num">ω = 2π<i>f</i></th></tr></thead>
+          <tbody>
+            <tr><td>UK mains electricity</td><td class="num">50 Hz</td><td class="num">314 rad/s</td></tr>
+            <tr><td>concert A (the A above middle C)</td><td class="num">440 Hz</td><td class="num">2,765 rad/s</td></tr>
+            <tr><td>the second hand of a clock</td><td class="num">1⁄60 Hz</td><td class="num">0.105 rad/s</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.4mm">The British mains turns through 100π, about 314, radians every second.</p>
+      </div>
+    </div>
+
+  </div>
+</article>
