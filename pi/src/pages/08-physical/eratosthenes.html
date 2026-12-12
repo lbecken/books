@@ -1,0 +1,91 @@
+<!-- Part 8.9 · Eratosthenes. Maths 03 §P10 (stadion table computed; WGS84 circumferences). The metre's 1793 definition is the
+     standard account. -->
+<article class="page" id="eratosthenes" data-spread-start data-toc="Eratosthenes measures the Earth">
+  <div class="live">
+    <div class="kicker">Alexandria · about 240 BCE</div>
+    <h1>Eratosthenes measures the Earth</h1>
+    <p class="standfirst" style="max-width:165mm">Long before anyone sailed round the world, a Greek scholar in Egypt measured its size using a shadow, a little geometry and the fact that the Earth is a sphere. <b>His answer depended on the circle: 7.2° is one-fiftieth of 360°.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p8-eratosthenes.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Shadows and the centre of the Earth.</b> The Sun is so far away that its rays arrive parallel. So the angle of the shadow at Alexandria equals the angle between the two towns measured at the Earth's centre.</p>
+      </div>
+      <div class="c6">
+        <h3>A librarian with a stick</h3>
+        <p>Eratosthenes of Cyrene (about 276–194 BCE) ran the great Library of Alexandria. He heard that at noon on midsummer's day the Sun shone straight down a well at Syene, today's Aswan, so that nothing cast a shadow. At the same moment in Alexandria, further north, an upright stick cast a short shadow at an angle of one-fiftieth of a full circle.</p>
+        <h3>From an angle to a planet</h3>
+        <p>If 7.2° at the centre of the Earth corresponds to the 5,000 stadia between the towns, then the full 360° corresponds to 50 × 5,000 = 250,000 stadia. Later writers give 252,000. Our main source for the story is the astronomer Cleomedes, writing a few centuries later.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6 stat"><div class="num">1⁄50</div><div class="txt">of a full circle: the shadow angle at Alexandria, 7.2°, and so the fraction of the Earth's circumference between the two towns.</div></div>
+      <div class="c6 fact">In 1793 the French defined the metre as one ten-millionth of the distance from the North Pole to the equator through Paris. That is why the Earth's circumference through the poles is so close to 40 million metres.</div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p8-sieve.svg"/></figure>
+      </div>
+      <div class="c6">
+        <h3>The sieve of Eratosthenes</h3>
+        <p>Eratosthenes also gave his name to a way of finding prime numbers. Cross out every multiple of 2 after 2, every multiple of 3 after 3, of 5 and of 7. What survives below 100 are the 25 primes (shaded). He also drew a map of the known world, and was nicknamed "Beta", second best at everything, perhaps unkindly.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="eratosthenes-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl ks3">KS3</span><span class="lvl gcse">GCSE</span></span></div>
+        <h3>Alternate angles <span class="lvl ks3" style="transform:scale(.85)">KS3</span></h3>
+        <p>The Sun's rays are parallel lines. The line from the centre of the Earth through Alexandria crosses them, so the shadow angle at the stick and the angle at the centre are <b>alternate angles</b>, and equal.</p>
+        <h3 style="margin-top:2mm">Arc length <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p style="margin:0">An arc is the same fraction of the circumference as its angle is of 360°: \(\frac{\text{arc}}{C} = \frac{7.2}{360} = \frac{1}{50}\), so \(C = 50 \times 5000\) stadia. The Earth's radius then follows from \(C = 2\pi r\).</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box try">
+          <div class="box-head">Try it: twin with another school</div>
+          <p style="margin:0">Find a school a few hundred kilometres due north or south of yours. On the same day, both measure the angle of a stick's shadow at local noon. If you are 500&nbsp;km apart and the angles differ by 4.5°, the Earth's circumference is 500 × 360 ÷ 4.5 = 40,000&nbsp;km.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">How accurate was he?</h3>
+      <table class="data">
+        <thead><tr><th>If a stadion was</th><th class="num">250,000 stadia is</th><th class="num">252,000 stadia is</th></tr></thead>
+        <tbody>
+          <tr><td>157.5 m</td><td class="num">39,375 km</td><td class="num">39,690 km</td></tr>
+          <tr><td>166.7 m</td><td class="num">41,675 km</td><td class="num">42,008 km</td></tr>
+          <tr><td>176.4 m</td><td class="num">44,100 km</td><td class="num">44,453 km</td></tr>
+          <tr><td>185 m</td><td class="num">46,250 km</td><td class="num">46,620 km</td></tr>
+          <tr class="hl"><td colspan="3">The real value: 40,008 km round the poles, 40,075 km round the equator</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">Nobody knows which stadion Eratosthenes used, so his error could be anywhere from about −2% to +16% (computed).</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6 box myth">
+        <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict half">Half true</span></div>
+        <p style="margin:0"><b>"Eratosthenes measured the Earth to within 1%."</b> Only if you pick the most favourable stadion. Syene is also not exactly on the Tropic of Cancer nor due south of Alexandria. The method was brilliant; the exact precision is unknown.</p>
+      </div>
+      <div class="c6 box" style="background:var(--cream)">
+        <h3>Everyone knew it was round</h3>
+        <p class="small" style="margin:0">Educated Greeks had known the Earth was a sphere since at least the time of Aristotle, who pointed to the curved shadow it casts on the Moon during an eclipse. Eratosthenes's achievement was to measure how big the sphere is.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c7 box maths">
+        <div class="box-head"><span>How much does the Earth curve?</span><span class="badges"><span class="lvl gcse">GCSE</span></span></div>
+        <p style="margin:0">From \(C = 2\pi r = 40\,000\)&nbsp;km, the Earth's radius is \(r \approx 6370\)&nbsp;km. Over a distance \(d\), the ground drops away from a straight line by about \(\frac{d^2}{2r}\): just 2&nbsp;m over 5&nbsp;km, and 20&nbsp;cm over 1.6&nbsp;km. That is why the Earth looks flat from the ground.</p>
+      </div>
+      <div class="c5 stat"><div class="num">6,371 km</div><div class="txt">The Earth's average radius, the circumference divided by 2π.</div></div>
+    </div>
+  </div>
+</article>

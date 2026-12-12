@@ -435,6 +435,28 @@ def harmonics() -> SVG:
     return s
 
 
+# ------------------------------------------------------------------ 8.9 the sieve of Eratosthenes, 1 to 100
+def sieve() -> SVG:
+    W, H = 86, 86
+    s = SVG(W, H)
+    c = 8.3
+    ox, oy = 1.5, 1.5
+    prime = [True] * 101
+    prime[0] = prime[1] = False
+    for p in range(2, 11):
+        if prime[p]:
+            for m in range(p * p, 101, p):
+                prime[m] = False
+    for n in range(1, 101):
+        r, k = divmod(n - 1, 10)
+        x, y = ox + k * c, oy + r * c
+        s.rect(x, y, c - 0.5, c - 0.5, fill=ACCENT if prime[n] else TINT, stroke="none", rx=0.6)
+        s.text(x + (c - 0.5) / 2, y + c / 2 + 1.2, str(n), size=5.4, anchor="middle", weight=750 if prime[n] else 500,
+               fill="#ffffff" if prime[n] else INK2, family="tight")
+    print("primes to 100:", sum(prime))
+    return s
+
+
 if __name__ == "__main__":
     pendulum_phase().save("p8-pendulum.svg")
     period_length().save("p8-period-length.svg")
@@ -456,3 +478,4 @@ if __name__ == "__main__":
     seked().save("p8-seked.svg")
     golden_spiral().save("p8-golden.svg")
     harmonics().save("p8-harmonics.svg")
+    sieve().save("p8-sieve.svg")
