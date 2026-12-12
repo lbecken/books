@@ -312,3 +312,26 @@ th i, .box-head i, .kicker i { text-transform: none; }
 .step > .n { font: 820 22pt/1 var(--serif); color: var(--accent-deep); text-align: right; }
 .step > div > p:last-child { margin-bottom: 0; }
 .margin-note { font: 500 7.4pt/1.35 var(--sans); color: var(--ink-2); border-left: 0.6mm solid var(--accent); padding-left: 2.4mm; }
+
+/* piems: each word with its letter count underneath */
+.piem { display: flex; flex-wrap: wrap; gap: 1.2mm 2.2mm; font: 400 10.5pt/1.2 var(--serif); }
+.piem .pw { display: inline-flex; flex-direction: column; align-items: center; }
+.piem .pw b { font: 800 7pt/1 var(--mono); color: var(--accent-deep); margin-top: 0.8mm; }
+.piem.big { font-size: 15pt; gap: 2mm 3.4mm; }
+.piem.big .pw b { font-size: 9pt; }
+
+/* a short listing of code or a console session */
+.code { font: 500 8.6pt/1.5 var(--mono); background: var(--tint); color: var(--ink); padding: 2.4mm 3mm;
+  border-left: 0.6mm solid var(--accent); white-space: pre; }
+.code .c { color: var(--ink-3); }
+.code .o { color: var(--accent-deep); }
+
+/* a vertical timeline, for long lists of events in a column */
+.vtl { position: relative; padding-left: 5mm; }
+.vtl::before { content: ""; position: absolute; left: 1.3mm; top: 1.6mm; bottom: 1.6mm; width: 0.45mm; background: var(--accent); opacity: .55; }
+.vtl .ev { position: relative; display: grid; grid-template-columns: 12mm 1fr; column-gap: 2mm; padding: 1.1mm 0; }
+.vtl .ev::before { content: ""; position: absolute; left: -5mm; top: 2.1mm; width: 2.2mm; height: 2.2mm; border-radius: 50%;
+  background: var(--paper); border: 0.45mm solid var(--accent); }
+.vtl .yr { font: 800 10pt/1.25 var(--serif); color: var(--accent-deep); font-variant-numeric: lining-nums; }
+.vtl .tx { font: 400 8.3pt/1.4 var(--sans); color: var(--ink-2); }
+.vtl .tx b { color: var(--ink); }

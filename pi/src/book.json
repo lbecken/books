@@ -149,7 +149,16 @@
       "num": 9,
       "id": "people",
       "title": "π and People",
-      "files": []
+      "files": [
+        "09-people/opener.html",
+        "09-people/pi-day.html",
+        "09-people/memory.html",
+        "09-people/piems.html",
+        "09-people/screen.html",
+        "09-people/music-art.html",
+        "09-people/geeky.html",
+        "09-people/places.html"
+      ]
     },
     {
       "num": 10,

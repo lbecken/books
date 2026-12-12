@@ -1,0 +1,103 @@
+<!-- Part 9.6 · Geeky π. Research 04 §4.1 (Knuth's TeX/METAFONT versions and quote; Google 2004/2005/2011; Doom;
+     Raspberry Pi naming). The double-precision value of π, sin(π) in floating point, and the hex and binary digits
+     were computed for this page. -->
+<article class="page" id="geeky" data-spread-start data-toc="Geeky π">
+  <div class="live">
+    <div class="kicker">Computers</div>
+    <h1>Geeky π</h1>
+    <p class="standfirst">Programmers, engineers and online companies treat π as an in-joke, and they hide it in version numbers, share sales and video games. <b>Some of the jokes are famous; some are famous for being told wrongly.</b></p>
+
+    <div class="grid" style="margin-top:5mm;column-gap:7mm">
+      <div class="c5">
+        <figure><include src="@dg/p9-tex.svg"/></figure>
+      </div>
+      <div class="c7">
+        <h3>The program that is turning into π</h3>
+        <p>Donald Knuth, the computer scientist at Stanford, wrote TeX, the typesetting program used for most of the world's mathematics papers and for many maths books. Instead of version 1, 2, 3, TeX's version numbers creep towards π: each round of bug fixes adds one more digit. Since January 2021 it has been TeX 3.141592653. Its sister program, METAFONT, which designs fonts, is creeping towards <i>e</i>: it is now version 2.71828182.</p>
+        <p class="small">Knuth checks the bug reports only every few years. The next check is planned for the end of 2028.</p>
+      </div>
+    </div>
+    <div class="quote" style="margin-top:4mm;max-width:165mm">My last will and testament for TeX and METAFONT is that their version numbers ultimately become π and <i>e</i>, respectively. At that point they will be completely error-free by definition.<span class="who-said">Donald Knuth</span></div>
+
+    <h3 style="margin-top:5mm">Google counts in constants</h3>
+    <table class="data" style="margin-top:2mm">
+      <thead><tr><th>Year</th><th>What</th><th class="num">Amount</th><th>The joke</th></tr></thead>
+      <tbody>
+        <tr><td>2004</td><td>what the first share sale aimed to raise</td><td class="num">$2,718,281,828</td><td><i>e</i> billion, not π</td></tr>
+        <tr class="hl"><td>2005</td><td>extra shares put up for sale</td><td class="num">14,159,265 shares</td><td>the first eight decimals of π</td></tr>
+        <tr><td>2011</td><td>bid for Nortel's 6,000 patents</td><td class="num">$1,902,160,540</td><td>Brun's constant, 1.902160540…</td></tr>
+        <tr><td>2011</td><td>a later bid</td><td class="num">$2,614,972,128</td><td>the Meissel–Mertens constant, 0.2614972128…</td></tr>
+        <tr class="hl"><td>2011</td><td>a later bid</td><td class="num">$3.14159 billion</td><td>π billion</td></tr>
+      </tbody>
+    </table>
+    <p class="cap" style="margin-top:1.4mm">Google lost the 2011 auction: a group including Apple and Microsoft paid $4.5 billion. Brun's and the Meissel–Mertens constants come from the theory of prime numbers.</p>
+
+    <div class="grid" style="margin-top:5mm;column-gap:7mm">
+      <div class="c6">
+        <div class="box myth">
+          <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict myth">Myth</span></div>
+          <p style="margin:0"><b>"Google's stock-market launch raised π billion dollars."</b> The 2004 target was <i>e</i> billion. The π jokes came later: the 2005 share count and the 2011 bid.</p>
+        </div>
+      </div>
+      <div class="c6">
+        <div class="box" style="background:var(--cream)">
+          <h3>Doom's wrong π</h3>
+          <p class="small" style="margin:0">The video game <i>Doom</i> (1993) has π typed into its code from memory as 3.141592657. The real value to nine decimals is 3.141592654. In 2022 a programmer showed that the game still plays with π set to 3, but breaks with π = 4.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="geeky-2">
+  <div class="live">
+    <h2>The computer's own π</h2>
+    <div class="grid" style="margin-top:3mm;column-gap:7mm">
+      <div class="c7">
+        <p class="lede" style="margin-top:0">A computer cannot store π. Ordinary arithmetic in a computer works with binary fractions of 53 significant bits, so programs use the nearest one they can.</p>
+        <p>In Python, Excel, JavaScript and most other languages that number is the fraction</p>
+        <div style="margin:2mm 0;font-size:11pt">\[ \begin{gathered} \frac{884\,279\,719\,003\,555}{2^{48}} \\[1mm] = 3.141\,592\,653\,589\,793\,\mathbf{115\,997\,96}\ldots \end{gathered} \]</div>
+        <p>The digits in bold are where it parts company with π, whose next digits are 238 462 64…. It agrees with π to 15 decimal places and is about 1.22 × 10<sup>−16</sup> too small. That is plenty: NASA's engineers use exactly these 15 decimals to steer spacecraft across the Solar System (<a class="ref" href="#how-many"></a>).</p>
+        <div class="code" style="margin-top:3mm"><span class="c">&gt;&gt;&gt;</span> import math
+<span class="c">&gt;&gt;&gt;</span> math.pi
+<span class="o">3.141592653589793</span>
+<span class="c">&gt;&gt;&gt;</span> math.sin(math.pi)
+<span class="o">1.2246467991473532e-16</span></div>
+        <div class="box maths" style="margin-top:3mm">
+          <div class="box-head"><span>Why is sin π not 0?</span><span class="badges"><span class="lvl alevel">A level</span></span></div>
+          <p style="margin:0">The computer works out the sine of its own π, which is π − ε with ε ≈ 1.2246 × 10<sup>−16</sup>. Since sin(π − ε) = sin ε, and sin ε ≈ ε for tiny angles, the answer is ε itself: the computer has just told you how far its π is from the real one.</p>
+        </div>
+      </div>
+      <div class="c5 stack">
+        <figure class="photo" style="height:52mm"><img src="@img/raspberry-pi.jpg" alt="A Raspberry Pi 4 computer board"></figure>
+        <p class="cap" style="margin-top:0">A Raspberry Pi 4. Photo: Laserlicht, CC BY-SA 4.0.</p>
+        <div class="box myth">
+          <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict half">Half true</span></div>
+          <p style="margin:0"><b>"The Raspberry Pi is named after π."</b> The tiny computer, designed in Cambridge and first sold in February 2012, takes its "Pi" from Python, the language it was meant to start up in. "Raspberry" follows fruity computer firms such as Acorn and Apricot.</p>
+        </div>
+        <div class="box" style="background:var(--cream)">
+          <h3>π in other bases</h3>
+          <p class="small" style="margin:0 0 1mm">In binary (base 2) and hexadecimal (base 16):</p>
+          <p style="margin:0;font:500 8.6pt/1.5 var(--mono);color:var(--ink)">11.00100100001111110110…<br>3.243F6A8885A308D3…</p>
+          <p class="small" style="margin:1.4mm 0 0">The encryption method Blowfish (1993) fills its starting tables with π's hex digits. Everyone knows where those came from, so everyone can be sure the designer hid no trap in them.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c4"><div class="stat"><div class="num">15</div><div class="txt">correct decimals in the computer's π, and in NASA's.</div></div></div>
+      <div class="c4"><div class="stat"><div class="num">53 bits</div><div class="txt">in a standard "double", the number format behind <span style="font-family:var(--mono)">math.pi</span>.</div></div></div>
+      <div class="c4"><div class="stat"><div class="num">0.04 mm</div><div class="txt">the error if you used it to work out the length of the Earth's orbit, 940 million km: less than the width of a hair.</div></div></div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6"><div class="fact">Since 2016 Python has also had <span style="font-family:var(--mono)">math.tau</span> = 6.283185307179586, twice π, for people who think τ is the better circle constant (<a class="ref" href="#fake-proofs"></a>).</div></div>
+      <div class="c6">
+        <div class="box try">
+          <div class="box-head">Try it: compute π yourself</div>
+          <p style="margin:0">Part 10 has short programs, in Python and in a spreadsheet, that work out π from Leibniz's series, from random dots and from Archimedes' polygons (<a class="ref" href="#pi-code"></a>).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

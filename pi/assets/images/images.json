@@ -833,5 +833,60 @@
   "file": "hydrogen-orbitals.png",
   "credit": "Hydrogen orbitals 1s, 2p and 3d, computed for this book (src/diagrams/part8.py)",
   "license": "Made for this book"
+ },
+ {
+  "id": "vienna-pi-strip",
+  "commons": "Pi Karlsplatz Pi.JPG",
+  "orig": [
+   2696,
+   362
+  ],
+  "credit": "Ken Lum, Pi (2006), Karlsplatz underpass, Vienna: the digit strip. Photo: Man77, public domain",
+  "license": "Public domain (released by the photographer)",
+  "source": "https://commons.wikimedia.org/wiki/File:Pi_Karlsplatz_Pi.JPG"
+ },
+ {
+  "id": "vienna-pi",
+  "commons": "U1 Karlsplatz Kunst Factoid Pi.jpg",
+  "orig": [
+   3000,
+   1687
+  ],
+  "credit": "Ken Lum, Pi (2006), Karlsplatz, Vienna. Photo: Peter Gugerell, CC0",
+  "license": "CC0 1.0",
+  "source": "https://commons.wikimedia.org/wiki/File:U1_Karlsplatz_Kunst_Factoid_Pi.jpg"
+ },
+ {
+  "id": "larry-shaw",
+  "commons": "Larry Shaw, the founder of Pi Day, at the Exploratorium in San Francisco--2007 March 21.jpg",
+  "orig": [
+   377,
+   459
+  ],
+  "credit": "Larry Shaw, founder of Pi Day, at the Exploratorium, 2007. Photo: Ron Hipschman, CC BY-SA 3.0",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Larry_Shaw,_the_founder_of_Pi_Day,_at_the_Exploratorium_in_San_Francisco--2007_March_21.jpg"
+ },
+ {
+  "id": "raspberry-pi",
+  "commons": "Raspberry Pi 4 Model B - Top.jpg",
+  "orig": [
+   3965,
+   2647
+  ],
+  "credit": "Raspberry Pi 4 Model B. Photo: Laserlicht, CC BY-SA 4.0",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_Model_B_-_Top.jpg"
+ },
+ {
+  "id": "mathematikum-pi",
+  "commons": "Giessen-mathematikum-2015-304.jpg",
+  "orig": [
+   4000,
+   3000
+  ],
+  "credit": "The digits of π on a wall of the Mathematikum, Gießen. Photo: Dontworry, CC BY-SA 4.0",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Giessen-mathematikum-2015-304.jpg"
  }
 ]
