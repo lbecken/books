@@ -1,0 +1,97 @@
+<!-- Part 3.4 · Madhava and the Kerala school. Facts: research 01 §4.4–4.6; numbers computed (diagrams/part3.py). -->
+<article class="page" id="madhava" data-spread-start data-toc="Mādhava's infinite series">
+  <div class="live">
+    <div class="kicker">Kerala, India · about 1400</div>
+    <h1>Mādhava's infinite series</h1>
+    <p class="standfirst" style="max-width:165mm">Around 1400, in Kerala on the south-west coast of India, the astronomer Mādhava of Saṅgamagrāma made a leap that Europe would not make for another 250 years. <b>Instead of trapping π with polygons, he wrote it as a sum that goes on for ever.</b></p>
+
+    <div style="margin:7mm 0 2mm;text-align:center;font-size:17pt">\[ \frac{\pi}{4} = 1 - \frac13 + \frac15 - \frac17 + \frac19 - \frac1{11} + \cdots \]</div>
+    <figure class="fig-fill"><include src="@dg/p3-zigzag.svg"/></figure>
+    <p class="cap" style="margin-top:1mm"><b>Overshoot, undershoot.</b> Multiply the running total by 4 and it jumps above and below π, getting closer every time, but very slowly: after 24 terms it is still wrong in the first decimal.</p>
+
+    <div class="cols2" style="margin-top:5mm">
+      <h3>Adding for ever</h3>
+      <p>Mādhava discovered that a simple pattern of fractions, one minus a third plus a fifth minus a seventh and so on, adds up to exactly a quarter of π. He also found faster versions, such as one built on the square root of 12. These are the first known infinite series for π anywhere in the world.</p>
+      <h3>Too slow, so he fixed it</h3>
+      <p>The series creeps towards π painfully slowly. Mādhava's brilliant answer was a "correction term": stop after any number of fractions and add a small extra piece. He gave three versions, each better than the last. With the best one, just 20 terms give π to nine decimal places.</p>
+      <h3>The Kerala school</h3>
+      <p>All of Mādhava's own writings are lost. We know his work through his followers: Nīlakaṇṭha's <i>Tantrasaṅgraha</i> (1501) and Jyeṣṭhadeva's <i>Yuktibhāṣā</i> (about 1530), which is unusual because it explains <i>why</i> the results are true, with proofs.</p>
+    </div>
+
+    <div class="grid" style="position:absolute;left:0;right:0;bottom:0;align-items:end">
+      <div class="c7">
+        <h3>Three Kerala series compared</h3>
+        <table class="data" style="margin-top:1.5mm">
+          <thead><tr><th>Series</th><th class="num">Error after 5 terms</th><th class="num">after 10</th><th class="num">after 20</th></tr></thead>
+          <tbody>
+            <tr><td>4(1 − ⅓ + ⅕ − …)</td><td class="num mono">0.2</td><td class="num mono">0.1</td><td class="num mono">0.05</td></tr>
+            <tr><td>3 + 4⁄(2·3·4) − 4⁄(4·5·6) + …</td><td class="num mono">0.002</td><td class="num mono">0.0002</td><td class="num mono">0.00003</td></tr>
+            <tr class="hl"><td>√12 (1 − 1⁄(3·3) + …)</td><td class="num mono">0.001</td><td class="num mono">0.000002</td><td class="num mono">0.00000000002</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.4mm">The middle series is usually credited to Nīlakaṇṭha's school.</p>
+      </div>
+      <div class="c5">
+        <div class="who" style="grid-template-columns:17mm 1fr">
+          <div class="portrait monogram latin" style="width:17mm;height:17mm">M</div>
+          <div><div class="name">Mādhava of Saṅgamagrāma</div><div class="dates">c. 1340 – c. 1425 · Kerala</div></div>
+          <div style="grid-column:1 / -1;margin-top:1.6mm">Astronomer and founder of the Kerala school, which flourished for two centuries. No portrait and none of his own manuscripts survive.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="madhava-2">
+  <div class="live">
+    <div class="grid" style="row-gap:6mm">
+      <div class="c7">
+        <h2>The power of a correction</h2>
+        <figure class="fig-fill"><include src="@dg/p3-madhava.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Each correction gains several decimals.</b> The error after a given number of terms, on a logarithmic scale: every gridline down is a thousand times smaller.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="stat"><div class="num">3.14159265359</div><div class="txt">Mādhava's value: a circumference of 2,827,433,388,233 for a diameter of 900,000,000,000. It is right to ten decimals, and to eleven when rounded.</div></div>
+        <div class="quote" style="font-size:10.5pt">We may consider Madhava to have been the founder of mathematical analysis.<span class="who-said">George Gheverghese Joseph, historian of mathematics</span></div>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span><span class="lvl further">Further</span></span></div>
+        <h3>Mādhava's corrections <span class="lvl further" style="transform:scale(.85)">Further</span></h3>
+        <p>Stop after the term \(\pm\frac{1}{2n-1}\) and add \(\mp F(n)\), where Mādhava's three corrections were</p>
+        \[ F_1 = \frac{1}{4n}, \qquad F_2 = \frac{n}{4n^2+1}, \qquad F_3 = \frac{n^2+1}{4n^3+5n}. \]
+        <p>With \(n = 20\) terms the error in π is 0.05 with no correction, then 0.00003, then 0.00000008, then 0.0000000004.</p>
+        <h3 style="margin-top:2mm">A faster series <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        \[ \pi = \sqrt{12}\left(1 - \frac{1}{3\cdot 3} + \frac{1}{5\cdot 3^2} - \frac{1}{7\cdot 3^3} + \cdots\right) \]
+        <p>Each term is about a third of the one before, so every two terms add about one correct decimal.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box try">
+          <div class="box-head">Try it: Mādhava in a spreadsheet</div>
+          <ol>
+            <li>Put 1 to 20 in column A.</li>
+            <li>In B1: <span class="mono">=4*(-1)^(A1+1)/(2*A1-1)</span>, and in C1: <span class="mono">=SUM(B$1:B1)</span>. Fill down.</li>
+            <li>In D20: <span class="mono">=C20+4*(-1)^A20*(A20^2+1)/(4*A20^3+5*A20)</span>.</li>
+          </ol>
+          <p style="margin:0">Compare C20 and D20 with π.</p>
+        </div>
+        <div class="box myth">
+          <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict fact">Fact</span></div>
+          <p style="margin:0"><b>"The Leibniz series should be called the Mādhava series."</b> Mādhava found it about 250 years before James Gregory and Gottfried Leibniz, who discovered it independently in the 1670s. Many books now call it the Mādhava–Leibniz series.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:0;right:0;bottom:0">
+      <h3 style="margin-bottom:5mm">Kerala first, Europe later</h3>
+      <div class="timeline">
+        <div class="ev"><div class="yr">c. 1400</div><div class="tx"><b>Mādhava</b>: infinite series for π, with corrections.</div></div>
+        <div class="ev"><div class="yr">1501</div><div class="tx"><b>Nīlakaṇṭha</b>'s <i>Tantrasaṅgraha</i> records and extends them.</div></div>
+        <div class="ev"><div class="yr">c. 1530</div><div class="tx"><b>Jyeṣṭhadeva</b>'s <i>Yuktibhāṣā</i> gives the proofs.</div></div>
+        <div class="ev"><div class="yr">1671</div><div class="tx"><b>James Gregory</b>, Scotland, finds the same series.</div></div>
+        <div class="ev"><div class="yr">1674</div><div class="tx"><b>Gottfried Leibniz</b>, Germany, finds it again (Part 4).</div></div>
+      </div>
+      <p class="cap" style="margin-top:2mm">There is no proof that the Kerala results ever reached Europe: the Europeans seem to have rediscovered them independently.</p>
+    </div>
+  </div>
+</article>

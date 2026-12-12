@@ -1,0 +1,77 @@
+<!-- Part 3.2 · Zu Chongzhi. Facts: research 01 §6.6, 8.2; numbers computed. -->
+<article class="page" id="zu-chongzhi" data-spread-start data-toc="Zu Chongzhi and 355⁄113">
+  <div class="live">
+    <div class="kicker">China · about 480 CE</div>
+    <h1>Zu Chongzhi and 355⁄113</h1>
+    <p class="standfirst" style="max-width:165mm">Around 480 CE the astronomer Zu Chongzhi, working with his son Zu Gengzhi, pinned π between 3.1415926 and 3.1415927. <b>Nobody anywhere in the world would do better for nearly a thousand years.</b></p>
+
+    <figure class="photo" style="height:92mm;margin-top:5mm"><img src="@img/zu-chongzhi-statue.jpg" alt="Statue of Zu Chongzhi" style="object-position:50% 35%"></figure>
+    <p class="cap" style="margin-top:1.6mm"><b>Zu Chongzhi</b> remembered in stone in Tinglin Park, Kunshan, near Shanghai. Like all portraits of him, it is imagined. Photo: Gisling, CC BY-SA 3.0.</p>
+
+    <div class="cols2" style="margin-top:4mm">
+      <h3>An astronomer's precision</h3>
+      <p>Zu Chongzhi (429–500) worked in Jiankang, today's Nanjing. Astronomers needed accurate numbers, and in 462 he produced a new calendar with a remarkably precise length for the year. His work on π came from the same passion for exact measurement.</p>
+      <h3>Two fractions</h3>
+      <p>A history of the Sui dynasty, written in the 7th century, records his results: for a circle with a diameter of 100 million units, the circumference lies between 314,159,260 and 314,159,270. It adds: "Close ratio: diameter 113, circumference 355. Approximate ratio: diameter 7, circumference 22."</p>
+      <h3>The lost book</h3>
+      <p>He explained his method in a book called <i>Zhui Shu</i>. It became a textbook in the 7th century but was reportedly dropped because students found it too hard, and it was lost by the 1100s. Historians guess he took Liu Hui's method to a polygon of 24,576 sides, but nobody knows for sure.</p>
+    </div>
+
+    <div class="grid" style="position:absolute;left:0;right:0;bottom:0">
+      <div class="c6 box" style="background:var(--cream)">
+        <h3>A calendar of 391 years</h3>
+        <p class="small" style="margin:0">Zu's Daming calendar of 462 fitted the Sun and Moon together with a cycle of 391 years containing 144 extra "leap months". Officials resisted it at first; it was only adopted after his death.</p>
+      </div>
+      <div class="c6 box" style="background:var(--cream)">
+        <h3>Like father, like son</h3>
+        <p class="small" style="margin:0">Zu Gengzhi found the volume of a sphere by comparing thin slices of two solids at the same height, the same idea Archimedes used and that Europe later named after Bonaventura Cavalieri. In China it is still called Zu Geng's principle.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="zu-chongzhi-2">
+  <div class="live">
+    <div class="grid" style="row-gap:6mm">
+      <div class="c12">
+        <h2>Zooming in on the seventh decimal</h2>
+        <figure class="fig-fill" style="width:150mm;margin:2mm auto 0"><include src="@dg/p3-zu-zoom.svg"/></figure>
+        <p class="cap" style="max-width:160mm;margin:1mm auto 0"><b>Squeezed into a gap of one ten-millionth.</b> Zu's limits (shaded) trap π, and his fraction 355⁄113 lies just outside, too big by less than 0.0000003.</p>
+      </div>
+
+      <div class="c6">
+        <h3>Rediscovered in Europe</h3>
+        <p>In China, 355⁄113 was almost forgotten for centuries. Europe found it independently: Valentin Otho published it in 1573, and the Dutch engineer Adriaan Anthonisz arrived at it by "splitting the difference" between two known limits, 333⁄106 and 377⁄120. His son, Adriaan Metius, made it famous.</p>
+      </div>
+      <div class="c6">
+        <h3>Why is 355⁄113 so good?</h3>
+        <p>Most fractions close to π need huge numbers. 355⁄113 is right to six decimal places with a three-digit bottom number, and no fraction with a bottom number smaller than 16,604 does better. The reason is hidden in π's continued fraction (Part 7).</p>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span></span></div>
+        <h3>Splitting the difference <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>Add the tops and the bottoms of two fractions (the <b>mediant</b>) and you get a fraction between them:</p>
+        \[ \frac{333 + 377}{106 + 120} = \frac{710}{226} = \frac{355}{113}. \]
+        <p>Its decimal, 3.14159292…, is too big by about 0.000000267, an error of less than one part in ten million.</p>
+        <h3 style="margin-top:2mm">A memory trick</h3>
+        <p>Write the first three odd numbers twice each: 1 1 3 3 5 5. Split the row in half, 113 | 355, and put the second half on top: \(\tfrac{355}{113}\).</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box try">
+          <div class="box-head">Try it: hunt for fractions</div>
+          <p style="margin:0">In a spreadsheet, put the numbers 1 to 200 in column A. In B1 type <span class="mono">=ROUND(A1*PI(),0)</span>, in C1 <span class="mono">=ABS(B1/A1-PI())</span>, and fill down. Which denominator gives the smallest error? How much better is it than 7?</p>
+        </div>
+        <div class="stat"><div class="num">≈ 900 years</div><div class="txt">How long Zu Chongzhi's seven decimals stood as the world's best, until al-Kāshī in 1424 (<a class="ref" href="#al-kashi"></a>).</div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:3mm">
+      <h3>Every fraction has a best try</h3>
+      <figure class="fig-fill" style="width:100mm;margin:2mm auto 0"><include src="@dg/p3-denominators.svg"/></figure>
+      <p class="cap" style="max-width:160mm;margin:1mm auto 0"><b>The answer to the Try it.</b> For every bottom number from 1 to 200, the closest fraction to π and its error. Two fractions stand out: 22⁄7, and 355⁄113, which is a thousand times better than its neighbours.</p>
+    </div>
+
+    <div class="fact" style="margin-top:3mm">Zu Chongzhi has a crater on the far side of the Moon and an asteroid named after him, and Chinese schoolchildren still learn his name and his "close ratio", 355⁄113.</div>
+  </div>
+</article>

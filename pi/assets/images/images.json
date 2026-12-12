@@ -154,5 +154,159 @@
       2816,
       2112
     ]
+  },
+  {
+    "id": "ulughbeg-observatory",
+    "commons": "Ulugh Beg Observatory inside.jpg",
+    "orig": [
+      3456,
+      5184
+    ],
+    "credit": "Remains of the meridian sextant, Ulugh Beg Observatory, Samarkand. Photo: Benjamin Goetzinger, CC BY-SA 4.0",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ulugh_Beg_Observatory_inside.jpg"
+  },
+  {
+    "id": "zu-chongzhi-statue",
+    "commons": "昆山亭林公园祖冲之像.jpg",
+    "orig": [
+      2000,
+      1125
+    ],
+    "credit": "Statue of Zu Chongzhi, Tinglin Park, Kunshan. Photo: Gisling, CC BY-SA 3.0",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%98%86%E5%B1%B1%E4%BA%AD%E6%9E%97%E5%85%AC%E5%9B%AD%E7%A5%96%E5%86%B2%E4%B9%8B%E5%83%8F.jpg"
+  },
+  {
+    "id": "aryabhata-statue",
+    "commons": "2064 aryabhata-crp.jpg",
+    "orig": [
+      951,
+      1361
+    ],
+    "credit": "Statue of Aryabhata, IUCAA, Pune. Wikimedia Commons, public domain",
+    "license": "Public domain (released by uploader Mukerjee); Indian FoP",
+    "source": "https://commons.wikimedia.org/wiki/File:2064_aryabhata-crp.jpg"
+  },
+  {
+    "id": "aryabhata-garden",
+    "commons": "Garden of IUCAA with statues.jpg",
+    "orig": [
+      4000,
+      3000
+    ],
+    "credit": "Garden of IUCAA, Pune, with statues of Aryabhata and Galileo. Photo: DesiBoy101, CC BY 4.0",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Garden_of_IUCAA_with_statues.jpg"
+  },
+  {
+    "id": "al-kashi-manuscript",
+    "commons": "Jamshid bin Mas'ud bin Mahmud al-Tabib al-Kashi, known as Ghiyath (d. 1429); Miftah al-Hisab signed ibn Muhammad Mu'min Taj al-Din al-Shirazi, Iran, dated 31 May 1656.jpg",
+    "orig": [
+      3200,
+      2481
+    ],
+    "credit": "Al-Kashi, Miftah al-Hisab (The Key to Arithmetic), manuscript copy dated 1656. Wikimedia Commons, public domain",
+    "license": "Public domain (PD-Art, PD-old-100; Commons notes a US tag is missing)",
+    "source": "https://commons.wikimedia.org/wiki/File:Jamshid_bin_Mas'ud_bin_Mahmud_al-Tabib_al-Kashi,_known_as_Ghiyath_(d._1429);_Miftah_al-Hisab_signed_ibn_Muhammad_Mu'min_Taj_al-Din_al-Shirazi,_Iran,_dated_31_May_1656.jpg"
+  },
+  {
+    "id": "registan-tiles",
+    "commons": "Registon majmuasi 07.jpg",
+    "orig": [
+      6000,
+      4000
+    ],
+    "credit": "Star-shaped girih inscription, Ulugh Beg Madrasa, Registan, Samarkand. Photo: Iaa2023, CC BY-SA 4.0",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Registon_majmuasi_07.jpg"
+  },
+  {
+    "id": "viete-portrait",
+    "commons": "Charles Meryon after Jean Rabel, François Viète, 1861, NGA 9116.jpg",
+    "orig": [
+      2258,
+      4000
+    ],
+    "credit": "Charles Meryon after Jean Rabel, François Viète, etching, 1861. National Gallery of Art, Washington, CC0",
+    "license": "CC0 1.0 (National Gallery of Art, Washington)",
+    "source": "https://commons.wikimedia.org/wiki/File:Charles_Meryon_after_Jean_Rabel,_Fran%C3%A7ois_Vi%C3%A8te,_1861,_NGA_9116.jpg"
+  },
+  {
+    "id": "ceulen-titlepage",
+    "commons": "Titelblad Ludolf van Ceulen, Vanden circkel (Delft 1596), met portret van Ludolf van Ceulen op 56-jarige leeftijd, RP-P-1906-876.jpg",
+    "orig": [
+      3820,
+      6264
+    ],
+    "credit": "Jacob de Gheyn II, title page of Ludolph van Ceulen, Vanden circkel (Delft 1596). Rijksmuseum, Amsterdam, CC0",
+    "license": "CC0 1.0 (Rijksmuseum)",
+    "source": "https://commons.wikimedia.org/wiki/File:Titelblad_Ludolf_van_Ceulen,_Vanden_circkel_(Delft_1596),_met_portret_van_Ludolf_van_Ceulen_op_56-jarige_leeftijd,_RP-P-1906-876.jpg"
+  },
+  {
+    "id": "ceulen-stone",
+    "commons": "Monument voor PI.jpg",
+    "orig": [
+      715,
+      1216
+    ],
+    "credit": "Replica of Ludolph van Ceulen's tombstone with π to 35 decimals, Pieterskerk, Leiden. Photo: A.L. Boon, CC BY-SA 3.0",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Monument_voor_PI.jpg"
+  },
+  {
+    "id": "pieterskerk",
+    "commons": "25446 Pieterskerk.jpg",
+    "orig": [
+      5082,
+      3695
+    ],
+    "credit": "Pieterskerk, Leiden, west front. Photo: Johan Bakker, CC BY-SA 3.0 NL",
+    "license": "CC BY-SA 3.0 NL",
+    "source": "https://commons.wikimedia.org/wiki/File:25446_Pieterskerk.jpg"
+  },
+  {
+    "id": "snell-portrait",
+    "commons": "Portret van Willebrordus Snellius, RP-P-OB-15.346.jpg",
+    "orig": [
+      4030,
+      6004
+    ],
+    "credit": "Portrait of Willebrord Snellius, engraving, 1625 (from Meursius, Athenae Batavae). Rijksmuseum, Amsterdam, CC0",
+    "license": "CC0 1.0 (Rijksmuseum)",
+    "source": "https://commons.wikimedia.org/wiki/File:Portret_van_Willebrordus_Snellius,_RP-P-OB-15.346.jpg"
+  },
+  {
+    "id": "huygens-portrait",
+    "commons": "Caspar Netscher - Christiaan Huygens, the astronomer, 1671.jpg",
+    "orig": [
+      1682,
+      2204
+    ],
+    "credit": "Caspar Netscher, Christiaan Huygens, 1671. Haags Historisch Museum / Kunstmuseum Den Haag. Wikimedia Commons, public domain",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "source": "https://commons.wikimedia.org/wiki/File:Caspar_Netscher_-_Christiaan_Huygens,_the_astronomer,_1671.jpg"
+  },
+  {
+    "id": "snell-cyclometricus",
+    "commons": "Snell - Cyclometricus, 1621 - 183410.jpg",
+    "orig": [
+      1768,
+      2351
+    ],
+    "credit": "Willebrord Snellius, Cyclometricus (Leiden 1621), title page. BEIC, Wikimedia Commons, public domain",
+    "license": "Public domain (PD-old-100; PD-1923 US)",
+    "source": "https://commons.wikimedia.org/wiki/File:Snell_-_Cyclometricus,_1621_-_183410.jpg"
+  },
+  {
+    "id": "aryabhata-relief",
+    "commons": "Bas-relief of Aryabhatta.jpg",
+    "orig": [
+      4208,
+      3120
+    ],
+    "credit": "Bas-relief of Aryabhata, Shaheedi Park, Delhi. Wikimedia Commons, CC0",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bas-relief_of_Aryabhatta.jpg"
   }
 ]

@@ -98,3 +98,17 @@
 /* contents rows take the colour of their part */
 .toc .toc-row.l1 { border-top: 0.35mm solid var(--accent); padding-top: 1.6mm; }
 .toc .toc-row.l2 { padding-left: 4mm; }
+
+/* Part opener, right page as a full-bleed photograph with a caption panel */
+.opener-photo .bleed img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.opener-photo .photo-cap {
+  position: absolute; left: var(--ml); right: var(--mr); bottom: 23mm;
+  background: rgba(255, 253, 249, .93); padding: 3.2mm 4mm; max-width: 120mm;
+}
+.opener-photo .ribbon { color: rgba(255,255,255,.8); }
+.opener-photo .ribbon .from { color: #fff; }
+
+/* A monogram in place of a portrait, for people with no surviving likeness */
+.monogram { display: flex; align-items: center; justify-content: center; background: var(--tint-2) !important;
+  font: 700 13pt/1 'IPAGothic', 'Noto Sans CJK SC', serif; color: var(--accent-deep); writing-mode: vertical-rl; letter-spacing: 0.1em; }
+.monogram.latin { writing-mode: horizontal-tb; font: 800 15pt/1 var(--serif); letter-spacing: 0; }

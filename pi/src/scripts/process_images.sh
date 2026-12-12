@@ -17,3 +17,7 @@ convert /tmp/ybc7289-obverse.png \( +clone -background "#3a2a1a" -shadow 45x14+0
 # The Rhind facsimile is black ink on white: a greyscale JPEG is a fraction of the size of the PNG.
 convert rhind-section.png -colorspace Gray -quality 85 rhind-section.jpg
 echo "flattened copies written"
+
+# Aryabhata relief (Delhi): keep only the relief panel, without the signage next to it.
+convert aryabhata-relief.jpg -crop 1120x1060+30+170 +repage -quality 92 aryabhata-relief-crop.jpg
+echo "aryabhata crop written"

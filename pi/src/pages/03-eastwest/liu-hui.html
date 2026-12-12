@@ -1,0 +1,99 @@
+<!-- Part 3.1 · Liu Hui. Facts: research 01 §6.1–6.5; numbers computed (side lengths, area bounds). -->
+<article class="page" id="liu-hui" data-spread-start data-toc="Liu Hui cuts and cuts again">
+  <div class="live">
+    <div class="kicker">China · 3rd century CE</div>
+    <h1>Liu Hui cuts and cuts again</h1>
+    <p class="standfirst" style="max-width:165mm">In China, as in Babylon, π was 3 for centuries. Then, in 263 CE, a scholar named Liu Hui showed how to calculate it as accurately as anyone could wish, <b>using nothing but Pythagoras' theorem, a counting board and a great deal of patience.</b></p>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c7">
+        <figure class="fig-fill"><include src="@dg/p3-china-values.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Closing in, century by century.</b> Values of π used in China from the early rule of 3 to Zu Chongzhi's 355⁄113 (<a class="ref" href="#zu-chongzhi"></a>). The dashed line is π.</p>
+      </div>
+      <div class="c5">
+        <h3>Three, then better</h3>
+        <p>China's great textbook, the <i>Nine Chapters on the Mathematical Art</i>, compiled more than 2,000 years ago, took the circumference as three times the diameter. Its rule for the area, half the circumference times half the diameter, was exactly right; only the 3 was rough. Over the next centuries scholars tried 3.1547, √10 and 142⁄45.</p>
+      </div>
+    </div>
+
+    <div class="cols2" style="margin-top:5mm">
+      <h3>Cut and cut again</h3>
+      <p>In 263 CE Liu Hui wrote a commentary on the <i>Nine Chapters</i>. Starting from a hexagon inside a circle, he doubled the number of sides again and again, working out each new side with the "base and height" rule, the Chinese name for Pythagoras' theorem. He wrote that the finer the cutting, the less is lost, until the polygon becomes the circle itself.</p>
+      <h3>3.14, then 3.1416</h3>
+      <p>With 192 sides he reached 3.14, the value later called the "Hui rate". Pushing on to a polygon of 3,072 sides, he found 3.1416. Every step meant taking square roots by hand, on a board covered with counting rods.</p>
+      <h3>Only from the inside</h3>
+      <p>Unlike Archimedes, Liu Hui used only polygons drawn <i>inside</i> the circle. A clever extra step gave him an upper limit too: small rectangles built on each side of a polygon are always big enough to cover the gaps between it and the circle.</p>
+    </div>
+
+    <div class="grid" style="position:absolute;left:0;right:0;bottom:0;align-items:end">
+      <div class="c6">
+        <h3>π in counting rods</h3>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p3-rods.svg"/></figure>
+        <p class="cap" style="margin-top:1.4mm"><b>3.1416 on a counting board.</b> Chinese mathematicians calculated with small bamboo rods laid out in columns, with an empty column for zero. To keep neighbouring digits apart, the rods for alternate places were laid upright or flat. Liu Hui's square roots were all worked out this way.</p>
+      </div>
+      <div class="c6">
+        <h3>The Sea Island Manual</h3>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p3-sea-island.svg"/></figure>
+        <p class="cap" style="margin-top:1.4mm"><b>Measuring the unreachable.</b> In a short book of his own, Liu Hui showed how to find the height of a distant island, and how far away it is, by sighting its peak past the tops of two poles. Only similar triangles are needed.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="liu-hui-2">
+  <div class="live">
+    <div class="grid" style="row-gap:6mm">
+      <div class="c6">
+        <h2>Doubling the sides</h2>
+        <figure class="fig-fill"><include src="@dg/p3-liu-doubling.svg"/></figure>
+      </div>
+      <div class="c6">
+        <h2>Covering the gaps</h2>
+        <figure class="fig-fill" style="width:62mm;margin:0 auto"><include src="@dg/p3-liu-inequality.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Liu Hui's trick.</b> The 12-sided polygon (green) is smaller than the circle. Add rectangles on the sides of the hexagon (shaded) and the shape is bigger than the circle. So the circle's area is caught between the two.</p>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span></span></div>
+        <h3>One doubling, with Pythagoras <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>Take a circle of radius 1 and a side \(AB\) of length \(L\). In the right-angled triangle \(OMA\):</p>
+        \[ OM = \sqrt{1 - \left(\tfrac{L}{2}\right)^2}, \qquad MC = 1 - OM, \qquad AC = \sqrt{\left(\tfrac{L}{2}\right)^2 + MC^2}. \]
+        <p>\(AC\) is the side of the polygon with twice as many sides. From the hexagon (\(L = 1\)) the sides are 0.517638, 0.261052, 0.130806 and 0.065438 for 12, 24, 48 and 96 sides.</p>
+        <h3 style="margin-top:2mm">Liu Hui's inequality <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>If \(S_n\) is the area of the inside \(n\)-sided polygon, then</p>
+        \[ S_{2n} \;<\; \pi \;<\; S_{2n} + (S_{2n} - S_n). \]
+        <p>With \(n = 96\): \(3.141032 < \pi < 3.142714\).</p>
+      </div>
+      <div class="c5 stack">
+        <div class="who" style="grid-template-columns:19mm 1fr">
+          <div class="portrait monogram" style="width:19mm;height:19mm">劉徽</div>
+          <div>
+            <div class="name">Liu Hui</div>
+            <div class="dates">Fl. 263 CE · Kingdom of Wei, China</div>
+          </div>
+          <div style="grid-column:1 / -1;margin-top:2mm">Almost nothing is known about his life, and no portrait exists: we know him only through his writing. His commentary on the <i>Nine Chapters</i> explains, proves and improves its methods, and his short book <i>The Sea Island Manual</i> shows how to measure the height of a distant island.</div>
+        </div>
+        <div class="fact">Liu Hui's contemporary <b>Zhang Heng</b>, who suggested π = √10, also built the first known earthquake detector, in 132 CE: a bronze jar with eight dragons that dropped a ball into a toad's mouth when the ground shook.</div>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:0;right:0;bottom:0">
+      <h3 style="margin-bottom:2mm">Liu Hui's polygons in a circle of radius 1</h3>
+      <table class="data">
+        <thead><tr><th class="num">Sides</th><th class="num">Length of one side</th><th class="num">Area</th><th></th></tr></thead>
+        <tbody>
+          <tr><td class="num">6</td><td class="num mono">1</td><td class="num mono">2.598076</td><td></td></tr>
+          <tr><td class="num">12</td><td class="num mono">0.517638</td><td class="num mono">3.000000</td><td></td></tr>
+          <tr><td class="num">24</td><td class="num mono">0.261052</td><td class="num mono">3.105829</td><td></td></tr>
+          <tr><td class="num">48</td><td class="num mono">0.130806</td><td class="num mono">3.132629</td><td></td></tr>
+          <tr><td class="num">96</td><td class="num mono">0.065438</td><td class="num mono">3.139350</td><td></td></tr>
+          <tr class="hl"><td class="num">192</td><td class="num mono">0.032723</td><td class="num mono">3.141032</td><td>the "Hui rate": 3.14</td></tr>
+          <tr><td class="num">384</td><td class="num mono">0.016362</td><td class="num mono">3.141452</td><td></td></tr>
+          <tr><td class="num">768</td><td class="num mono">0.008181</td><td class="num mono">3.141558</td><td></td></tr>
+          <tr><td class="num">1,536</td><td class="num mono">0.004091</td><td class="num mono">3.141584</td><td></td></tr>
+          <tr class="hl"><td class="num">3,072</td><td class="num mono">0.002045</td><td class="num mono">3.141590</td><td>3.1416</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>

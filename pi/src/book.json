@@ -46,7 +46,16 @@
       "num": 3,
       "id": "eastwest",
       "title": "East and West",
-      "files": []
+      "files": [
+        "03-eastwest/opener.html",
+        "03-eastwest/liu-hui.html",
+        "03-eastwest/zu-chongzhi.html",
+        "03-eastwest/india.html",
+        "03-eastwest/madhava.html",
+        "03-eastwest/al-kashi.html",
+        "03-eastwest/viete.html",
+        "03-eastwest/van-ceulen.html"
+      ]
     },
     {
       "num": 4,

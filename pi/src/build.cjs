@@ -207,6 +207,39 @@ console.log(`HTML: ${pages.length} pages, ${digitOffset.toLocaleString('en-GB')}
   await page.goto('file://' + outHtml, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
 
+  // ---------- vertical justification: share spare height between a page's main blocks ----------
+  const justify = () => {
+    const px = mm => mm * 96 / 25.4;
+    const rowsOf = g => {
+      const tops = [...g.children].filter(c => getComputedStyle(c).position !== 'absolute')
+        .map(c => Math.round(c.getBoundingClientRect().top));
+      return new Set(tops).size;
+    };
+    for (const pg of document.querySelectorAll('article.page')) {
+      if (pg.hasAttribute('data-no-justify') || pg.hasAttribute('data-allow-space')) continue;
+      const live = pg.querySelector('.live');
+      if (!live) continue;
+      const kids = [...live.children].filter(k => getComputedStyle(k).display !== 'none');
+      const flow = kids.filter(k => getComputedStyle(k).position !== 'absolute');
+      const abs = kids.filter(k => getComputedStyle(k).position === 'absolute');
+      if (!flow.length) continue;
+      const L = live.getBoundingClientRect();
+      const absTop = abs.length ? Math.min(...abs.map(a => a.getBoundingClientRect().top)) : L.bottom;
+      const lastBottom = Math.max(...flow.map(f => f.getBoundingClientRect().bottom));
+      const free = absTop - lastBottom - (abs.length ? px(5) : 0);
+      if (free < px(4)) continue;
+      // slots: gaps before top-level blocks (not the title block) and between rows of grids
+      const targets = flow.filter((k, i) => i > 0 && !k.matches('h1, .standfirst, .kicker'));
+      const grids = flow.filter(k => getComputedStyle(k).display === 'grid').map(g => [g, rowsOf(g) - 1]).filter(([, r]) => r > 0);
+      const slots = targets.length + grids.reduce((a, [, r]) => a + r, 0) + (abs.length ? 1 : 0);
+      if (!slots) continue;
+      const add = Math.min(free / slots, px(14));
+      for (const t of targets) t.style.marginTop = `${parseFloat(getComputedStyle(t).marginTop) + add}px`;
+      for (const [g] of grids) g.style.rowGap = `${parseFloat(getComputedStyle(g).rowGap || 0) + add}px`;
+    }
+  };
+  await page.evaluate(justify);
+
   const problems = await page.evaluate(() => {
     const out = [];
     const px = mm => mm * 96 / 25.4;
@@ -240,18 +273,24 @@ console.log(`HTML: ${pages.length} pages, ${digitOffset.toLocaleString('en-GB')}
           }
         }
       }
-      // unbalanced pages: a big empty band above the folio (pages can opt out with data-allow-space)
+      // unbalanced pages: any full-width empty band (between blocks, or above the folio) taller than 22 mm
       if (live0 && !pg.hasAttribute('data-allow-space')) {
         const L0 = live0.getBoundingClientRect();
-        let bottom = L0.top;
-        for (const el of live0.querySelectorAll('*')) {
-          if (el.closest('.katex') || el.closest('svg') && el.tagName.toLowerCase() !== 'svg') continue;
-          if (getComputedStyle(el).display === 'inline') continue;
+        const spans = [];
+        for (const el of live0.querySelectorAll('p, h1, h2, h3, li, figure, img, svg, table, .box, .who, .stat, .fact, .quote, .timeline, .bookcards > div, .kicker, .katex-display, .row, .ev, .toc-row, .ribbon-demo')) {
+          if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') continue;
           const r = el.getBoundingClientRect();
-          if (r.height > 0 && r.width > 0) bottom = Math.max(bottom, r.bottom);
+          if (r.height > 0 && r.width > 0) spans.push([Math.max(r.top, L0.top), Math.min(r.bottom, L0.bottom)]);
         }
-        const gap = (L0.bottom - bottom) * 25.4 / 96;
-        if (gap > 22) out.push(`p${n}: ${Math.round(gap)} mm empty at the bottom of the page`);
+        spans.sort((a, b) => a[0] - b[0]);
+        let cursor = L0.top, worst = 0, where = 0;
+        for (const [a, b] of spans) {
+          if (a - cursor > worst) { worst = a - cursor; where = cursor; }
+          cursor = Math.max(cursor, b);
+        }
+        if (L0.bottom - cursor > worst) { worst = L0.bottom - cursor; where = cursor; }
+        const mm = worst * 25.4 / 96;
+        if (mm > 22) out.push(`p${n}: ${Math.round(mm)} mm empty band at ${Math.round((where - L0.top) * 25.4 / 96)} mm from the top`);
       }
       // content that runs out of the live area (unless marked as allowed)
       const live = pg.querySelector('.live');
@@ -298,6 +337,7 @@ console.log(`HTML: ${pages.length} pages, ${digitOffset.toLocaleString('en-GB')}
     await p2.goto('file://' + outHtml, { waitUntil: 'load' });
     await p2.evaluate(() => document.fonts.ready);
     await p2.addStyleTag({ content: '.page{margin:0!important;box-shadow:none!important}' });
+    await p2.evaluate(justify);
     for (const k of [...want].sort((x, y) => x - y)) {
       const el = await p2.$(`article.page[data-n="${k}"]`);
       if (!el) continue;

@@ -1,0 +1,88 @@
+<!-- Part 3.6 · Viete. Facts: research 01 §8.3–8.4; maths 03 §G5; numbers computed. -->
+<article class="page" id="viete" data-spread-start data-toc="Viète's infinite formula">
+  <div class="live">
+    <div class="grid" style="column-gap:6mm">
+      <div class="c4">
+        <figure class="photo" style="height:118mm;background:#fff"><img src="@img/viete-portrait.jpg" alt="François Viète, etching" style="object-fit:contain"></figure>
+        <p class="cap" style="margin-top:1.6mm"><b>François Viète</b> (1540–1603), in an etching made in 1861 from an older portrait. National Gallery of Art, Washington, CC0.</p>
+      </div>
+      <div class="c8">
+        <div class="kicker">France · 1593</div>
+        <h1>Viète's infinite formula</h1>
+        <p class="standfirst">François Viète was a lawyer and royal adviser who did mathematics in his spare time. In 1593 he wrote down something new: <b>π as an infinite product, a multiplication that never ends.</b> It is the first exact formula for π ever published.</p>
+        <h3 style="margin-top:4mm">A lawyer who loved algebra</h3>
+        <p>Viète served the French kings Henri III and Henri IV. He is remembered as the father of modern algebra, because he used letters to stand for numbers in equations. He also cracked secret codes in letters from Spain for Henri IV.</p>
+        <h3>393,216 sides</h3>
+        <p>Viète first did things the old way. Doubling the sides of a hexagon sixteen times, he reached polygons of 393,216 sides and pinned π between 3.1415926535 and 3.1415926537: nine correct decimals.</p>
+        <h3>Never-ending multiplication</h3>
+        <p>Then he looked at what happens to the <i>area</i> each time the number of sides doubles. Each doubling multiplies the area by a factor that he could write with square roots. Doing it for ever turned the polygon into the circle and the factors into a formula for π.</p>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:5mm">
+      <div class="c6 box" style="background:var(--tint)">
+        <h3>Letters for numbers</h3>
+        <p class="small" style="margin:0">Viète's great idea was to write whole families of problems at once by using letters: vowels such as A and E for the unknown quantities and consonants such as B and D for the known ones. Fifty years later Descartes switched to <i>x</i> and <i>y</i> for unknowns and <i>a</i>, <i>b</i>, <i>c</i> for knowns, the convention we still use.</p>
+      </div>
+      <div class="c6 stat"><div class="num">9 decimals</div><div class="txt">Viète's polygon result of 1593: π between 3.1415926535 and 3.1415926537, from polygons of 393,216 sides.</div></div>
+    </div>
+    <div class="box" style="background:var(--cream);margin-top:5mm">
+        <h3>The equation of degree 45</h3>
+        <p style="margin:0">In 1593 the Flemish mathematician Adriaan van Roomen, who calculated π to sixteen decimals that year, challenged the world to solve a monstrous equation of degree 45. When the Dutch ambassador boasted that no Frenchman could do it, King Henri IV sent for Viète. Viète saw that the equation was a disguised trigonometry formula, solved it, and published his answer in 1595. The two rivals became friends.</p>
+      </div>
+
+    <div style="position:absolute;left:0;right:0;bottom:0">
+      <div style="font-size:15pt">\[ \frac{2}{\pi} = \sqrt{\tfrac12}\;\cdot\;\sqrt{\tfrac12 + \tfrac12\sqrt{\tfrac12}}\;\cdot\;\sqrt{\tfrac12 + \tfrac12\sqrt{\tfrac12 + \tfrac12\sqrt{\tfrac12}}}\;\cdots \]</div>
+      <p class="cap" style="text-align:center">Viète's formula (1593). Each new factor is built from the one before.</p>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="viete-2">
+  <div class="live">
+    <div class="grid" style="row-gap:6mm">
+      <div class="c12">
+        <h2>From a square to a circle</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p3-viete.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Doubling the sides, doubling again.</b> The area of each polygon drawn in a circle of radius 1. Viète's product tracks these areas exactly, and their limit is the circle's area, π.</p>
+      </div>
+      <div class="c5">
+        <table class="data">
+          <thead><tr><th class="num">Factors</th><th class="num">2 ÷ product</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td class="num mono">2.8284271</td></tr>
+            <tr><td class="num">2</td><td class="num mono">3.0614675</td></tr>
+            <tr><td class="num">3</td><td class="num mono">3.1214452</td></tr>
+            <tr><td class="num">4</td><td class="num mono">3.1365485</td></tr>
+            <tr><td class="num">5</td><td class="num mono">3.1403312</td></tr>
+            <tr class="hl"><td class="num">10</td><td class="num mono">3.1415914</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.4mm"><b>Slow but sure.</b> Each extra factor makes the error about four times smaller.</p>
+      </div>
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span></span></div>
+        <h3>Why the product works <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>A regular \(n\)-gon in a circle of radius 1 has area \(A_n = \tfrac{n}{2}\sin\tfrac{2\pi}{n}\). Using \(\sin 2x = 2\sin x\cos x\),</p>
+        \[ \frac{A_n}{A_{2n}} = \cos\frac{\pi}{n}. \]
+        <p>Start from the square (\(A_4 = 2\)) and multiply: \(\dfrac{2}{A_{2^k}} = \cos\tfrac{\pi}{4}\cos\tfrac{\pi}{8}\cdots\cos\tfrac{\pi}{2^k}\). As \(A_{2^k} \to \pi\), and with \(\cos\tfrac{x}{2} = \sqrt{\tfrac12 + \tfrac12\cos x}\), every cosine becomes a nested square root.</p>
+      </div>
+
+
+      <div class="c12">
+        <div class="box try">
+          <div class="box-head">Try it: Viète on a calculator</div>
+          <p style="margin:0">Work out √0.5 and store it. Then repeatedly take √(0.5 + 0.5 × previous), multiplying the answers together as you go. After each step, divide 2 by the running product. Watch π appear.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:0;right:0;bottom:0">
+      <h3 style="margin-bottom:2.5mm">The first infinite formulas for π</h3>
+      <div class="bookcards">
+        <div><b>Mādhava, c. 1400</b>\(\tfrac{\pi}{4} = 1 - \tfrac13 + \tfrac15 - \cdots\)<br>an infinite sum (<a class="ref" href="#madhava"></a>)</div>
+        <div><b>Viète, 1593</b>\(\tfrac{2}{\pi} = \sqrt{\tfrac12}\,\sqrt{\tfrac12 + \tfrac12\sqrt{\tfrac12}}\cdots\)<br>an infinite product</div>
+        <div><b>Wallis, 1656</b>\(\tfrac{\pi}{2} = \tfrac{2\cdot2}{1\cdot3}\cdot\tfrac{4\cdot4}{3\cdot5}\cdot\tfrac{6\cdot6}{5\cdot7}\cdots\)<br>another infinite product (Part 4)</div>
+      </div>
+    </div>
+  </div>
+</article>
