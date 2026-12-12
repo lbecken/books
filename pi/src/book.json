@@ -4,17 +4,87 @@
   "author": "",
   "output": "pi.pdf",
   "parts": [
-    { "num": 0, "id": "front", "title": "", "files": ["00-front/cover.html", "00-front/how-to-use.html"] },
-    { "num": 1, "id": "meet", "title": "Meet π", "files": [] },
-    { "num": 2, "id": "ancient", "title": "The Ancient Hunt", "files": ["02-ancient/archimedes-polygon.html"] },
-    { "num": 3, "id": "eastwest", "title": "East and West", "files": [] },
-    { "num": 4, "id": "infinite", "title": "The Infinite Revolution", "files": [] },
-    { "num": 5, "id": "squarers", "title": "Circle-Squarers and Human Computers", "files": [] },
-    { "num": 6, "id": "digits", "title": "The Digit Hunters", "files": [] },
-    { "num": 7, "id": "maths", "title": "The Mathematics of π", "files": ["07-maths/opener.html", "07-maths/other-worlds.html"] },
-    { "num": 8, "id": "physical", "title": "π in the Physical World", "files": [] },
-    { "num": 9, "id": "people", "title": "π and People", "files": [] },
-    { "num": 10, "id": "toolkit", "title": "The Pi Day Toolkit", "files": [] },
-    { "num": 11, "id": "reference", "title": "Reference", "files": [] }
+    {
+      "num": 0,
+      "id": "front",
+      "title": "",
+      "files": [
+        "00-front/cover.html",
+        "00-front/title.html",
+        "00-front/contents.html",
+        "00-front/how-to-use.html"
+      ]
+    },
+    {
+      "num": 1,
+      "id": "meet",
+      "title": "Meet π",
+      "files": []
+    },
+    {
+      "num": 2,
+      "id": "ancient",
+      "title": "The Ancient Hunt",
+      "files": [
+        "02-ancient/archimedes-polygon.html"
+      ]
+    },
+    {
+      "num": 3,
+      "id": "eastwest",
+      "title": "East and West",
+      "files": []
+    },
+    {
+      "num": 4,
+      "id": "infinite",
+      "title": "The Infinite Revolution",
+      "files": []
+    },
+    {
+      "num": 5,
+      "id": "squarers",
+      "title": "Circle-Squarers and Human Computers",
+      "files": []
+    },
+    {
+      "num": 6,
+      "id": "digits",
+      "title": "The Digit Hunters",
+      "files": []
+    },
+    {
+      "num": 7,
+      "id": "maths",
+      "title": "The Mathematics of π",
+      "files": [
+        "07-maths/opener.html",
+        "07-maths/other-worlds.html"
+      ]
+    },
+    {
+      "num": 8,
+      "id": "physical",
+      "title": "π in the Physical World",
+      "files": []
+    },
+    {
+      "num": 9,
+      "id": "people",
+      "title": "π and People",
+      "files": []
+    },
+    {
+      "num": 10,
+      "id": "toolkit",
+      "title": "The Pi Day Toolkit",
+      "files": []
+    },
+    {
+      "num": 11,
+      "id": "reference",
+      "title": "Reference",
+      "files": []
+    }
   ]
 }

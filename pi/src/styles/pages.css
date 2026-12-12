@@ -94,3 +94,7 @@
   background: var(--cream); padding: 2.4mm 3mm; letter-spacing: 0.03em;
 }
 .ribbon-demo .from { color: var(--accent-deep); font-weight: 700; }
+
+/* contents rows take the colour of their part */
+.toc .toc-row.l1 { border-top: 0.35mm solid var(--accent); padding-top: 1.6mm; }
+.toc .toc-row.l2 { padding-left: 4mm; }

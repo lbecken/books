@@ -161,9 +161,12 @@ pages.forEach(pg => {
 // ---------- contents and references ----------
 document.querySelectorAll('[data-toc-auto]').forEach(nav => {
   const items = [];
+  const range = (nav.getAttribute('data-toc-auto') || '').match(/^(\d+)-(\d+)$/);
   for (const pg of pages) {
     const t = pg.getAttribute('data-toc');
     if (!t) continue;
+    const pn = Number(pg.getAttribute('data-part'));
+    if (range && (pn < Number(range[1]) || pn > Number(range[2]))) continue;
     items.push({ n: Number(pg.getAttribute('data-n')), t, part: pg.getAttribute('data-part'),
                  lvl: pg.getAttribute('data-toc-level') || '2', id: pg.id });
   }
