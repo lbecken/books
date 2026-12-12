@@ -136,9 +136,10 @@ pages.forEach((pg, i) => {
     r.className = 'ribbon';
     const chunk = digits.slice(digitOffset, digitOffset + DIGITS_PER_PAGE);
     const groups = chunk.match(/.{1,10}/g) || [];
-    r.innerHTML = groups.map((g, k) => k === 0
-      ? `<span><span class="from">${(digitOffset + 1).toLocaleString('en-GB')}</span> ${g}</span>`
-      : `<span>${g}</span>`).join('');
+    // the very first ribbon reads "π = 3.1415926535 …"; later ones are labelled with the decimal place they start at
+    r.innerHTML = groups.map((g, k) => k > 0 ? `<span>${g}</span>`
+      : digitOffset === 0 ? `<span><span class="from pi">π = 3.</span>${g}</span>`
+      : `<span><span class="from">#${(digitOffset + 1).toLocaleString('en-GB')}</span>${g}</span>`).join('');
     pg.appendChild(r);
     digitOffset += DIGITS_PER_PAGE;
   }

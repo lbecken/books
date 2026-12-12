@@ -251,7 +251,9 @@ table.data tr.hl td { background: var(--tint-2); font-weight: 650; }
   white-space: nowrap;
 }
 .ribbon > span { white-space: nowrap; }
-.ribbon .from { color: var(--accent-deep); font-weight: 700; margin-right: 0.8mm; }
+.ribbon .from { color: var(--accent-deep); font: 800 5pt/1 var(--sans-tight); margin-right: 1.1mm; padding-right: 1.1mm;
+  border-right: 0.25mm solid currentColor; }
+.ribbon .from.pi { font: 700 5pt/1 var(--mono); margin-right: 0; padding-right: 0; border-right: none; }
 .page.dark .ribbon, .page.dark .folio { color: rgba(255,255,255,.6); }
 .page.dark .folio .num { color: #fff; }
 .page.dark .ribbon .from { color: #fff; }
