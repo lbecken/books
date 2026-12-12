@@ -1,0 +1,68 @@
+<!-- Part 10.4 · π in motion. Research 04 §7.8, 7.10; pendulum times computed with g = 9.81 m/s² (research/checks/p10_verify.py);
+     amplitude corrections from T = T0 (1 + θ²/16 + 11θ⁴/3072). -->
+<article class="page" id="in-motion" data-spread-start data-toc="π in motion">
+  <div class="live">
+    <div class="kicker">Toolkit · 4</div>
+    <h1>π in motion</h1>
+    <p class="standfirst">π hides in anything that swings or rolls. <b>Time a pendulum, roll some coins and wheel a bicycle down the corridor, and watch π come out of the movement.</b></p>
+    <div style="margin-top:5mm"><div class="act">
+      <div class="act-head"><span class="act-n">11</span><h3>Pendulum π</h3><span class="meta"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span><span class="time">45 min</span></span></div>
+      <div class="act-grid">
+        <div class="act-need"><span class="lab">You need</span><ul><li>string and a heavy bob, such as a large nut</li><li>a clamp stand</li><li>a metre rule</li><li>stopwatches or phones</li><li>a protractor</li></ul></div>
+        <div><ol class="steps"><li>Set the length to <i>L</i> = 1.00 m, measured to the <b>centre</b> of the bob. Pull it aside by less than 10° and let go.</li><li>Time <b>20 complete swings</b> (there and back is one). Repeat three times and average; one swing takes <i>T</i> = total ÷ 20.</li><li>For small swings <i>T</i> = 2π√(<i>L</i> ÷ <i>g</i>), with <i>g</i> = 9.81 m/s². So π = <i>T</i> ÷ 2√(<i>L</i> ÷ <i>g</i>).</li><li>Now vary <i>L</i> and plot <i>T</i>² against <i>L</i>. The gradient is 4π² ÷ <i>g</i>, so π = ½√(gradient × <i>g</i>).</li></ol></div>
+      </div>
+      <div class="expect"><span class="lab">What to expect</span><p>Theoretical times:</p><table class="data" style="margin-top:1.6mm">
+          <thead><tr><th class="num">Length <i>L</i> (m)</th><th class="num">0.25</th><th class="num">0.50</th><th class="num">0.75</th><th class="num">1.00</th><th class="num">1.25</th><th class="num">1.50</th></tr></thead>
+          <tbody>
+            <tr><td class="num">One swing <i>T</i> (s)</td><td class="num">1.003</td><td class="num">1.419</td><td class="num">1.737</td><td class="num">2.006</td><td class="num">2.243</td><td class="num">2.457</td></tr>
+            <tr><td class="num">20 swings (s)</td><td class="num">20.1</td><td class="num">28.4</td><td class="num">34.7</td><td class="num">40.1</td><td class="num">44.9</td><td class="num">49.1</td></tr>
+          </tbody>
+        </table><p style="margin-top:1.6mm">The gradient of <i>T</i>² against <i>L</i> is 4.02 s²/m. A reaction-time error of 0.2 s over 20 swings is 0.5%, so class values of <b>3.10 to 3.18</b> are typical. Wide swings run slow: +0.05% at 5°, +0.19% at 10°, +0.77% at 20° and +1.7% at 30°.</p><p>An honest note: <i>g</i> itself was measured with pendulums and falling objects, so this checks that π is in the swing rather than measuring it from scratch (<a class="ref" href="#pendulums"></a>).</p></div>
+      <div class="further"><span class="lab">Going further</span><p>A pendulum whose single swing (one way) takes exactly 1 second has length <i>g</i> ÷ π² ≈ 0.994 m. That is why <i>g</i> ≈ 9.81 is so close to π² ≈ 9.87.</p></div>
+    </div></div>
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <include src="@dg/p10-pendulum.svg"/>
+        <p class="cap" style="margin-top:1mm">Theory: <i>T</i>² against <i>L</i> is a straight line through the origin. Plot your class's points on the same axes.</p>
+      </div>
+      <div class="c6">
+        <div class="box" style="background:var(--cream)">
+          <h3>Timing tips</h3>
+          <ul class="small" style="margin:0;padding-left:4mm">
+            <li>Start and stop the watch as the bob passes the <b>lowest point</b>, where it moves fastest, not at the ends of the swing.</li>
+            <li>Count "0" as you start the watch, then 1, 2, … up to 20.</li>
+            <li>Put a pin or a mark behind the lowest point to sight against.</li>
+            <li>Keep the swing small: under 10° either side.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="in-motion-2">
+  <div class="live">
+    <div class="act">
+      <div class="act-head"><span class="act-n">12</span><h3>The coin-rolling paradox</h3><span class="meta"><span class="lvl ks3">KS3</span><span class="time">15–20 min</span></span></div>
+      <div class="act-grid">
+        <div class="act-need"><span class="lab">You need</span><ul><li>two identical coins (2p coins are ideal)</li><li>a sticky dot or a marker pen</li></ul></div>
+        <div><ol class="steps"><li>Mark the top of one coin. Hold the other coin flat on the table so it cannot move.</li><li><b>Predict</b>: if you roll the marked coin round the edge of the fixed one, without slipping, how many times will it turn before it is back where it started?</li><li>Roll it slowly and watch the mark.</li></ol></div>
+      </div>
+      <div class="expect"><span class="lab">What to expect</span><div class="grid" style="column-gap:5mm;align-items:center">
+          <div class="c5"><include src="@dg/p10-coin-roll.svg"/></div>
+          <div class="c7"><p>Most people say once. The answer is <b>twice</b>. The centre of the rolling coin travels round a circle of radius 2<i>r</i>, a distance of 2π × 2<i>r</i> = 4π<i>r</i>, and every 2π<i>r</i> of travel is one turn. In general, a coin rolling round the outside of a circle <i>R</i>⁄<i>r</i> times its size turns <i>R</i>⁄<i>r</i> + 1 times; round the inside, <i>R</i>⁄<i>r</i> − 1 times.</p>
+          <p class="cap">Left: halfway round, the mark points straight up again. The coin has already made one full turn.</p></div>
+        </div></div>
+      <div class="further"><span class="lab">Going further</span><p>Roll a coin round a ring of six touching coins: it turns 4 times. The Earth does the same thing as it goes round the Sun: it spins about 366¼ times a year relative to the stars, but we count only 365¼ days.</p></div>
+    </div>
+    <div style="margin-top:6mm"><div class="act">
+      <div class="act-head"><span class="act-n">13</span><h3>Wheels and odometers</h3><span class="meta"><span class="lvl ks3">KS3</span><span class="lvl gcse">GCSE</span><span class="time">30 min</span></span></div>
+      <div class="act-grid">
+        <div class="act-need"><span class="lab">You need</span><ul><li>a bicycle</li><li>chalk</li><li>a long tape measure</li></ul></div>
+        <div><ol class="steps"><li>Measure the diameter of the bicycle's wheel, including the tyre.</li><li>Chalk a mark on the tyre where it touches the ground, and a line on the ground.</li><li>Wheel the bicycle forward in a straight line for exactly 10 turns of the wheel. Measure the distance.</li><li>Compare it with 10 × π × diameter.</li></ol></div>
+      </div>
+      <div class="expect"><span class="lab">What to expect</span><p>A wheel 66 cm across rolls π × 0.66 ≈ 2.07 m each turn: 10 turns is <b>20.7 m</b>, and a kilometre takes about <b>482 turns</b>. Expect agreement within about 1%; a soft tyre squashes a little and rolls slightly less far.</p></div>
+      <div class="further"><span class="lab">Going further</span><p>A cycle computer or a car's speedometer counts wheel turns and multiplies by π × diameter. Fit tyres 3% bigger than standard, and you travel 3% faster than the display says.</p></div>
+    </div></div>
+  </div>
+</article>

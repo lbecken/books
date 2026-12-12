@@ -1,0 +1,124 @@
+<!-- Part 10.8 · π in code. Every listing was run for this book (research/checks/p10_codecheck.py and p10_listings.py) and the outputs copied from the runs.
+     Series values: research 04 §7.19, recomputed (research/checks/p10_verify.py). -->
+<article class="page" id="pi-code" data-spread-start data-toc="π in code">
+  <div class="live">
+    <div class="kicker">Toolkit · 8</div>
+    <h1>π in code</h1>
+    <p class="standfirst">Four short Python programs, from the slowest way to find π to one that prints a thousand decimals in a blink. <b>Each was run for this book; the coloured lines are the real output.</b></p>
+    <div class="grid" style="margin-top:5mm;column-gap:6mm;row-gap:5mm">
+      <div class="c6">
+        <h3>1 · Leibniz's series <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p class="small" style="margin:0 0 2mm">π⁄4 = 1 − ⅓ + ⅕ − 1⁄7 + … A million terms, and only five decimals are right (<a class="ref" href="#calculus"></a>).</p>
+        <div class="code">total = 0
+for k in range(1_000_000):
+    total += (-1)**k / (2*k + 1)
+print(4 * total)
+<span class="o">3.1415916535897743</span></div>
+      </div>
+      <div class="c6">
+        <h3>2 · Random points <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p class="small" style="margin:0 0 2mm">Activity 9 on a computer. A million points give about three correct decimals.</p>
+        <div class="code">import random
+N = 1_000_000
+inside = 0
+for _ in range(N):
+    x, y = random.random(), random.random()
+    if x*x + y*y &lt; 1:
+        inside += 1
+print(4 * inside / N)
+<span class="o">3.1418 (different every time)</span></div>
+      </div>
+      <div class="c6">
+        <h3>3 · Archimedes' polygons <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p class="small" style="margin:0 0 2mm">Activity 7 without the spreadsheet. Ten doublings from the hexagon reach 6,144 sides.</p>
+        <div class="code">from math import sqrt
+outer, inner, sides = 2*sqrt(3), 3.0, 6
+for _ in range(10):
+    outer = 2*outer*inner / (outer + inner)
+    inner = sqrt(outer * inner)
+    sides *= 2
+    print(sides, inner, outer)
+<span class="o">…
+6144 3.141592516692157 3.1415929273850964</span></div>
+      </div>
+      <div class="c6">
+        <h3>The secret of speed</h3>
+        <include src="@dg/p10-speed.svg"/>
+        <p class="small" style="margin:1.6mm 0 0">Each method on this page adds correct digits at its own pace. Leibniz needs ten times more terms for each new digit. Random points need a hundred times more. Archimedes gains a digit every two doublings or so. Machin's formula, below, gains about 1.4 digits with every term, which is why formulas like it held the records for more than 250 years (<a class="ref" href="#machin-jones"></a>).</p>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:5mm;column-gap:6mm">
+      <div class="c6">
+        <div class="box" style="background:var(--cream)">
+          <h3>In Scratch</h3>
+          <p class="small" style="margin:0">Make variables <i>x</i>, <i>y</i> and <i>inside</i>. Repeat 1,000 times: set <i>x</i> to pick random 0.0 to 1.0, set <i>y</i> the same way, and if <i>x</i> × <i>x</i> + <i>y</i> × <i>y</i> &lt; 1, change <i>inside</i> by 1. Then say 4 × <i>inside</i> ÷ 1000. Writing 0.0 rather than 0 makes Scratch pick decimals. Use the pen to plot the dots in two colours.</p>
+        </div>
+      </div>
+      <div class="c6">
+        <div class="box try">
+          <div class="box-head">Try it: change one thing</div>
+          <p style="margin:0">Make Leibniz ten times longer: how many more digits? Give the random points 100 times more: how many more? Run Archimedes for 25 doublings instead of 10: why does it stop improving? (Hint: ordinary numbers hold only about 16 digits, <a class="ref" href="#geeky-2"></a>.)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="pi-code-2">
+  <div class="live">
+    <div class="grid" style="column-gap:6mm">
+      <div class="c7">
+        <h3>4 · Machin's formula, with whole numbers <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p class="small" style="margin:0 0 2mm">π = 16 arctan ⅕ − 4 arctan 1⁄239. Python's whole numbers can be as long as you like, so this program is exact. Change <span style="font-family:var(--mono)">digits = 50</span> to 1000 and it prints a thousand correct decimals in a few thousandths of a second.</p>
+        <div class="code" style="font-size:8pt">def arctan_inv(x, digits):
+    """arctan(1/x), times 10**(digits + 10)"""
+    term = 10 ** (digits + 10) // x
+    total, n, sign = term, 1, 1
+    while term:
+        term //= x * x
+        n += 2
+        sign = -sign
+        total += sign * (term // n)
+    return total
+
+digits = 50
+pi = 16 * arctan_inv(5, digits) - 4 * arctan_inv(239, digits)
+s = str(pi // 10**10)
+print(s[0] + "." + s[1:])
+<span class="o">3.14159265358979323846264338327950288419716939937510</span></div>
+      </div>
+      <div class="c5 stack">
+        <div class="box maths">
+          <div class="box-head"><span>How it works</span><span class="badges"><span class="lvl alevel">A level</span></span></div>
+          <p style="margin:0">arctan(1⁄<i>x</i>) = 1⁄<i>x</i> − 1⁄3<i>x</i>³ + 1⁄5<i>x</i>⁵ − … Each term is the last one divided by <i>x</i>², then by the next odd number. Everything is multiplied by 10<sup>60</sup> so that whole-number division keeps 60 digits; the last ten guard digits are thrown away at the end.</p>
+        </div>
+        <div class="fact">John Machin found his formula in 1706 and used it to compute 100 decimals by hand. The same formula gave William Shanks his 707, after many years of work (<a class="ref" href="#computers"></a>).</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:6mm">The same ideas in a spreadsheet</h3>
+    <table class="data" style="margin-top:2mm">
+      <thead><tr><th>Method</th><th>In row 2</th><th>Then</th></tr></thead>
+      <tbody>
+        <tr><td>Leibniz</td><td style="font-family:var(--mono);font-size:8pt">A2: 0   B2: =4*(-1)^A2/(2*A2+1)   C2: =B2</td><td>A3: =A2+1, C3: =C2+B3; fill down. Column C creeps towards π.</td></tr>
+        <tr><td>Random points</td><td style="font-family:var(--mono);font-size:8pt">=IF(RAND()^2+RAND()^2&lt;1,1,0)</td><td>Fill down 1,000 rows; π ≈ 4 × the average. Press F9 to rerun.</td></tr>
+        <tr><td>Dice</td><td style="font-family:var(--mono);font-size:8pt">=IF(GCD(RANDBETWEEN(1,1000),RANDBETWEEN(1,1000))=1,1,0)</td><td>π ≈ √(6 ÷ the average).</td></tr>
+        <tr><td>Archimedes</td><td style="font-family:var(--mono);font-size:8pt">see activity 7</td><td>No π used anywhere.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="act" style="margin-top:6mm">
+      <div class="act-head"><span class="act-n">23</span><h3>The series race</h3><span class="meta"><span class="lvl alevel">A level</span><span class="lvl further">Further</span><span class="time">50 min</span></span></div>
+      <p style="margin:0 0 2mm">Each group builds one series in a spreadsheet or in Python and races to five correct decimals (<a class="ref" href="#series-race"></a>).</p>
+      <table class="data">
+        <thead><tr><th>Series</th><th>Formula</th><th class="num">After 10 terms</th><th class="num">After 1,000 terms</th></tr></thead>
+        <tbody>
+          <tr><td>Leibniz</td><td>π = 4(1 − ⅓ + ⅕ − 1⁄7 + …)</td><td class="num">3.0418</td><td class="num">3.1406</td></tr>
+          <tr class="hl"><td>Nilakantha</td><td>π = 3 + 4⁄(2·3·4) − 4⁄(4·5·6) + 4⁄(6·7·8) − …</td><td class="num">3.14141</td><td class="num">3.141592653</td></tr>
+          <tr><td>Wallis</td><td>π⁄2 = (2⁄1 · 2⁄3)(4⁄3 · 4⁄5)(6⁄5 · 6⁄7)…</td><td class="num">3.0677</td><td class="num">3.1408</td></tr>
+        </tbody>
+      </table>
+      <div class="expect"><span class="lab">What to expect</span><p>Nilakantha wins easily, with nine correct decimals after 1,000 terms; Leibniz needs about 100,000 terms for five. Speed Leibniz up by averaging two neighbouring partial sums, then try Machin's formula: it is not even close.</p></div>
+    </div>
+  </div>
+</article>

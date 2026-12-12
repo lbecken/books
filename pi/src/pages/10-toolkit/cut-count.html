@@ -1,0 +1,79 @@
+<!-- Part 10.2 · Cut and count. Research 04 §7.2–7.4; square counts and polygon values computed (research/checks/p10_verify.py). -->
+<article class="page" id="cut-count" data-spread-start data-toc="Cut and count">
+  <div class="live">
+    <div class="kicker">Toolkit · 2</div>
+    <h1>Cut and count</h1>
+    <p class="standfirst">Why is the area of a circle π<i>r</i>²? <b>Here are two ways to see it with scissors and squared paper, and Archimedes' own method run in a spreadsheet.</b></p>
+    <div style="margin-top:5mm"><div class="act">
+      <div class="act-head"><span class="act-n">5</span><h3>Cut and rearrange</h3><span class="meta"><span class="lvl ks3">KS3</span><span class="lvl gcse">GCSE</span><span class="time">30 min</span></span></div>
+      <div class="act-grid">
+        <div class="act-need"><span class="lab">You need</span><ul><li>paper circles of radius 8 to 10 cm, in two colours</li><li>scissors and glue</li><li>protractors</li></ul></div>
+        <div><ol class="steps"><li>Divide a circle into 8 equal sectors of 45° and colour one half of it.</li><li>Cut out the sectors. Lay them side by side, alternately point-up and point-down, coloured half on top: a bumpy parallelogram.</li><li>Repeat with 16 sectors of 22.5°. The shape is now nearly a rectangle.</li><li>Its height is about <i>r</i>, and its length is half the circumference, π<i>r</i>. So the area is about π<i>r</i> × <i>r</i> = π<i>r</i>².</li></ol></div>
+      </div>
+      <div class="expect"><span class="lab">What to expect</span><p>A proof without numbers. With 16 sectors the shape is clearly almost a rectangle, and with more sectors it gets as close as you like (<a class="ref" href="#circle-area"></a>).</p></div>
+      <div class="further"><span class="lab">Going further</span><p>Cut a circle drawn as rings, like an onion, along one radius and unroll the rings: they make a triangle of base 2π<i>r</i> and height <i>r</i>, with area ½ × 2π<i>r</i> × <i>r</i> = π<i>r</i>². A level: this is \(\int_0^r 2\pi x\,dx\).</p></div>
+    </div></div>
+    <div style="margin-top:6mm"><div class="act">
+      <div class="act-head"><span class="act-n">6</span><h3>Counting squares</h3><span class="meta"><span class="lvl ks3">KS3</span><span class="time">30–40 min</span></span></div>
+      <div class="act-grid">
+        <div class="act-need"><span class="lab">You need</span><ul><li>1 cm squared paper</li><li>compasses</li><li>coloured pencils</li><li>a sheet of 5 mm squared paper for the extension</li></ul></div>
+        <div><ol class="steps"><li>Put the compass point on a grid crossing and draw a circle of radius 10 cm.</li><li>Colour the squares <b>completely inside</b> the circle and count them. Divide by <i>r</i>² = 100 for a lower bound on π.</li><li>Count the squares <b>at least partly inside</b> and divide by 100 for an upper bound.</li><li>For a better single estimate, count a square only if more than half of it is inside.</li></ol></div>
+      </div>
+      <div class="expect"><span class="lab">What to expect</span><p>Exact counts for a circle centred on a grid crossing. Pupils' own counts will differ by a few squares; the last column counts the squares whose centre is inside, which is close to the more-than-half rule.</p><table class="data" style="margin-top:1.6mm">
+          <thead><tr><th class="num">Radius</th><th class="num">Squares completely inside</th><th class="num">At least partly inside</th><th class="num">π lies between</th><th class="num">"Centre inside" count</th></tr></thead>
+          <tbody>
+            <tr><td class="num">5</td><td class="num">60</td><td class="num">88</td><td class="num">2.40 and 3.52</td><td class="num">80 → 3.20</td></tr>
+            <tr class="hl"><td class="num">10</td><td class="num">276</td><td class="num">344</td><td class="num">2.76 and 3.44</td><td class="num">316 → 3.16</td></tr>
+            <tr><td class="num">20</td><td class="num">1,176</td><td class="num">1,324</td><td class="num">2.94 and 3.31</td><td class="num">1,264 → 3.16</td></tr>
+            <tr><td class="num">50</td><td class="num">7,644</td><td class="num">8,024</td><td class="num">3.06 and 3.21</td><td class="num">7,860 → 3.14</td></tr>
+          </tbody>
+        </table></div>
+      <div class="further"><span class="lab">Going further</span><p>Plot both bounds against the radius and watch them squeeze towards π. Counting grid points inside a circle is Gauss's circle problem, still unsolved in full today.</p></div>
+    </div></div>
+  </div>
+</article>
+
+<article class="page" id="cut-count-2">
+  <div class="live">
+    <div class="act">
+      <div class="act-head"><span class="act-n">7</span><h3>Archimedes in a spreadsheet</h3><span class="meta"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span><span class="time">50–60 min</span></span></div>
+      <div class="grid" style="column-gap:7mm">
+        <div class="c7">
+          <p style="margin-top:0">Archimedes trapped π between the perimeters of polygons inside and outside a circle, doubling the number of sides from 6 to 96 (<a class="ref" href="#archimedes-polygon"></a>). A spreadsheet can take his method much further, and it never uses the value of π.</p>
+          <ol class="steps">
+            <li>For a circle of diameter 1, the circumference is π. The hexagon inside has perimeter 3 and the hexagon outside has perimeter 2√3 ≈ 3.464, so 3 &lt; π &lt; 3.464.</li>
+            <li>Column A holds the number of sides, B the outside perimeter and C the inside perimeter. Type the first two rows:</li>
+          </ol>
+          <div class="code" style="margin:2mm 0">A2: 6         B2: =2*SQRT(3)           C2: 3
+A3: =2*A2     B3: =2*B2*C2/(B2+C2)     C3: =SQRT(B3*C2)</div>
+          <ol class="steps" start="3">
+            <li>Fill row 3 down to row 12. Each new outside perimeter is the harmonic mean of the old pair; each new inside perimeter is the geometric mean of the new outside and the old inside. These are Archimedes' own doubling rules.</li>
+            <li>A level: add a check column D2: <span style="font-family:var(--mono)">=A2*SIN(PI()/A2)</span>. It uses π, so it only checks.</li>
+          </ol>
+        </div>
+        <div class="c5">
+          <table class="data">
+            <thead><tr><th class="num">Sides</th><th class="num">Inside</th><th class="num">Outside</th></tr></thead>
+            <tbody><tr><td class="num">6</td><td class="num">3.000000</td><td class="num">3.464102</td></tr><tr><td class="num">12</td><td class="num">3.105829</td><td class="num">3.215390</td></tr><tr><td class="num">24</td><td class="num">3.132629</td><td class="num">3.159660</td></tr><tr><td class="num">48</td><td class="num">3.139350</td><td class="num">3.146086</td></tr><tr class="hl"><td class="num">96</td><td class="num">3.141032</td><td class="num">3.142715</td></tr><tr><td class="num">192</td><td class="num">3.141452</td><td class="num">3.141873</td></tr><tr><td class="num">384</td><td class="num">3.141558</td><td class="num">3.141663</td></tr><tr><td class="num">768</td><td class="num">3.141584</td><td class="num">3.141610</td></tr><tr><td class="num">1,536</td><td class="num">3.141590</td><td class="num">3.141597</td></tr><tr><td class="num">3,072</td><td class="num">3.1415921</td><td class="num">3.1415937</td></tr><tr><td class="num">6,144</td><td class="num">3.14159252</td><td class="num">3.14159293</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="expect"><span class="lab">What to expect</span><p>The table above. At 96 sides, π is between 3.14103 and 3.14272. Archimedes' own fractions, 223⁄71 (3.14085) and 22⁄7 (3.14286), are slightly wider because he had to round square roots by hand.</p></div>
+      <div class="further"><span class="lab">Going further</span><p>Each doubling cuts the gap between the two perimeters by about a factor of 4. How many doublings would give 35 correct decimals, as Ludolph van Ceulen found by hand (<a class="ref" href="#van-ceulen"></a>)? Answer: 58 doublings from the hexagon, a polygon with about 1.7 × 10<sup>18</sup> sides.</p></div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <include src="@dg/p10-arch-gap.svg"/>
+        <p class="cap" style="margin-top:1mm">The gap between the two perimeters, on a log scale. Every doubling divides it by about 4, so the points fall in a straight line.</p>
+      </div>
+      <div class="c6 stack">
+        <div class="box maths">
+          <div class="box-head"><span>Why the means?</span><span class="badges"><span class="lvl alevel">A level</span></span></div>
+          <p style="margin:0">With <i>n</i> sides and a circle of diameter 1, the outside perimeter is <i>n</i> tan(π⁄<i>n</i>) and the inside one <i>n</i> sin(π⁄<i>n</i>). Double-angle formulas turn these into the two rules in the spreadsheet, so the rules are true for every <i>n</i>, without knowing π.</p>
+        </div>
+        <div class="fact">Liu Hui in China (263 CE) used the same idea with areas instead of perimeters and reached 3,072 sides (<a class="ref" href="#liu-hui"></a>). Two centuries later Zu Chongzhi pinned π down to seven decimals (<a class="ref" href="#zu-chongzhi"></a>).</div>
+      </div>
+    </div>
+  </div>
+</article>

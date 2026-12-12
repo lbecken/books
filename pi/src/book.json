@@ -164,7 +164,18 @@
       "num": 10,
       "id": "toolkit",
       "title": "The Pi Day Toolkit",
-      "files": []
+      "files": [
+        "10-toolkit/opener.html",
+        "10-toolkit/measure-it.html",
+        "10-toolkit/cut-count.html",
+        "10-toolkit/by-chance.html",
+        "10-toolkit/in-motion.html",
+        "10-toolkit/pi-art.html",
+        "10-toolkit/words-memory.html",
+        "10-toolkit/pi-day-plan.html",
+        "10-toolkit/pi-code.html",
+        "10-toolkit/puzzles.html"
+      ]
     },
     {
       "num": 11,

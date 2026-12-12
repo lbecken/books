@@ -1,0 +1,66 @@
+<!-- Part 10.1 · Measure it. Research 04 §7.1, 7.9, 7.20, 7.21; all expected values computed (research/checks/p10_verify.py).
+     The C-against-d graph is simulated (src/diagrams/part10.py, seed 7). -->
+<article class="page" id="measure-it" data-spread-start data-toc="Measure it">
+  <div class="live">
+    <div class="kicker">Toolkit · 1</div>
+    <h1>Measure it</h1>
+    <p class="standfirst">The oldest way to find π is still the best way to meet it: find some circles, measure them and divide. <b>Every class gets a slightly different answer, and the reasons why are a lesson in themselves.</b></p>
+    <div style="margin-top:5mm"><div class="act">
+      <div class="act-head"><span class="act-n">1</span><h3>Circle hunt</h3><span class="meta"><span class="lvl ks3">KS3</span><span class="lvl gcse">GCSE</span><span class="time">45–60 min</span></span></div>
+      <div class="act-grid">
+        <div class="act-need"><span class="lab">You need</span><ul><li>8 to 12 round objects from 2 cm to 30 cm across: coins, bottle tops, tins, mugs, rolls of tape, plates, a bin</li><li>string, or strips of paper</li><li>rulers and tape measures</li><li>graph paper or a spreadsheet</li></ul></div>
+        <div><ol class="steps"><li>In pairs, measure each object's <b>diameter</b> <i>d</i>, across the widest part and through the centre, and its <b>circumference</b> <i>C</i>: wrap string once round, mark it, straighten it and measure. Record both in cm to 1 decimal place.</li><li>Work out <i>C</i> ÷ <i>d</i> for every object. Which object gives the best value, and which the worst?</li><li>Plot <i>C</i> (up) against <i>d</i> (across) and draw the best straight line <b>through the origin</b>. Why must it pass through (0, 0)?</li><li>The gradient of the line is your value of π. Pool every pair's results in one class spreadsheet and plot them all.</li></ol></div>
+      </div>
+      <div class="expect"><span class="lab">What to expect</span><div class="grid" style="column-gap:5mm;align-items:center">
+         <div class="c5"><include src="@dg/p10-c-vs-d.svg"/></div>
+         <div class="c7"><p>Random measuring errors alone would give a gradient within about ±0.03 of π for ten objects. But string stretches and overlaps, and a diameter measured off-centre comes out short. Both push <i>C</i> ÷ <i>d</i> up, so class values of <b>3.0 to 3.3</b> are typical, with the smallest objects worst.</p>
+         <p class="cap">Left: example results, simulated with realistic errors. Gradient 3.18.</p></div>
+       </div></div>
+      <div class="further"><span class="lab">Going further</span><p>A level: the least-squares line through the origin has gradient Σ<i>xy</i> ÷ Σ<i>x</i>². Plot the residuals. Is the 12-sided £1 coin, introduced in 2017, a circle? How would you measure its "diameter"?</p></div>
+    </div></div>
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c8">
+        <h3 style="margin-bottom:2mm">Record sheet</h3>
+        <table class="data">
+          <thead><tr><th>Object</th><th class="num">Diameter <i>d</i> (cm)</th><th class="num">Circumference <i>C</i> (cm)</th><th class="num"><i>C</i> ÷ <i>d</i></th></tr></thead>
+          <tbody><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></tbody>
+        </table>
+      </div>
+      <div class="c4">
+        <div class="fact">The mean of many careful measurements beats any one of them, as long as the errors are random and not all in the same direction.</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="measure-it-2">
+  <div class="live">
+    <div class="act">
+      <div class="act-head"><span class="act-n">2</span><h3>Playground circle</h3><span class="meta"><span class="lvl ks3">KS3</span><span class="time">30 min</span></span></div>
+      <div class="act-grid">
+        <div class="act-need"><span class="lab">You need</span><ul><li>a rope 3 to 5 m long</li><li>chalk</li><li>a trundle wheel</li><li>cones</li></ul></div>
+        <div><ol class="steps"><li>One pupil stands still at the centre holding one end of the rope. Another walks round with the other end, chalking a circle.</li><li>Measure round the circle with the trundle wheel.</li><li>Work out <i>C</i> ÷ 2<i>r</i>.</li><li>Predict, then count: how many turns does the trundle wheel make? (Most are 1 m round.)</li></ol></div>
+      </div>
+      <div class="expect"><span class="lab">What to expect</span><p>For <i>r</i> = 4 m the circle is 2π × 4 ≈ <b>25.1 m</b> round: just over 25 turns of a 1 m wheel. A stretchy rope and a wobbly chalk line usually give a value between <b>3.0 and 3.25</b>.</p></div>
+      <div class="further"><span class="lab">Going further</span><p>Chalk a giant π symbol on the playground, or arrange a tutor group in the shape of π and photograph it from an upstairs window.</p></div>
+    </div>
+    <div style="margin-top:6mm"><div class="act">
+      <div class="act-head"><span class="act-n">3</span><h3>Weighing a circle</h3><span class="meta"><span class="lvl ks3">KS3</span><span class="lvl gcse">GCSE</span><span class="time">30 min</span></span></div>
+      <div class="act-grid">
+        <div class="act-need"><span class="lab">You need</span><ul><li>thick card of even thickness, 160 to 300 g/m²</li><li>compasses, ruler and scissors</li><li>scales that read to 0.01 g (from the science department)</li></ul></div>
+        <div><ol class="steps"><li>From the same sheet, cut out a square 20 cm × 20 cm and a circle of radius 10 cm.</li><li>Weigh both.</li><li>Mass is proportional to area, so <i>m</i>(circle) ÷ <i>m</i>(square) = π<i>r</i>² ÷ (2<i>r</i>)² = π ÷ 4.</li><li>So π = 4 × <i>m</i>(circle) ÷ <i>m</i>(square).</li></ol></div>
+      </div>
+      <div class="expect"><span class="lab">What to expect</span><p>With 160 g/m² card the square weighs <b>6.4 g</b> and the circle about <b>5.0 g</b>. Card thickness varies by 1 to 2%, so expect <b>3.08 to 3.20</b>. Kitchen scales that read to 1 g are far too coarse: 5 g ± 0.5 g is a 10% error.</p></div>
+      <div class="further"><span class="lab">Going further</span><p>Find the area of Great Britain by weighing a card map against a card square of known area on the same scale.</p></div>
+    </div></div>
+    <div style="margin-top:6mm"><div class="act">
+      <div class="act-head"><span class="act-n">4</span><h3>The 50p puzzle</h3><span class="meta"><span class="lvl gcse">GCSE</span><span class="time">30 min</span></span></div>
+      <div class="act-grid">
+        <div class="act-need"><span class="lab">You need</span><ul><li>20p and 50p coins</li><li>two rulers, or callipers</li><li>fine thread</li><li>card and compasses</li></ul></div>
+        <div><ol class="steps"><li>Measure the width of a 50p between two parallel rulers, in many different directions.</li><li>Wrap thread once round its edge to measure the perimeter.</li><li>Compare the perimeter with π × width.</li><li>Draw a Reuleaux triangle: an equilateral triangle with an arc centred on each corner through the other two. Test it the same way.</li></ol></div>
+      </div>
+      <div class="expect"><span class="lab">What to expect</span><p>The 50p is <b>27.3 mm</b> wide in every direction: it is a curve of constant width, which is why it rolls smoothly through coin machines (<a class="ref" href="#circles-around-us"></a>). Barbier's theorem (1860) says every curve of constant width <i>w</i> has perimeter π<i>w</i>, so the 50p's edge is π × 27.3 ≈ <b>85.8 mm</b>, just like a circle's. The 20p (21.4 mm) has an edge of about 67.2 mm.</p></div>
+      <div class="further"><span class="lab">Going further</span><p>Prove it for the Reuleaux triangle: three arcs of radius <i>w</i>, each of 60° (π⁄3 radians), have total length 3 × <i>w</i> × π⁄3 = π<i>w</i>.</p></div>
+    </div></div>
+  </div>
+</article>

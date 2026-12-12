@@ -1,0 +1,80 @@
+<!-- Part 10.3 · π by chance. Research 04 §7.5–7.7; ranges computed exactly or by simulation (research/checks/p10_verify.py).
+     The dot picture is computed (src/diagrams/part10.py, seed 2027): 782 of 1,000 inside. -->
+<article class="page" id="by-chance" data-spread-start data-toc="π by chance">
+  <div class="live">
+    <div class="kicker">Toolkit · 3</div>
+    <h1>π by chance</h1>
+    <p class="standfirst">Drop sticks, sprinkle rice or roll dice, and π appears out of pure chance. <b>These activities are also the best introduction there is to why statisticians love big samples.</b></p>
+    <div style="margin-top:5mm"><div class="act">
+      <div class="act-head"><span class="act-n">8</span><h3>Buffon's sticks</h3><span class="meta"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span><span class="time">40 min</span></span></div>
+      <div class="act-grid">
+        <div class="act-need"><span class="lab">You need</span><ul><li>10 to 20 identical sticks per group: used matches with the heads removed, coffee stirrers or blunt cocktail sticks (not sewing needles)</li><li>an A3 sheet ruled with parallel lines exactly one stick-length apart</li><li>a tally sheet</li></ul></div>
+        <div><ol class="steps"><li>Measure the stick length <i>l</i> and the line spacing <i>d</i>.</li><li>Drop the sticks from about 30 cm so they scatter and spin. Count how many cross a line; touching a line counts as crossing.</li><li>Pick them up and repeat until you have <i>N</i> = 100 drops.</li><li>The chance of crossing is 2<i>l</i> ÷ π<i>d</i>, so π ≈ 2<i>lN</i> ÷ <i>dX</i>, where <i>X</i> is the number of crossings. With <i>l</i> = <i>d</i> this is simply <b>2<i>N</i> ÷ <i>X</i></b>.</li><li>Put every group's totals into one class table and work out π again.</li></ol></div>
+      </div>
+      <div class="expect"><span class="lab">What to expect</span><p>Worked out exactly from the binomial distribution, with <i>l</i> = <i>d</i>:</p><table class="data" style="margin-top:1.6mm">
+          <thead><tr><th class="num">Drops <i>N</i></th><th class="num">Crossings, on average</th><th class="num">95% of groups get π between</th></tr></thead>
+          <tbody>
+            <tr><td class="num">100</td><td class="num">64</td><td class="num">2.74 and 3.70</td></tr>
+            <tr><td class="num">300</td><td class="num">191</td><td class="num">2.90 and 3.43</td></tr>
+            <tr><td class="num">1,000</td><td class="num">637</td><td class="num">3.00 and 3.29</td></tr>
+            <tr class="hl"><td class="num">3,000 (30 groups pooled)</td><td class="num">1,910</td><td class="num">3.06 and 3.23</td></tr>
+          </tbody>
+        </table><p style="margin-top:1.6mm">The estimate improves only like 1 ÷ √<i>N</i>: a hundred times more drops buys just one more correct digit.</p></div>
+      <div class="further"><span class="lab">Going further</span><p>In 1901 Mario Lazzarini claimed 3.1415929 (that is 355⁄113) from 3,408 throws. Statisticians since have shown he almost certainly stopped when the answer looked good: a lesson in scientific honesty (<a class="ref" href="#buffon"></a>). A level: average the crossing chance <i>l</i> sin θ ÷ <i>d</i> over all angles: \(\frac{1}{\pi}\int_0^\pi \frac{l\sin\theta}{d}\,d\theta = \frac{2l}{\pi d}\).</p></div>
+    </div></div>
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c7">
+        <h3 style="margin-bottom:2mm">Class results</h3>
+        <table class="data">
+          <thead><tr><th>Group</th><th class="num">Drops <i>N</i></th><th class="num">Crossings <i>X</i></th><th class="num">2<i>N</i> ÷ <i>X</i></th></tr></thead>
+          <tbody><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr class="hl"><td><b>Whole class</b></td><td></td><td></td><td></td></tr></tbody>
+        </table>
+      </div>
+      <div class="c5 stack">
+        <div class="fact">Georges-Louis Leclerc, Comte de Buffon, was a French naturalist best known for a 36-volume natural history. He posed the needle problem in 1733 and published the answer in 1777.</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="by-chance-2">
+  <div class="live">
+    <div class="act">
+      <div class="act-head"><span class="act-n">9</span><h3>Rain on a square</h3><span class="meta"><span class="lvl ks3">KS3</span><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span><span class="time">30 + 30 min</span></span></div>
+      <div class="act-grid">
+        <div class="act-need"><span class="lab">You need</span><ul><li>a 30 cm square of card with a quarter circle of radius 30 cm drawn from one corner</li><li>a cup of rice or dried lentils, and a tray</li><li>computers with a spreadsheet or Python</li></ul></div>
+        <div><ol class="steps"><li>Sprinkle grains evenly over the square from high above. Count the grains inside the quarter circle, <i>I</i>, and inside the whole square, <i>N</i>.</li><li>The quarter circle covers π⁄4 of the square, so π ≈ 4<i>I</i> ÷ <i>N</i>.</li><li>Now let a computer throw random points (<i>x</i>, <i>y</i>) with 0 ≤ <i>x</i>, <i>y</i> &lt; 1. A point is inside if <i>x</i>² + <i>y</i>² &lt; 1.</li><li>In a spreadsheet: A2 <span style="font-family:var(--mono)">=RAND()</span>, B2 <span style="font-family:var(--mono)">=RAND()</span>, C2 <span style="font-family:var(--mono)">=IF(A2^2+B2^2&lt;1,1,0)</span>. Fill down to row 1001; then <span style="font-family:var(--mono)">=4*AVERAGE(C2:C1001)</span>. Press F9 to throw again.</li></ol></div>
+      </div>
+      <div class="expect"><span class="lab">What to expect</span><div class="grid" style="column-gap:5mm;align-items:center">
+          <div class="c4"><include src="@dg/p10-mc.svg"/></div>
+          <div class="c8"><p>Rice gives errors of 5 to 10%. Random numbers do better, but slowly:</p><table class="data" style="margin-top:1.6mm">
+            <thead><tr><th class="num">Points</th><th class="num">95% of results within</th></tr></thead>
+            <tbody>
+              <tr><td class="num">100</td><td class="num">π ± 0.32</td></tr>
+              <tr class="hl"><td class="num">1,000</td><td class="num">π ± 0.10</td></tr>
+              <tr><td class="num">10,000</td><td class="num">π ± 0.03</td></tr>
+              <tr><td class="num">100,000</td><td class="num">π ± 0.01</td></tr>
+            </tbody>
+          </table><p class="cap" style="margin-top:1.2mm">Left: 1,000 computer points, 782 inside, so π ≈ 3.128.</p></div>
+        </div></div>
+      <div class="further"><span class="lab">Going further</span><p>Plot the running estimate against the number of points on a log scale. Why do a million points give only about three reliable decimals? (<a class="ref" href="#buffon"></a>)</p></div>
+    </div>
+    <div style="margin-top:6mm"><div class="act">
+      <div class="act-head"><span class="act-n">10</span><h3>π from dice</h3><span class="meta"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span><span class="time">30–40 min</span></span></div>
+      <div class="act-grid">
+        <div class="act-need"><span class="lab">You need</span><ul><li>pairs of dice</li><li>a spreadsheet or Python for big random numbers</li></ul></div>
+        <div><ol class="steps"><li>Two whole numbers are <b>coprime</b> if their highest common factor is 1: (4, 5) are coprime, (4, 6) are not.</li><li>Roll two dice many times and record whether each pair is coprime. Pool the class's results and find the proportion <i>p</i>.</li><li>For large random numbers, <i>p</i> → 6 ÷ π², so π ≈ √(6 ÷ <i>p</i>).</li><li>Now use big numbers: <span style="font-family:var(--mono)">=IF(GCD(RANDBETWEEN(1,1000),RANDBETWEEN(1,1000))=1,1,0)</span> filled down 1,000 rows, then <span style="font-family:var(--mono)">=SQRT(6/AVERAGE(…))</span>.</li></ol></div>
+      </div>
+      <div class="expect"><span class="lab">What to expect</span><p>An honest surprise: <b>ordinary dice are biased</b>. Exactly 23 of the 36 pairs are coprime, so even endless rolling gives 3.06, not π. The bias fades with bigger numbers:</p><table class="data" style="margin-top:1.6mm">
+          <thead><tr><th>Numbers from 1 to</th><th class="num">Exact proportion coprime</th><th class="num">"π" from endless pairs</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td>6 (ordinary dice)</td><td class="num">23⁄36 = 0.639</td><td class="num">3.064</td></tr>
+            <tr><td>10</td><td class="num">63⁄100 = 0.630</td><td class="num">3.086</td></tr>
+            <tr><td>100</td><td class="num">6,087⁄10,000 = 0.6087</td><td class="num">3.140</td></tr>
+            <tr><td>1,000</td><td class="num">0.608383</td><td class="num">3.1404</td></tr>
+          </tbody>
+        </table></div>
+      <div class="further"><span class="lab">Going further</span><p>Why 6⁄π²? Because 1 + ¼ + 1⁄9 + 1⁄16 + … = π²⁄6, Euler's answer to the Basel problem (<a class="ref" href="#basel"></a>, <a class="ref" href="#whole-numbers"></a>).</p></div>
+    </div></div>
+  </div>
+</article>

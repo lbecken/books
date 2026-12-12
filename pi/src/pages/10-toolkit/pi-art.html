@@ -1,0 +1,65 @@
+<!-- Part 10.5 · π as art. Research 04 §7.11–7.13; digit counts and walk distances computed (research/checks/p10_birthdays.py). -->
+<article class="page" id="pi-art" data-spread-start data-toc="π as art">
+  <div class="live">
+    <div class="kicker">Toolkit · 5</div>
+    <h1>π as art</h1>
+    <p class="standfirst">Ten digits, ten colours: π turns into chains, skylines, walks and tunes. <b>These projects suit every age and make the best Pi Day displays.</b></p>
+    <div style="margin-top:5mm"><div class="act">
+      <div class="act-head"><span class="act-n">14</span><h3>The π paper chain</h3><span class="meta"><span class="lvl ks3">KS3</span><span class="lvl gcse">GCSE</span><span class="time">a week of tutor time</span></span></div>
+      <div class="act-grid">
+        <div class="act-need"><span class="lab">You need</span><ul><li>paper strips about 20 cm × 2.5 cm in ten colours</li><li>glue sticks or staplers</li><li>a printed list of digits</li><li>a colour-key poster</li></ul></div>
+        <div><ol class="steps"><li>Give each digit a colour and make a key poster.</li><li>Each link is one digit, in order. Each tutor group makes 100 links: group 1 decimals 1 to 100, group 2 decimals 101 to 200, and so on.</li><li>On Pi Day, join the sections in order and hang the chain along a corridor.</li><li>Measure one link and work out the length of the whole chain.</li></ol></div>
+      </div>
+      <div class="expect"><span class="lab">What to expect</span><p>Strips needed of each colour:</p><table class="data" style="margin-top:1.6mm">
+          <thead><tr><th>Digit</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">8</th><th class="num">9</th></tr></thead>
+          <tbody>
+            <tr><td>first 101 digits</td><td class="num">8</td><td class="num">8</td><td class="num">12</td><td class="num">12</td><td class="num">10</td><td class="num">8</td><td class="num">9</td><td class="num">8</td><td class="num">12</td><td class="num">14</td></tr>
+            <tr><td>first 315 digits</td><td class="num">29</td><td class="num">31</td><td class="num">36</td><td class="num">33</td><td class="num">38</td><td class="num">28</td><td class="num">34</td><td class="num">21</td><td class="num">35</td><td class="num">30</td></tr>
+            <tr><td>first 1,001 digits</td><td class="num">93</td><td class="num">116</td><td class="num">103</td><td class="num">103</td><td class="num">93</td><td class="num">97</td><td class="num">94</td><td class="num">95</td><td class="num">101</td><td class="num">106</td></tr>
+          </tbody>
+        </table><p style="margin-top:1.6mm">The first 100 decimals, for the make sheet: <span style="font-family:var(--mono);font-size:8.4pt">3. 1415926535 8979323846 2643383279 5028841971 6939937510 5820974944 5923078164 0628620899 8628034825 3421170679</span></p></div>
+      <div class="further"><span class="lab">Going further</span><p>If your chain passes decimal 762, look for six links of the same colour in a row: the six 9s of the Feynman point (<a class="ref" href="#normal"></a>). A level and Further Maths: are the colours evenly mixed? Test with chi-squared.</p></div>
+    </div></div>
+    <div style="margin-top:6mm"><div class="act">
+      <div class="act-head"><span class="act-n">15</span><h3>π skyline</h3><span class="meta"><span class="lvl ks3">KS3</span><span class="time">40–60 min</span></span></div>
+      <div class="act-grid">
+        <div class="act-need"><span class="lab">You need</span><ul><li>1 cm squared paper, A3 if possible</li><li>felt-tip pens</li><li>rulers</li></ul></div>
+        <div><ol class="steps"><li>Draw a bar for each digit of π, side by side: the height in cm is the digit, and each digit has its own colour.</li><li>For 0, draw a low flat roof.</li><li>Add windows, a moon and stars. The first 30 to 50 digits make a good A3 picture.</li></ol></div>
+      </div>
+      <div class="expect"><span class="lab">What to expect</span><include src="@dg/p10-skyline.svg"/><p class="cap" style="margin-top:1.2mm">The first 40 digits of π as a city at night, with the colours used throughout this book.</p></div>
+      
+    </div></div>
+  </div>
+</article>
+
+<article class="page" id="pi-art-2">
+  <div class="live">
+    <div class="act">
+      <div class="act-head"><span class="act-n">16</span><h3>The π walk</h3><span class="meta"><span class="lvl ks3">KS3</span><span class="lvl alevel">A level</span><span class="time">40 min</span></span></div>
+      <div class="act-grid">
+        <div class="act-need"><span class="lab">You need</span><ul><li>squared paper and a protractor</li><li>or Python with the turtle and mpmath modules</li></ul></div>
+        <div><ol class="steps"><li>Start in the middle of the page. For each decimal <i>d</i> of π, draw a line 1 cm long in the direction 36° × <i>d</i>: 0 is east, and each digit turns 36° further anticlockwise.</li><li>Keep going for 50 to 100 digits.</li><li>With Python, the program below walks 1,000 steps in a second.</li></ol><div class="code" style="margin:2mm 0 0">import turtle
+from mpmath import mp
+mp.dps = 1010
+digits = str(mp.pi).replace(".", "")
+t = turtle.Turtle()
+t.speed(0)
+for ch in digits[1:1001]:
+    t.setheading(36 * int(ch))
+    t.forward(5)
+turtle.done()</div></div>
+      </div>
+      <div class="expect"><span class="lab">What to expect</span><include src="@dg/p10-walks.svg"/><p style="margin-top:2mm">The π walk wanders like a random walk. After 100 steps it ends 4.0 steps from the start; after 1,000 steps, 29.9; after 10,000 steps, 99.0. A truly random walk ends, on average, about √<i>N</i> steps away: 10, 31.6 and 100. A 10,000-step walk opens Part 7 (<a class="ref" href="#part-7-art"></a>).</p></div>
+      <div class="further"><span class="lab">Going further</span><p>Compare it with the digits of 1⁄7 = 0.142857142857…, above right: the same six steps repeat for ever, so the walk marches off in a straight line. That is what a fraction looks like.</p></div>
+    </div>
+    <div style="margin-top:6mm"><div class="act">
+      <div class="act-head"><span class="act-n">17</span><h3>π music</h3><span class="meta"><span class="lvl ks3">KS3</span><span class="time">30–60 min</span></span></div>
+      <div class="act-grid">
+        <div class="act-need"><span class="lab">You need</span><ul><li>glockenspiels, chime bars or a keyboard</li><li>or Scratch with the music extension</li></ul></div>
+        <div><ol class="steps"><li>Map the digits to the C major scale: 1 = C, 2 = D, 3 = E, 4 = F, 5 = G, 6 = A, 7 = B, 8 = high C, 9 = high D, 0 = a rest.</li><li>Write out the first 20 to 40 digits as notes and play them.</li><li>In groups, add a rhythm, a drone or chords. Compare with <i>e</i> = 2.71828… or √2.</li></ol></div>
+      </div>
+      <div class="expect"><span class="lab">What to expect</span><p>The first twelve digits, 3.14159265358, give <b>E C F C G D′ D A G E G C′</b>. The tune never repeats exactly: does it sound random? A US court ruled in 2012 that anyone may turn π into music, so your tune is your own (<a class="ref" href="#music-art"></a>).</p></div>
+      
+    </div></div>
+  </div>
+</article>

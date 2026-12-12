@@ -335,3 +335,38 @@ th i, .box-head i, .kicker i { text-transform: none; }
 .vtl .yr { font: 800 10pt/1.25 var(--serif); color: var(--accent-deep); font-variant-numeric: lining-nums; }
 .vtl .tx { font: 400 8.3pt/1.4 var(--sans); color: var(--ink-2); }
 .vtl .tx b { color: var(--ink); }
+
+/* ---------- Toolkit activity cards (Part 10) ---------- */
+.act { border-top: 0.9mm solid var(--accent); padding-top: 2.2mm; }
+.act-head { display: flex; align-items: baseline; gap: 2.6mm; margin-bottom: 2.4mm; }
+.act-head .act-n { font: 800 17pt/1 var(--serif); color: var(--accent); min-width: 7mm; }
+.act-head h3 { margin: 0; font-size: 13pt; }
+.act-head .meta { margin-left: auto; display: flex; gap: 1.4mm; align-items: center; white-space: nowrap;
+  font: 600 7.4pt/1 var(--sans); color: var(--ink-2); }
+.act-head .meta .time { margin-left: 1mm; }
+.act-grid { display: grid; grid-template-columns: 50mm 1fr; column-gap: 6mm; align-items: start; }
+.act-need { background: var(--tint); padding: 2.4mm 3mm 2.6mm; font: 400 8pt/1.42 var(--sans); color: var(--ink-2); }
+.act-need ul { margin: 0; padding-left: 3.4mm; }
+.act-need li { margin-bottom: 0.6mm; }
+.lab { display: block; font: 800 6.8pt/1 var(--sans-tight); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent-deep); margin-bottom: 1.4mm; }
+ol.steps { margin: 0; padding-left: 4.6mm; font-size: 9.4pt; line-height: 1.42; }
+ol.steps li { margin-bottom: 1.1mm; padding-left: 0.6mm; }
+ol.steps li::marker { font-weight: 800; color: var(--accent-deep); }
+.act .expect { margin-top: 2.6mm; padding: 2.2mm 3mm; border-left: 0.6mm solid var(--accent); background: var(--paper);
+  font-size: 9pt; line-height: 1.42; }
+.act .further { margin-top: 2mm; font-size: 8.6pt; line-height: 1.42; color: var(--ink-2); }
+.act .expect p, .act .further p { margin: 0 0 1.2mm; }
+.act .expect p:last-child, .act .further p:last-child { margin-bottom: 0; }
+.cutcard { border: 0.35mm dashed var(--ink-3); padding: 2.4mm 3mm; font: 500 9pt/1.35 var(--serif); color: var(--ink); background: var(--paper); }
+.cutcard .no { font: 800 12pt/1 var(--serif); color: var(--accent); display: block; margin-bottom: 1.2mm; }
+.bday { width: 100%; border-collapse: collapse; font: 500 7.1pt/1 var(--sans-tight); font-variant-numeric: tabular-nums; }
+.bday th { font: 800 6.8pt/1 var(--sans-tight); color: var(--accent-deep); padding: 1.1mm 0.6mm; border-bottom: 0.4mm solid var(--ink); text-align: right; }
+.bday td { padding: 0.95mm 0.6mm; text-align: right; border-bottom: 0.15mm solid var(--rule); color: var(--ink-2); }
+.bday td.d { font-weight: 800; color: var(--ink); text-align: left; }
+.bday td.lo { color: var(--accent-deep); font-weight: 800; }
+.bday td.hi { color: var(--ink-3); }
+.puz { break-inside: avoid; margin-bottom: 3.2mm; }
+.puz .pn { font: 800 11pt/1 var(--serif); color: var(--accent); margin-right: 1.4mm; }
+.puz .stars { font: 700 7pt/1 var(--sans); color: var(--accent-deep); letter-spacing: .05em; margin-left: 1mm; }
+.puz p { margin: 0.8mm 0 0; font-size: 9.2pt; line-height: 1.42; }
