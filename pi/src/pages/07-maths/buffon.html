@@ -1,0 +1,96 @@
+<!-- Part 7.15 · π by chance. Maths 03 §N7–N8 (Lazzarini figures recomputed; RMS errors from 200 runs each). Simulations in
+     diagrams/part7d.py (fixed seeds). Buffon portrait: Drouais, public domain (images.json). -->
+<article class="page" id="buffon" data-spread-start data-toc="π by chance">
+  <div class="live">
+    <div class="grid" style="column-gap:6mm">
+      <div class="c4">
+        <figure class="photo" style="height:76mm"><img src="@img/buffon-portrait.jpg" alt="Georges-Louis Leclerc, Comte de Buffon" style="object-position:50% 25%"></figure>
+        <p class="cap" style="margin-top:1.6mm"><b>Georges-Louis Leclerc, Comte de Buffon</b> (1707–1788), painted by François-Hubert Drouais in 1753. Musée Buffon, Montbard; Wikimedia Commons, public domain.</p>
+      </div>
+      <div class="c8">
+        <div class="kicker">Probability · 1777</div>
+        <h1>π by chance</h1>
+        <p class="standfirst">Drop a needle on a wooden floor. Will it land across a crack between two boards? <b>The chance involves π, which means you can estimate π by dropping needles. It is a wonderful idea, and a terrible way to calculate.</b></p>
+        <h3 style="margin-top:4mm">Buffon's needle</h3>
+        <p>In 1777 the French naturalist Buffon asked: if a needle as long as the gap between the lines is dropped at random, how often does it cross a line? The answer is 2⁄π, about 64% of the time. Turn it round, and π ≈ 2 × (needles dropped) ÷ (needles crossing).</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p7-buffon.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>100 needles, simulated.</b> Crossing needles are coloured. With only 100 needles the estimate is typically out by about 0.24 either way; this run happened to give 3.125.</p>
+      </div>
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p7-darts.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Darts at a square.</b> 1,000 random points in a square; the fraction inside the quarter circle is about π⁄4. This method, used by physicists since the 1940s, is called <b>Monte Carlo</b>, after the casino.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2.4mm">π by chance: a short history</h3>
+      <div class="timeline">
+        <div class="ev"><div class="yr">1777</div><div class="tx"><b>Buffon</b> publishes the needle problem.</div></div>
+        <div class="ev"><div class="yr">1812</div><div class="tx"><b>Laplace</b> suggests using it to estimate π.</div></div>
+        <div class="ev"><div class="yr">1860</div><div class="tx"><b>Barbier</b>'s proof with a bent "noodle".</div></div>
+        <div class="ev"><div class="yr">1901</div><div class="tx"><b>Lazzarini</b>'s suspiciously perfect result.</div></div>
+        <div class="ev"><div class="yr">1949</div><div class="tx"><b>Metropolis and Ulam</b> name the Monte Carlo method.</div></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="buffon-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c6">
+        <h2>The slow road to π</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p7-mc-error.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">The typical error after <i>N</i> darts (dots: averaged over 200 simulated runs each) follows 1.64⁄√<i>N</i> (line). Every extra correct decimal costs a hundred times more throws.</p>
+      </div>
+      <div class="c6 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl ks3">KS3</span><span class="lvl alevel">A level</span></span></div>
+        <h3>Barbier's noodle <span class="lvl ks3" style="transform:scale(.85)">KS3</span></h3>
+        <p>In 1860 Joseph-Émile Barbier found a proof with no calculus. Bend the needle into any shape, a "noodle": the average number of crossings depends only on its length. A circle as wide as the gap always crosses exactly twice and has length π × gap. So a needle of length equal to the gap crosses on average 2⁄π times.</p>
+        <h3 style="margin-top:2mm">With calculus <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p style="margin:0">Let the centre be \(x\) from the nearest line (0 to \(\frac d2\)) and the angle \(\theta\) (0 to \(\frac\pi2\)). It crosses if \(x \le \frac{\ell}{2}\sin\theta\), so \(P = \dfrac{\int_0^{\pi/2}\frac\ell2\sin\theta\,\mathrm{d}\theta}{\frac d2\cdot\frac\pi2} = \dfrac{2\ell}{\pi d}.\)</p>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">One long run of darts</h3>
+      <table class="data">
+        <thead><tr><th class="num">Darts</th><th class="num">Estimate</th><th class="num">Error</th><th class="num">Typical error</th></tr></thead>
+        <tbody>
+          <tr><td class="num">100</td><td class="num mono">3.2000</td><td class="num">+0.058</td><td class="num">0.16</td></tr>
+          <tr><td class="num">10,000</td><td class="num mono">3.1272</td><td class="num">−0.014</td><td class="num">0.016</td></tr>
+          <tr><td class="num">1,000,000</td><td class="num mono">3.141604</td><td class="num">+0.000011 (lucky!)</td><td class="num">0.0016</td></tr>
+          <tr class="hl"><td class="num">100,000,000</td><td class="num mono">3.141934</td><td class="num">+0.00034</td><td class="num">0.00016</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">One simulated run, adding darts as it goes. A hundred million darts were needed for three reliable decimals.</p>
+    </div>
+
+    <div class="box" style="margin-top:6mm;background:var(--cream)">
+      <h3>Too good to be true: Lazzarini, 1901</h3>
+      <p class="small">The Italian Mario Lazzarini reported dropping a needle 3,408 times and getting 1,808 crossings, which gives π ≈ 355⁄113 = 3.1415929, correct to six decimals. It is almost certainly not honest:</p>
+      <ul class="small" style="margin:0">
+        <li>an honest experiment of that size is typically out by about 0.05;</li>
+        <li>one crossing more or fewer would have given 3.1399 or 3.1433;</li>
+        <li>to expect his accuracy honestly would take about 10<sup>14</sup> drops.</li>
+      </ul>
+      <p class="small" style="margin:2mm 0 0">Most likely he stopped as soon as the numbers happened to give 355⁄113 (Lee Badger, 1994).</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6 box try">
+        <div class="box-head">Try it: Buffon in the classroom</div>
+        <p style="margin:0">Rule lines 5&nbsp;cm apart on a big sheet of paper and use cocktail sticks 5&nbsp;cm long. Drop 100 sticks, count how many cross a line, and work out 2 × 100 ÷ crossings. Pool the results of the whole class: does the estimate get better?</p>
+      </div>
+      <div class="c6 box myth">
+        <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict myth">Myth</span></div>
+        <p style="margin:0"><b>"A million darts gave 3.14160, so the method is good to five decimals."</b> That run was lucky. With a million darts the typical error is about 0.0016.</p>
+      </div>
+    </div>
+  </div>
+</article>

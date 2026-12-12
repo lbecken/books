@@ -1,0 +1,116 @@
+<!-- Part 7.14 · Deep dive: Niven's proof that π is irrational (Bull. AMS 53 (1947) 509). Maths 03 §N1; integrals computed. -->
+<article class="page" id="niven" data-spread-start data-toc="Deep dive: π is irrational">
+  <div class="live">
+    <div class="kicker">Deep dive · Further and beyond</div>
+    <h1>A proof that π is irrational</h1>
+    <p class="standfirst" style="max-width:165mm">Lambert proved it in the 1760s with continued fractions (Part 4). <b>In 1947 the American mathematician Ivan Niven found a proof that fits on one page and uses nothing beyond A-level calculus. Here it is, one step at a time.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c8">
+        <div class="step"><div class="n">0</div><div>
+          <h3>Suppose the opposite</h3>
+          <p>This is a proof by contradiction. Suppose π <i>were</i> a fraction, π = \(\frac{a}{b}\), with \(a\) and \(b\) positive whole numbers. We will show that this leads to a whole number strictly between 0 and 1, which is impossible.</p>
+        </div></div>
+        <div class="step"><div class="n">1</div><div>
+          <h3>A special polynomial</h3>
+          <p>Pick a whole number \(n\) (we choose it later) and define</p>
+          \[ f(x) = \frac{x^n(a - bx)^n}{n!}, \]
+          \[ F(x) = f(x) - f''(x) + f^{(4)}(x) - \cdots \pm f^{(2n)}(x). \]
+          <p>\(f\) is a polynomial of degree \(2n\), so the list of derivatives stops after \(f^{(2n)}\).</p>
+        </div></div>
+        <div class="step"><div class="n">2</div><div>
+          <h3>Whole numbers at 0 and at π</h3>
+          <p>Multiplied out, \(f(x) = \frac{1}{n!}\left(c_n x^n + c_{n+1}x^{n+1} + \cdots + c_{2n}x^{2n}\right)\) with whole-number \(c\)s. Each derivative at 0 is 0 or \(\frac{j!}{n!}c_j\), a whole number because \(j \ge n\). Since \(\pi = \frac ab\), the function is symmetric: \(f(\pi - x) = f(x)\). So the derivatives at π are whole numbers too, and so are \(F(0)\) and \(F(\pi)\).</p>
+        </div></div>
+      </div>
+      <div class="c4 stack">
+        <div class="margin-note"><b>Why this \(f\)?</b> It is zero at both ends, 0 and π, and positive in between, and every derivative has whole-number values at the ends. Those two facts are all the proof needs.</div>
+        <div class="margin-note"><b>Proof by contradiction</b> is the same method as the famous proof that √2 is irrational: assume it is a fraction and reach something impossible.</div>
+        <div class="who" style="grid-template-columns:1fr">
+          <div><div class="name">Ivan Niven</div><div class="dates">1915–1999 · Canada, USA</div></div>
+          <div style="margin-top:1mm">Number theorist at the University of Oregon. His 1947 proof filled a single page of the <i>Bulletin of the American Mathematical Society</i>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c7 box maths">
+        <div class="box-head"><span>Warm-up</span><span class="badges"><span class="lvl gcse">GCSE</span></span></div>
+        <h3>Why √2 is not a fraction <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p style="margin:0">Suppose \(\sqrt2 = \frac ab\) in lowest terms. Then \(a^2 = 2b^2\), so \(a^2\) is even, so \(a\) is even: \(a = 2c\). Then \(4c^2 = 2b^2\), so \(b^2 = 2c^2\) and \(b\) is even too. But then \(\frac ab\) was not in lowest terms: contradiction. The proof for π follows the same plan, with much cleverer machinery.</p>
+      </div>
+      <div class="c5">
+        <h3 style="margin-bottom:2.4mm">Four proofs about π</h3>
+        <div class="timeline" style="grid-template-columns:repeat(2,1fr)">
+          <div class="ev"><div class="yr">1768</div><div class="tx"><b>Lambert</b>: π is irrational.</div></div>
+          <div class="ev"><div class="yr">1794</div><div class="tx"><b>Legendre</b>: π² is irrational.</div></div>
+          <div class="ev"><div class="yr">1882</div><div class="tx"><b>Lindemann</b>: π is transcendental.</div></div>
+          <div class="ev"><div class="yr">1947</div><div class="tx"><b>Niven</b>: the one-page proof.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="niven-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c8">
+        <div class="step"><div class="n">3</div><div>
+          <h3>A neat derivative</h3>
+          <p>Because \(f^{(2n+2)} = 0\), the alternating sum telescopes: \(F''(x) + F(x) = f(x)\). Then, by the product rule,</p>
+          \[ \frac{\mathrm{d}}{\mathrm{d}x}\Bigl[F'(x)\sin x - F(x)\cos x\Bigr] = \bigl(F''(x) + F(x)\bigr)\sin x = f(x)\sin x. \]
+        </div></div>
+        <div class="step"><div class="n">4</div><div>
+          <h3>So an integral is a whole number</h3>
+          <p>Integrating from 0 to π, and using \(\sin 0 = \sin\pi = 0\), \(\cos 0 = 1\), \(\cos\pi = -1\):</p>
+          \[ \int_0^{\pi} f(x)\sin x\,\mathrm{d}x = F(\pi) + F(0), \]
+          <p>which is a whole number, by step 2.</p>
+        </div></div>
+        <div class="step"><div class="n">5</div><div>
+          <h3>But it is between 0 and 1</h3>
+          <p>For \(0 < x < \pi\), both \(f(x)\) and \(\sin x\) are positive, so the integral is more than 0. Also \(f(x)\sin x < \frac{\pi^n a^n}{n!}\), and \(n!\) grows faster than \(\pi^n a^n\), so for a big enough \(n\) the integral is less than 1. A whole number between 0 and 1 cannot exist. So π is not a fraction. \(\blacksquare\)</p>
+        </div></div>
+      </div>
+      <div class="c4 stack">
+        <figure class="fig-fill"><include src="@dg/p7-niven.svg"/></figure>
+        <p class="cap" style="margin-top:0">The bump \(f(x)\sin x\) (drawn with π in place of \(\frac ab\)) first grows, then collapses as \(n\) increases: <i>n</i>! wins.</p>
+        <table class="data">
+          <thead><tr><th class="num"><i>n</i></th><th class="num">Area under the bump</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td class="num mono">4.0</td></tr>
+            <tr><td class="num">5</td><td class="num mono">0.804</td></tr>
+            <tr><td class="num">10</td><td class="num mono">0.00185</td></tr>
+            <tr class="hl"><td class="num">20</td><td class="num mono">0.0000000000171</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">Irrational or not? A scorecard</h3>
+      <table class="data">
+        <thead><tr><th>Number</th><th>Irrational?</th><th>First proved</th></tr></thead>
+        <tbody>
+          <tr><td>√2</td><td>yes</td><td>ancient Greece, perhaps the 5th century BCE</td></tr>
+          <tr><td><i>e</i> = 2.71828…</td><td>yes</td><td>Euler, 1737</td></tr>
+          <tr class="hl"><td>π</td><td>yes</td><td>Lambert, 1768; Niven's short proof, 1947</td></tr>
+          <tr><td>π²</td><td>yes</td><td>Legendre, 1794</td></tr>
+          <tr><td>1 + ⅛ + 1⁄27 + …</td><td>yes</td><td>Apéry, 1978</td></tr>
+          <tr><td>π + <i>e</i>, π × <i>e</i>, π<sup><i>e</i></sup></td><td><i>unknown</i></td><td>–</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6 box" style="background:var(--cream)">
+        <h3>What the proof does not say</h3>
+        <p class="small" style="margin:0">Irrational means only that the decimals never fall into a repeating cycle. It says nothing about randomness: long patterns such as 999999 can, and do, turn up. The stronger fact that π is <i>transcendental</i> needed Lindemann's much harder proof (Part 5).</p>
+      </div>
+      <div class="c6 box try">
+        <div class="box-head">Try it: check step 3</div>
+        <p style="margin:0">Take \(n = 1\), so \(f(x) = x(a - bx)\) and \(F = f - f''\). Work out \(F'' + F\) by hand and check that it equals \(f\). Then try \(n = 2\).</p>
+      </div>
+    </div>
+  </div>
+</article>

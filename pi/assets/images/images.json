@@ -638,5 +638,12 @@
   "credit": "Christian Albrecht Jensen, Carl Friedrich Gauss, 1840. Wikimedia Commons, public domain",
   "license": "Public domain (PD-Art; PD-1923 US)",
   "source": "https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg"
+ },
+ {
+  "id": "mandelbrot-render",
+  "local": true,
+  "file": "mandelbrot-render.png",
+  "credit": "The Mandelbrot set, computed for this book (src/diagrams/part7d.py)",
+  "license": "Made for this book"
  }
 ]

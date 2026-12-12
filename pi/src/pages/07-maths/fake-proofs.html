@@ -1,0 +1,86 @@
+<!-- Part 7.18 · Fake proofs and the τ debate. Maths 03 §S4, S6 (staircase and chord perimeters computed). -->
+<article class="page" id="fake-proofs" data-spread-start data-toc="Fake proofs and the τ debate">
+  <div class="live">
+    <div class="kicker">Paradoxes and arguments</div>
+    <h1>Fake proofs and the τ debate</h1>
+    <p class="standfirst" style="max-width:165mm">A famous internet picture "proves" that π = 4. Another "proves" that π = 2. <b>Both are wrong, and finding exactly where they go wrong teaches something deep about limits. Meanwhile some mathematicians argue that π itself was the wrong choice.</b></p>
+
+    <div style="margin-top:6mm">
+      <figure class="fig-fill"><include src="@dg/p7-staircase.svg"/></figure>
+      <p class="cap" style="margin-top:1mm"><b>The "π = 4" trick.</b> Start with a square around a circle of diameter 1: perimeter 4. Fold the corners in, again and again. Each staircase still has perimeter 4, and the staircases get as close to the circle as you like. "So the circle's perimeter, π, is 4."</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <h3>Where it goes wrong</h3>
+        <p>The staircase gets close to the circle in <i>position</i>, but never in <i>direction</i>: every step is flat or upright, while the circle slopes. Where the circle runs at 45°, a step's two sides add up to √2 times the slanted distance it replaces, and no amount of folding fixes that. Lengths of curves need the directions to settle down too, which is why mathematicians measure arcs with chords, not staircases.</p>
+        <figure class="fig-fill" style="margin-top:3mm"><include src="@dg/p7-one-step.svg"/></figure>
+      </div>
+      <div class="c6">
+        <table class="data">
+          <thead><tr><th class="num">Steps a quarter</th><th class="num">Staircase</th><th class="num">Chords through the same points</th></tr></thead>
+          <tbody>
+            <tr><td class="num">2</td><td class="num">4</td><td class="num mono">3.0615</td></tr>
+            <tr><td class="num">4</td><td class="num">4</td><td class="num mono">3.1214</td></tr>
+            <tr><td class="num">16</td><td class="num">4</td><td class="num mono">3.1403</td></tr>
+            <tr class="hl"><td class="num">1,024</td><td class="num">4</td><td class="num mono">3.1415923</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.4mm">Perimeters for a circle of diameter 1 (computed). The chords close in on π; the staircase never moves.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="fake-proofs-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c6">
+        <h2>"π = 2"</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p7-semicircles.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">Draw a semicircle on a line of length 1: its arc is π⁄2. Replace it by two half-size semicircles, then four, then eight. The total arc length stays π⁄2, and the bumps flatten onto the line. "So π⁄2 = 1." Same mistake: the bumps never point the right way.</p>
+      </div>
+      <div class="c6 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span></span></div>
+        <h3>Pythagoras versus the staircase <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>A tiny piece of curve that moves \(\Delta x\) across and \(\Delta y\) up has length about \(\sqrt{\Delta x^2 + \Delta y^2}\). The staircase uses \(|\Delta x| + |\Delta y|\) instead, which is never smaller, and is \(\sqrt2\) times bigger at 45°.</p>
+        <h3 style="margin-top:2mm">Limits of lengths <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p style="margin:0">Arc length is \(\int\sqrt{1 + (\mathrm{d}y/\mathrm{d}x)^2}\,\mathrm{d}x\). It depends on the slope \(\mathrm{d}y/\mathrm{d}x\), so curves that get close to a circle only have lengths close to π if their slopes also get close to the circle's.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h2>π or τ?</h2>
+      <div class="grid" style="margin-top:3mm;column-gap:7mm">
+        <div class="c6">
+          <p>In 2001 the mathematician Robert Palais wrote an article called "π is wrong!". He argued that the important number is the ratio of the circumference to the <i>radius</i>, 6.283…, since a full turn is 2π radians. In 2010 Michael Hartl published <i>The Tau Manifesto</i>, calling this number τ (tau), and fans celebrate Tau Day on 28 June (6.28).</p>
+          <p>The debate is about notation and teaching, not about mathematics: τ is simply 2π, and every formula can be written with either.</p>
+        </div>
+        <div class="c6">
+          <table class="data">
+            <thead><tr><th>Formula</th><th>With π</th><th>With τ</th></tr></thead>
+            <tbody>
+              <tr><td>a full turn</td><td>2π</td><td><b>τ</b></td></tr>
+              <tr><td>circumference</td><td>2π<i>r</i></td><td><b>τ<i>r</i></b></td></tr>
+              <tr><td>area of a circle</td><td><b>π<i>r</i>²</b></td><td>½τ<i>r</i>²</td></tr>
+              <tr><td>Euler's identity</td><td><b><i>e</i><sup><i>i</i>π</sup> = −1</b></td><td><i>e</i><sup><i>i</i>τ</sup> = 1</td></tr>
+              <tr><td>Basel problem</td><td><b>π²⁄6</b></td><td>τ²⁄24</td></tr>
+              <tr><td>volume of a sphere</td><td>4⁄3 π<i>r</i>³</td><td><b>2⁄3 τ<i>r</i>³</b></td></tr>
+              <tr><td>bell curve peak</td><td>1⁄√(2π)</td><td><b>1⁄√τ</b></td></tr>
+              <tr><td>pendulum period</td><td>2π√(<i>L</i>⁄<i>g</i>)</td><td><b>τ√(<i>L</i>⁄<i>g</i>)</b></td></tr>
+            </tbody>
+          </table>
+          <p class="cap" style="margin-top:1.4mm">Bold: the neater version. Each side wins some.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6 box myth">
+        <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict myth">Myth</span></div>
+        <p style="margin:0"><b>"If shapes get closer and closer, their perimeters must get closer too."</b> The staircase and the semicircles show it is false unless the directions settle down as well.</p>
+      </div>
+      <div class="c6 fact">Pi Day, 14 March (3.14 in the American way of writing dates), was recognised by a resolution of the US House of Representatives in 2009. Tau Day fans celebrate on 28 June, and claim twice as much pie.</div>
+    </div>
+  </div>
+</article>

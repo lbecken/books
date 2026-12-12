@@ -306,3 +306,9 @@ th i, .box-head i, .kicker i { text-transform: none; }
 /* cross-references inside coloured fact panels stay readable */
 .fact a.ref, .fact a.ref * { color: #fff !important; text-decoration: underline; }
 .bookcards.gallery > div.long.xl .katex-display { font-size: 8.4pt; }
+
+/* numbered proof steps (deep-dive spreads) */
+.step { display: grid; grid-template-columns: 10mm 1fr; column-gap: 3mm; margin: 0 0 4mm; }
+.step > .n { font: 820 22pt/1 var(--serif); color: var(--accent-deep); text-align: right; }
+.step > div > p:last-child { margin-bottom: 0; }
+.margin-note { font: 500 7.4pt/1.35 var(--sans); color: var(--ink-2); border-left: 0.6mm solid var(--accent); padding-left: 2.4mm; }

@@ -1,0 +1,76 @@
+<!-- Part 7.16 · π where you least expect it. Maths 03 §S1–S3. Mandelbrot image rendered for the book; neck counts computed
+     with 40-digit arithmetic; block collisions counted with exact fractions; hydrogen ratios from the Gamma-function formula. -->
+<article class="page" id="surprises" data-spread-start data-toc="π where you least expect it">
+  <div class="live">
+    <div class="kicker">Surprises</div>
+    <h1>π where you least expect it</h1>
+    <p class="standfirst" style="max-width:165mm">Some appearances of π are so unexpected that they feel like a magic trick. <b>A fractal, two sliding blocks and the hydrogen atom all turn out to be counting the digits of π, and each time a hidden circle is behind it.</b></p>
+
+    <figure class="photo" style="height:114mm;margin-top:6mm;background:#fbf8f2"><img src="@img/mandelbrot-render.png" alt="The Mandelbrot set" style="object-fit:contain"></figure>
+    <p class="cap" style="margin-top:1.4mm"><b>The Mandelbrot set</b>, computed for this book. Take a number <i>c</i>, start with <i>z</i> = 0 and repeat <i>z</i> → <i>z</i>² + <i>c</i>. If <i>z</i> stays small for ever, <i>c</i> is in the set (dark). The narrow "neck" where the big heart shape meets the circle on its left is at <i>c</i> = −0.75.</p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <h3>Counting steps at the neck</h3>
+        <p>In 1991 Dave Boll was checking that the neck at −0.75 really is a single point. He tried values a tiny distance ε above it, <i>c</i> = −0.75 + ε<i>i</i>, and counted how many steps <i>z</i> took to escape past 2. The counts were 33, 315, 3,143, 31,417, … The digits of π.</p>
+      </div>
+      <div class="c6">
+        <table class="data">
+          <thead><tr><th class="num">ε</th><th class="num">Steps to escape</th><th class="num">ε × steps</th></tr></thead>
+          <tbody>
+            <tr><td class="num">0.1</td><td class="num">33</td><td class="num mono">3.3</td></tr>
+            <tr><td class="num">0.01</td><td class="num">315</td><td class="num mono">3.15</td></tr>
+            <tr><td class="num">0.001</td><td class="num">3,143</td><td class="num mono">3.143</td></tr>
+            <tr><td class="num">0.0001</td><td class="num">31,417</td><td class="num mono">3.1417</td></tr>
+            <tr class="hl"><td class="num">0.00001</td><td class="num">314,160</td><td class="num mono">3.14160</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.4mm">Computed for this book with 40-digit arithmetic.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="surprises-2">
+  <div class="live">
+    <h2>Blocks that count π</h2>
+    <figure class="fig-fill" style="margin-top:3mm"><include src="@dg/p7-blocks.svg"/></figure>
+    <p class="cap" style="margin-top:1.4mm"><b>Galperin's blocks (2003).</b> A heavy block slides towards a light one in front of a wall, with no friction and perfectly bouncy collisions. Count every clack, block on block and block on wall. Right: the same motion drawn with rescaled speeds, where energy keeps the point on a circle and each pair of bounces moves it the same distance round.</p>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c5">
+        <table class="data">
+          <thead><tr><th class="num">Heavy ÷ light</th><th class="num">Collisions</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td class="num">3</td></tr>
+            <tr><td class="num">100</td><td class="num">31</td></tr>
+            <tr><td class="num">10,000</td><td class="num">314</td></tr>
+            <tr class="hl"><td class="num">1,000,000</td><td class="num">3,141</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.4mm">Counted with exact fractions. Each factor of 100 in mass adds one more digit of π.</p>
+      </div>
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>The hidden circle <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>Write \(x = \sqrt m\,v_1\) and \(y = \sqrt M\,v_2\). Kinetic energy \(\tfrac12 m v_1^2 + \tfrac12 M v_2^2\) stays the same, so \(x^2 + y^2\) is constant: a circle. Momentum makes block collisions jump along lines of slope \(-\sqrt{m/M}\), and the wall flips the sign of \(x\). By the inscribed-angle theorem every pair of jumps moves the point round by the same angle \(2\theta\), with \(\tan\theta = \sqrt{m/M}\). It stops when there is no room left on the circle: after about \(\pi/\theta\) collisions, and \(\theta \approx 10^{-k}\) when \(M/m = 100^k\).</p>
+        <p class="small" style="margin:0"><span class="lvl uni">Beyond</span> It gives exactly the digits of π unless π has a very long run of 9s in the wrong place, which nobody has ruled out.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">Wallis in the hydrogen atom</h3>
+        <figure class="fig-fill"><include src="@dg/p7-hydrogen.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">In 2015 Tamar Friedmann and Carl Hagen estimated the energy levels of hydrogen with a standard approximation. The ratio of estimate to exact answer rises towards 1, and in the limit it is exactly Wallis's 1656 product for π (<a class="ref" href="#wallis"></a>).</p>
+      </div>
+      <div class="c6 stack">
+        <div class="box" style="background:var(--cream)">
+          <h3>Why π keeps appearing</h3>
+          <p class="small" style="margin:0">In each case a circle is hiding. In the Mandelbrot neck, the escape time is an arctangent sweeping through half a turn. For the blocks it is the energy circle. In the atom, the approximation uses bell-curve functions, whose π comes from a circle (<a class="ref" href="#bell-curve"></a>).</p>
+        </div>
+        <div class="fact">The block puzzle became famous in 2019 through a video by Grant Sanderson's channel 3Blue1Brown, which explained the hidden circle.</div>
+      </div>
+    </div>
+  </div>
+</article>

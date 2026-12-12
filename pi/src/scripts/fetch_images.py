@@ -89,6 +89,8 @@ def main():
     upgrade = "--upgrade" in sys.argv
     entries = json.loads((IMG / "images.json").read_text())
     for e in entries:
+        if e.get("local"):          # made for the book (renders, processed crops): nothing to download
+            continue
         if only and e["id"] not in only:
             continue
         p, w, how = fetch(e, upgrade)

@@ -1,0 +1,95 @@
+<!-- Part 7.13 · Is π normal? Maths 03 §N5. Digit counts recomputed from a million decimals (diagrams/part7d.py, checked
+     against the verified 30,000-decimal file); string positions computed; birthday figures from research 03 §N5. -->
+<article class="page" id="normal" data-spread-start data-toc="Is π normal?">
+  <div class="live">
+    <div class="kicker">Patterns in the digits</div>
+    <h1>Is π normal?</h1>
+    <p class="standfirst" style="max-width:165mm">The digits of π are completely fixed, yet they look as if a fair ten-sided dice had rolled them. <b>Does every digit, and every string of digits, turn up equally often for ever? Everyone believes so. Nobody can prove it.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p7-digits-million.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>The first million decimals.</b> Each digit appears within 0.5% of 100,000 times. (The bars start at 99,000, which magnifies the tiny differences; from zero they would look identical.)</p>
+      </div>
+      <div class="c6">
+        <h3>What "normal" means</h3>
+        <p>A number is <b>normal</b> in base 10 if every digit appears a tenth of the time, every pair of digits a hundredth of the time, every string of three a thousandth, and so on for ever. Almost every number is normal, as Émile Borel proved in 1909, but proving it for any particular number like π, √2 or <i>e</i> has defeated everyone.</p>
+        <h3>What we do not know</h3>
+        <p>Incredibly, nobody has even proved that the digit 7 appears infinitely often in π. Since π is irrational, at least two different digits must keep turning up for ever, but which ones is unknown.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">The six nines</h3>
+      <figure class="fig-fill"><include src="@dg/p7-feynman.svg"/></figure>
+      <p class="cap" style="margin-top:1mm"><b>Decimals 745 to 780.</b> Six 9s in a row start at decimal place 762, the "Feynman point". It is also where π first shows four or five equal digits in a row. The next six 9s start at decimal 193,034.</p>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">Test after test</h3>
+      <table class="data">
+        <thead><tr><th class="num">Decimals</th><th class="num">0s</th><th class="num">1s</th><th class="num">5s</th><th class="num">7s</th><th class="num">9s</th><th class="num">χ²</th><th class="num">Verdict</th></tr></thead>
+        <tbody>
+          <tr><td class="num">100</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">14</td><td class="num">4.20</td><td class="num">looks fair</td></tr>
+          <tr><td class="num">10,000</td><td class="num">968</td><td class="num">1,026</td><td class="num">1,046</td><td class="num">970</td><td class="num">1,014</td><td class="num">9.32</td><td class="num">looks fair</td></tr>
+          <tr class="hl"><td class="num">1,000,000</td><td class="num">99,959</td><td class="num">99,758</td><td class="num">100,359</td><td class="num">99,800</td><td class="num">100,106</td><td class="num">5.51</td><td class="num">looks fair</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">Counts of some of the digits, and the χ² statistic for all ten (computed). Anything below 16.9 is what a fair dice would give 95% of the time.</p>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="normal-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c6">
+        <h2>Is your birthday in π?</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p7-birthday.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">The chance that a given six-digit string such as a birthday, 140315 for 14 March 2015, appears in the first <i>N</i> decimals. Of all 36,600 possible DDMMYY dates, 62.9% appear in the first million (dots: counted). 140315 first appears at decimal 85,866.</p>
+      </div>
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">Curiosities in the first million</h3>
+        <table class="data">
+          <thead><tr><th>String</th><th class="num">First appears at decimal</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">999999</td><td class="num">762</td></tr>
+            <tr><td class="mono">314159 (again)</td><td class="num">176,451</td></tr>
+            <tr><td class="mono">3333333 (the longest run)</td><td class="num">710,100</td></tr>
+            <tr><td class="mono">123456</td><td class="num">not in the first million</td></tr>
+            <tr><td class="mono">000000</td><td class="num">not in the first million</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.4mm">Computed for this book.</p>
+        <div class="box myth" style="margin-top:4mm">
+          <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict myth">Myth</span></div>
+          <p style="margin:0"><b>"Richard Feynman wanted to recite π up to the six 9s and say 'and so on'."</b> There is no record of Feynman saying it. The earliest source is the writer Douglas Hofstadter (1985), describing his <i>own</i> teenage plan.</p>
+        </div>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>A fair dice test <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>Statisticians compare observed counts \(O\) with expected counts \(E\) using</p>
+        \[ \chi^2 = \sum \frac{(O - E)^2}{E}. \]
+        <p>For the first million decimals, with \(E = 100\,000\) for each digit, \(\chi^2 = 5.51\). A fair ten-sided dice would give more than 16.9 only 5% of the time; 5.51 is completely ordinary.</p>
+        <h3 style="margin-top:2mm">Birthday odds <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p style="margin:0">A particular six-digit string has a 1 in a million chance at each position, so in \(N\) positions it appears with probability about \(1 - e^{-N/10^6}\): 63% for a million decimals, 99% for 4.6 million.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box" style="background:var(--cream)">
+          <h3>Does π contain everything?</h3>
+          <p class="small" style="margin:0">If π is normal, then every finite string of digits appears in it somewhere: your phone number, your PIN, every book ever written in a code of digits. But that is only a consequence of normality, which nobody has proved. For now it is a belief, not a theorem.</p>
+        </div>
+        <div class="box" style="background:var(--cream)">
+          <h3>A normal number you can write down</h3>
+          <p class="small" style="margin:0">In 1933 David Champernowne proved that 0.123456789101112131415… (all the whole numbers written one after another) is normal in base 10. So normal numbers can be built on purpose. Proving it for a number found "in the wild", like π, is the hard part.</p>
+        </div>
+        <div class="box try">
+          <div class="box-head">Try it: digit detective</div>
+          <p style="margin:0">Using the 10,000 decimals at the back of this book, count how many of the first 1,000 are 7s. How close to 100 do you get? (The answer is 95.)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

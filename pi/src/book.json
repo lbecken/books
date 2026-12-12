@@ -117,7 +117,12 @@
         "07-maths/fourier.html",
         "07-maths/whole-numbers.html",
         "07-maths/fractions.html",
-        "07-maths/other-worlds.html"
+        "07-maths/normal.html",
+        "07-maths/niven.html",
+        "07-maths/buffon.html",
+        "07-maths/surprises.html",
+        "07-maths/other-worlds.html",
+        "07-maths/fake-proofs.html"
       ]
     },
     {
