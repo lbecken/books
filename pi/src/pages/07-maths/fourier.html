@@ -1,0 +1,85 @@
+<!-- Part 7.10 · Fourier series. Maths 03 §A10 (partial sums and the Gibbs overshoot computed). -->
+<article class="page" id="fourier" data-spread-start data-toc="Building waves from circles">
+  <div class="live">
+    <div class="kicker">Fourier analysis</div>
+    <h1>Building waves from circles</h1>
+    <p class="standfirst" style="max-width:165mm">Every sound you hear, every radio signal and every heartbeat on a monitor can be built by adding up simple sine waves. <b>Build a square wave this way, read off its height in the middle, and out drops Mādhava's series for π.</b></p>
+
+    <div style="margin-top:6mm">
+      <figure class="fig-fill"><include src="@dg/p7-square-wave.svg"/></figure>
+      <p class="cap" style="margin-top:1mm"><b>A square wave from smooth waves.</b> Adding sin <i>x</i> + ⅓ sin 3<i>x</i> + ⅕ sin 5<i>x</i> + … and multiplying by 4⁄π builds a wave with flat tops and vertical cliffs. Near each cliff the sum always overshoots by about 9%, however many waves you add: the <b>Gibbs phenomenon</b>.</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <h3>Joseph Fourier</h3>
+        <p>In 1807 the French mathematician Joseph Fourier, studying how heat spreads through metal, claimed that any repeating curve, however jagged, is a sum of sine waves. Other mathematicians were sceptical, and it took decades to work out exactly when he was right. Today his idea is everywhere: in MP3 music files, JPEG photos, mobile phones and hospital scanners.</p>
+      </div>
+      <div class="c6">
+        <h3>Where π drops out</h3>
+        <p>At <i>x</i> = π⁄2 the square wave is exactly 1, and sin <i>x</i>, sin 3<i>x</i>, sin 5<i>x</i>, … are 1, −1, 1, … So</p>
+        <div style="margin:1mm 0">\[ 1 = \frac{4}{\pi}\left(1 - \frac13 + \frac15 - \frac17 + \cdots\right), \]</div>
+        <p>which is the Mādhava–Leibniz series, π⁄4 = 1 − ⅓ + ⅕ − … (Part 3), found again in a completely different way.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p7-spectrum.svg"/></figure>
+      </div>
+      <div class="c6">
+        <h3>The recipe</h3>
+        <p>A Fourier series is a recipe: how much of each sine wave to use. The square wave needs only the odd ones, sin <i>x</i>, sin 3<i>x</i>, sin 5<i>x</i>, …, in amounts 4⁄π, 4⁄(3π), 4⁄(5π), … A chart like this, the <b>spectrum</b>, is what a music app shows when it displays the "frequencies" of a song.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="fourier-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c6">
+        <h2>Circles on circles</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p7-epicycles.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">Each sine wave is the shadow of a point going round a circle (<a class="ref" href="#waves"></a>). Add waves by putting circles on circles, each turning faster than the last: the tip of the chain traces the sum. Ancient astronomers used "epicycles" like these to model the planets.</p>
+      </div>
+      <div class="c6 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl further">Further</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>The coefficients <span class="lvl further" style="transform:scale(.85)">Further</span></h3>
+        <p>For the square wave, which is +1 on \((0, \pi)\) and −1 on \((-\pi, 0)\), the amount of \(\sin nx\) it contains is</p>
+        \[ b_n = \frac{2}{\pi}\int_0^{\pi}\sin nx\,\mathrm{d}x = \frac{2(1 - \cos n\pi)}{n\pi}, \]
+        <p>which is \(\frac{4}{n\pi}\) for odd \(n\) and 0 for even \(n\).</p>
+        <h3 style="margin-top:2mm">The Basel sum again <span class="lvl uni" style="transform:scale(.85)">Beyond</span></h3>
+        <p style="margin:0">Parseval's theorem says the "energy" of a wave equals the sum of the squares of its coefficients. For the square wave that gives \(1 + \frac19 + \frac1{25} + \cdots = \frac{\pi^2}{8}\), and from there Euler's \(\frac{\pi^2}{6}\) (<a class="ref" href="#basel"></a>).</p>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">Adding waves at the middle of a step</h3>
+      <table class="data">
+        <thead><tr><th class="num">Waves added</th><th class="num">Value at <i>x</i> = π⁄2</th><th class="num">Highest point near the cliff</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td class="num mono">1.2732</td><td class="num mono">1.2732</td></tr>
+          <tr><td class="num">2</td><td class="num mono">0.8488</td><td class="num">–</td></tr>
+          <tr><td class="num">3</td><td class="num mono">1.1035</td><td class="num">–</td></tr>
+          <tr><td class="num">10</td><td class="num mono">0.9682</td><td class="num mono">1.1798</td></tr>
+          <tr class="hl"><td class="num">100</td><td class="num mono">0.9968</td><td class="num mono">1.1790</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">In the middle the sum settles towards 1, but the peak near the cliff never drops below 1.1789. Computed for this book.</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6 box try">
+        <div class="box-head">Try it: hear the waves</div>
+        <p style="margin:0">Free sound-editing programs can show the "spectrum" of a sound. Sing a steady note and look: you will see a tall peak for your note and smaller peaks at two, three, four times its frequency. Those are the sine waves your voice is made of.</p>
+      </div>
+      <div class="c6 fact">A JPEG photo stores each 8 × 8 block of pixels as a sum of simple wave patterns, related to Fourier's, and throws away the faintest ones. That is why the files are small.</div>
+    </div>
+
+    <div class="box" style="margin-top:6mm;background:var(--cream)">
+      <h3>The overshoot that will not go away</h3>
+      <p class="small" style="margin:0">The 9% overshoot was first noticed by the English mathematician Henry Wilbraham in 1848, then forgotten. In 1898 the physicist Albert Michelson built a machine that added up 80 sine waves and saw the same bumps; the American scientist J. Willard Gibbs explained them in 1899, and the effect now carries his name. The peak tends to 1.17898, never to 1.</p>
+    </div>
+  </div>
+</article>

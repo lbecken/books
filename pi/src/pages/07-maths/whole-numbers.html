@@ -1,0 +1,83 @@
+<!-- Part 7.11 · π among the whole numbers. Maths 03 §N6, G8 (exact counts computed). -->
+<article class="page" id="whole-numbers" data-spread-start data-toc="π among the whole numbers">
+  <div class="live">
+    <div class="kicker">Number theory</div>
+    <h1>π among the whole numbers</h1>
+    <p class="standfirst" style="max-width:165mm">Pick two whole numbers at random. What is the chance that they have no common factor? <b>The answer has nothing to do with circles, yet it is 6⁄π². Counting can lead to π just as surely as geometry.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p7-coprime.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>The coprime grid.</b> Each square is a pair of numbers from 1 to 40. It is dark when the two share no common factor, like 8 and 15, and pale when they do, like 8 and 12. Stripes of pale squares mark rows and columns of even numbers, multiples of 3, and so on.</p>
+      </div>
+      <div class="c6">
+        <h3>Coprime pairs</h3>
+        <p>Two numbers are <b>coprime</b> if no whole number bigger than 1 divides both. Among the pairs of numbers up to 40, 979 of the 1,600 are coprime, about 61%. As the range grows, the share settles down to 6⁄π² = 0.6079… Ernesto Cesàro proved this in 1881.</p>
+        <h3>Why π?</h3>
+        <p>Half of all pairs are both even, a ninth are both multiples of 3, a 25th both multiples of 5, and so on for every prime. Taking all of these away gives the product (1 − ¼)(1 − ⅑)(1 − 1⁄25)…, and Euler had shown that this product equals 6⁄π², the reciprocal of the Basel sum (<a class="ref" href="#basel"></a>).</p>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">π from counting coprime pairs</h3>
+      <table class="data">
+        <thead><tr><th class="num">Numbers up to</th><th class="num">Coprime pairs</th><th class="num">Share</th><th class="num">√(6 ÷ share)</th></tr></thead>
+        <tbody>
+          <tr><td class="num">10</td><td class="num">63</td><td class="num mono">0.630000</td><td class="num mono">3.0861</td></tr>
+          <tr><td class="num">100</td><td class="num">6,087</td><td class="num mono">0.608700</td><td class="num mono">3.1396</td></tr>
+          <tr><td class="num">1,000</td><td class="num">608,383</td><td class="num mono">0.608383</td><td class="num mono">3.1404</td></tr>
+          <tr class="hl"><td class="num">1,000,000</td><td class="num">607,927,104,783</td><td class="num mono">0.607927</td><td class="num mono">3.1415926</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">Exact counts of ordered pairs. Counting all the pairs up to a million gives π to seven decimals.</p>
+    </div>
+
+    <div class="fact" style="margin-top:6mm">Three numbers chosen at random have no common factor with probability 1 ÷ (1 + ⅛ + 1⁄27 + …) = 0.832…, the cubes' sum from the Basel spread. For that one, nobody knows whether π is involved at all.</div>
+  </div>
+</article>
+
+<article class="page" id="whole-numbers-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c6">
+        <h2>Counting dots in a circle</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p7-lattice.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">Draw a circle of radius 6 on squared paper, centred on a crossing point. 113 crossing points lie inside or on it, very close to π × 6² = 113.1. Each point owns one unit square, and all those squares lie between the two dashed circles.</p>
+      </div>
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">The Gauss circle problem</h3>
+        <table class="data">
+          <thead><tr><th class="num">Radius <i>r</i></th><th class="num">Points inside</th><th class="num">Points ÷ <i>r</i>²</th></tr></thead>
+          <tbody>
+            <tr><td class="num">10</td><td class="num">317</td><td class="num mono">3.17</td></tr>
+            <tr><td class="num">100</td><td class="num">31,417</td><td class="num mono">3.1417</td></tr>
+            <tr><td class="num">1,000</td><td class="num">3,141,549</td><td class="num mono">3.141549</td></tr>
+            <tr class="hl"><td class="num">1,000,000</td><td class="num">3,141,592,649,625</td><td class="num mono">3.14159265</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.4mm">Exact counts. Gauss showed that the number of points is π<i>r</i>² give or take a few times <i>r</i>. How small the error really is remains an unsolved problem.</p>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>Gauss's sandwich <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>Give every counted point the unit square around it. A square's corner is at most \(\frac{\sqrt2}{2}\) from its centre, so all the squares fit inside the circle of radius \(r + \frac{\sqrt2}{2}\), and they cover the circle of radius \(r - \frac{\sqrt2}{2}\). So the count \(N\) lies between \(\pi(r - 0.71)^2\) and \(\pi(r + 0.71)^2\), and \(N/r^2 \to \pi\).</p>
+        <h3 style="margin-top:2mm">Euler's product <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>Every whole number is a product of primes in exactly one way. Multiplying out \(\left(1 + \frac{1}{2^2} + \frac{1}{2^4} + \cdots\right)\left(1 + \frac{1}{3^2} + \cdots\right)\cdots\) therefore gives each \(\frac{1}{n^2}\) exactly once:</p>
+        \[ \prod_{p\ \text{prime}} \frac{1}{1 - p^{-2}} = \sum_{n=1}^{\infty}\frac{1}{n^2} = \frac{\pi^2}{6}. \]
+        <p style="margin:0"><span class="lvl uni">Beyond</span> A careful proof counts with the Möbius function and inclusion–exclusion.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box try">
+          <div class="box-head">Try it: the class experiment</div>
+          <p style="margin:0">Everyone in a class writes down two random numbers between 1 and 100 and checks whether they have a common factor. Count the coprime pairs, divide by the number of pairs, and work out √(6 ÷ that). With enough pairs you should get close to 3.</p>
+        </div>
+        <div class="fact">On average, a whole number can be written as a sum of two squares in exactly π ways, counting signs and order (5 = 1² + 2² counts 8 ways). A formula of Jacobi turns this average into 4(1 − ⅓ + ⅕ − …): Mādhava's series again.</div>
+        <div class="box myth">
+          <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict myth">Myth</span></div>
+          <p style="margin:0"><b>"You can pick a whole number completely at random."</b> Not fairly from all of them. The 6⁄π² is the limit as the range 1 to <i>N</i> grows.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

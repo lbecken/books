@@ -1,0 +1,78 @@
+<!-- Part 7.12 · Why 355/113 is so good. Maths 03 §N3–N4 (convergents, errors, best approximations computed;
+     irrationality measure: Zeilberger & Zudilin 2020). -->
+<article class="page" id="fractions" data-spread-start data-toc="Why 355⁄113 is so good">
+  <div class="live">
+    <div class="kicker">Continued fractions</div>
+    <h1>Why 355⁄113 is so good</h1>
+    <p class="standfirst" style="max-width:165mm">π can never be written as a fraction (Part 4), but some fractions come astonishingly close. <b>22⁄7 is right to two decimals and 355⁄113 to six. A tool called the continued fraction explains which fractions are best, and why 355⁄113 is a freak.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <h3>Take the whole part, flip the rest</h3>
+        <p>π = 3 + 0.14159… Turn the leftover upside down: 1 ÷ 0.14159… = 7.0625… So π = 3 + 1⁄(7.0625…). Repeat with 0.0625…, and again, and again. The whole numbers you collect, 3, 7, 15, 1, 292, …, are π's <b>continued fraction</b>. Cutting it off at any point gives a fraction called a <b>convergent</b>.</p>
+        <div style="font-size:11pt;margin:2mm 0">\[ \pi = 3 + \cfrac{1}{7 + \cfrac{1}{15 + \cfrac{1}{1 + \cfrac{1}{\mathbf{292} + \cdots}}}} \]</div>
+      </div>
+      <div class="c6">
+        <h3>The best fractions</h3>
+        <p>Every convergent is a <b>best approximation</b>: no fraction with a smaller bottom number is closer to π. A convergent is especially good when the <i>next</i> number in the list is big. After 355⁄113 comes 292, which is enormous for a continued fraction. That is why 355⁄113 is so much better than its size deserves.</p>
+        <h3>Beating 355⁄113</h3>
+        <p>To find any fraction closer to π, you have to go up to 52,163⁄16,604, and even that is only 0.2% better. Zu Chongzhi found 355⁄113 in China about 1,500 years ago (Part 3).</p>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <figure class="fig-fill"><include src="@dg/p7-cf-zooms.svg"/></figure>
+      <p class="cap" style="margin-top:1mm"><b>Zooming in on π.</b> Each line magnifies the one above. The convergents land alternately above and below π, each far closer than the last.</p>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">Record-breaking fractions</h3>
+      <p class="small" style="margin:0 0 2mm">Each of these is closer to π than every fraction with a smaller bottom number (found by checking them all):</p>
+      <p class="mono" style="font-size:8.6pt;line-height:1.7;margin:0">3⁄1 · 13⁄4 · 16⁄5 · 19⁄6 · <b>22⁄7</b> · 179⁄57 · 201⁄64 · 223⁄71 · 245⁄78 · 267⁄85 · 289⁄92 · 311⁄99 · 333⁄106 · <b>355⁄113</b> · then nothing until 52163⁄16604</p>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="fractions-2">
+  <div class="live">
+    <h2>The convergents of π</h2>
+    <table class="data" style="margin-top:3mm">
+      <thead><tr><th>Fraction</th><th class="num">Value</th><th class="num">Error</th><th class="num">Next number in the continued fraction</th></tr></thead>
+      <tbody>
+        <tr><td>3⁄1</td><td class="num mono">3</td><td class="num">−0.14</td><td class="num">7</td></tr>
+        <tr><td>22⁄7</td><td class="num mono">3.142857142857</td><td class="num">+0.0013</td><td class="num">15</td></tr>
+        <tr><td>333⁄106</td><td class="num mono">3.141509433962</td><td class="num">−0.000083</td><td class="num">1</td></tr>
+        <tr class="hl"><td>355⁄113</td><td class="num mono">3.141592920354</td><td class="num">+0.00000027</td><td class="num"><b>292</b></td></tr>
+        <tr><td>103,993⁄33,102</td><td class="num mono">3.141592653012</td><td class="num">−0.00000000058</td><td class="num">1</td></tr>
+        <tr><td>104,348⁄33,215</td><td class="num mono">3.141592653921</td><td class="num">+0.00000000033</td><td class="num">1</td></tr>
+      </tbody>
+    </table>
+    <p class="cap" style="margin-top:1.4mm">The continued fraction of π begins [3; 7, 15, 1, 292, 1, 1, 1, 2, 1, 3, 1, 14, 2, 1, 1, 2, 2, 2, 2, 1, 84, …]. Nobody has found any pattern in it.</p>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">How irrational is π?</h3>
+        <figure class="fig-fill"><include src="@dg/p7-exponents.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">For each convergent <i>p</i>⁄<i>q</i>, the exponent <i>k</i> in "error = 1⁄<i>q</i><sup><i>k</i></sup>". The points hug 2, as mathematicians believe they always will, but the best proof so far only guarantees 7.103.</p>
+      </div>
+      <div class="c6 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>Euclid's algorithm <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>For a fraction, the same process is Euclid's algorithm for the highest common factor, and it stops. For 355⁄113: 355 = 3 × 113 + 16, then 113 = 7 × 16 + 1, then 16 = 16 × 1. So 355⁄113 = [3; 7, 16]. For π it never stops (Lambert, <a class="ref" href="#lambert"></a>).</p>
+        <h3 style="margin-top:2mm">The error bound <span class="lvl uni" style="transform:scale(.85)">Beyond</span></h3>
+        <p style="margin:0">If \(p/q\) is a convergent and \(a\) the next number in the list, then \(\left|\pi - \frac pq\right| < \frac{1}{a\,q^2}\). For 355⁄113 this gives less than \(\frac{1}{292 \times 113^2} \approx 2.68 \times 10^{-7}\); the true error is \(2.67 \times 10^{-7}\).</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6 box try">
+        <div class="box-head">Try it: find the 7 and the 15</div>
+        <p style="margin:0">Type π into a calculator, subtract 3 and press 1⁄<i>x</i>: you get 7.0625… Subtract 7 and press 1⁄<i>x</i> again: 15.996… Once more: subtract 15, 1⁄<i>x</i>, and you get 1.003… Next comes 292.6…</p>
+      </div>
+      <div class="c6 box myth">
+        <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict myth">Myth</span></div>
+        <p style="margin:0"><b>"22⁄7 is the best fraction for π."</b> It is the best with a bottom number below 57. 179⁄57 is closer, and 355⁄113 is far closer still.</p>
+      </div>
+    </div>
+  </div>
+</article>

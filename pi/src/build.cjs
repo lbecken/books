@@ -208,6 +208,26 @@ document.querySelectorAll('[data-pageof]').forEach(el => {
   el.textContent = n ? String(n) : '';
 });
 
+// ---------- big fractions: the fraction slash (U+2044) makes fonts set tiny stacked digits, which suits 1⁄16 or 22⁄7
+// but not 355⁄113 or 103,993⁄33,102. Those get an ordinary slash instead (text only; SVG and KaTeX untouched).
+{
+  const texts = [];
+  const visit = n => {
+    for (const c of [...n.childNodes]) {
+      if (c.nodeType === 3) texts.push(c);
+      else if (c.nodeType === 1 && !['svg', 'script', 'style'].includes(c.tagName.toLowerCase()) &&
+               !(c.classList && (c.classList.contains('katex') || c.classList.contains('katex-display')))) visit(c);
+    }
+  };
+  visit(document.body);
+  for (const t of texts) {
+    const v = t.textContent;
+    if (!v.includes('\u2044')) continue;
+    const w = v.replace(/(\d[\d,]*)\u2044(\d[\d,]*)/g, (m, a, b) => (a.length + b.length > 4 || /,/.test(a + b)) ? `${a}/${b}` : m);
+    if (w !== v) t.textContent = w;
+  }
+}
+
 fs.mkdirSync(BUILD, { recursive: true });
 const outHtml = path.join(BUILD, 'book.html');
 fs.writeFileSync(outHtml, '<!doctype html>\n' + document.documentElement.outerHTML);
