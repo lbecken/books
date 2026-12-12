@@ -43,6 +43,11 @@
         </ol>
       </div>
     </div>
+    <div class="grid" style="margin-top:6mm">
+      <div class="c4"><div class="stat"><div class="num">57.3°</div><div class="txt">one radian, the angle that cuts off an arc as long as the radius.</div></div></div>
+      <div class="c4"><div class="stat"><div class="num">2π</div><div class="txt">radians in a full turn: about 6.283, not a whole number.</div></div></div>
+      <div class="c4"><div class="stat"><div class="num">1873</div><div class="txt">the year the word "radian" first appeared in print.</div></div></div>
+    </div>
   </div>
 </article>
 
@@ -86,5 +91,16 @@
       </div>
       <div class="c6 fact">Scientific calculators have a DRG or "mode" key for degrees, radians and gradians (a right angle is 100 gradians). Forgetting to switch modes is a classic exam mistake.</div>
     </div>
+    <h3 style="margin-top:6mm;margin-bottom:2mm">How good is sin <i>x</i> ≈ <i>x</i>?</h3>
+    <table class="data">
+      <thead><tr><th class="num">Angle <i>x</i> (radians)</th><th class="num">In degrees</th><th class="num">sin <i>x</i></th><th class="num">Error of sin <i>x</i> ≈ <i>x</i></th></tr></thead>
+      <tbody>
+        <tr><td class="num">0.01</td><td class="num">0.57°</td><td class="num">0.0099998</td><td class="num">0.0017%</td></tr>
+        <tr class="hl"><td class="num">0.1</td><td class="num">5.73°</td><td class="num">0.099833</td><td class="num">0.17%</td></tr>
+        <tr><td class="num">0.5</td><td class="num">28.65°</td><td class="num">0.479426</td><td class="num">4.1%</td></tr>
+        <tr><td class="num">1</td><td class="num">57.30°</td><td class="num">0.841471</td><td class="num">15.9%</td></tr>
+      </tbody>
+    </table>
+    <p class="cap" style="margin-top:1.4mm">Computed. The error is (<i>x</i> − sin <i>x</i>) ÷ <i>x</i>. For angles under about 10° the approximation is better than 1%: that is why pendulum clocks use it (<a class="ref" href="#pendulums"></a>).</p>
   </div>
 </article>

@@ -384,7 +384,7 @@ ol.steps li::marker { font-weight: 800; color: var(--accent-deep); }
 .dec .row { display: grid; grid-template-columns: 11mm 1fr; padding: 0.66mm 0; border-bottom: 0.1mm solid var(--rule); }
 .dec .row:nth-child(10n) { border-bottom: 0.3mm solid var(--ink-3); }
 .dec .pos { color: var(--ink-3); text-align: right; padding-right: 2.4mm; font: 600 6.2pt/1.25 var(--sans-tight); }
-.refs { columns: 2; column-gap: 7mm; font: 400 7.7pt/1.42 var(--sans); color: var(--ink-2); }
+.refs { columns: 2; column-gap: 7mm; font: 400 8.5pt/1.5 var(--sans); color: var(--ink-2); }
 .refs h3 { font-size: 9.4pt; margin: 2.6mm 0 1.2mm; break-after: avoid; }
 .refs h3:first-child { margin-top: 0; }
 .refs p { margin: 0 0 1.3mm; break-inside: avoid; padding-left: 3mm; text-indent: -3mm; }
@@ -399,3 +399,4 @@ ol.steps li::marker { font-weight: 800; color: var(--accent-deep); }
 table.data.compact td, table.data.compact th { padding-top: 0.62mm; padding-bottom: 0.62mm; }
 .idx .grp { break-inside: avoid; }
 .idx .grp:first-child .l { margin-top: 0; }
+figure.scale svg { width: 100%; height: auto; display: block; }

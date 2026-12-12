@@ -311,7 +311,7 @@ console.log(`HTML: ${pages.length} pages, ${digitOffset.toLocaleString('en-GB')}
       if (live0 && !pg.hasAttribute('data-allow-space')) {
         const L0 = live0.getBoundingClientRect();
         const spans = [];
-        for (const el of live0.querySelectorAll('p, h1, h2, h3, li, figure, img, svg, table, .box, .who, .stat, .fact, .quote, .timeline, .bookcards > div, .kicker, .katex-display, .row, .ev, .toc-row, .ribbon-demo')) {
+        for (const el of live0.querySelectorAll('p, h1, h2, h3, li, figure, img, svg, table, .box, .who, .stat, .fact, .quote, .timeline, .bookcards > div, .kicker, .katex-display, .row, .ev, .toc-row, .ribbon-demo, .code, .cutcard, .act-need, .act-head, .wgrid > div, dt, dd, .refs p, .credits p, .idx .e, .piem, .stone, .qz, .step, .vtl')) {
           if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') continue;
           const r = el.getBoundingClientRect();
           if (r.height > 0 && r.width > 0) spans.push([Math.max(r.top, L0.top), Math.min(r.bottom, L0.bottom)]);

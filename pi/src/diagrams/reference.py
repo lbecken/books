@@ -18,9 +18,9 @@ MACHINE = [(1949, 2037, "ENIAC"), (1954, 3089, None), (1958, 10000, None), (1959
 
 
 def records() -> SVG:
-    W, H = 174, 104
+    W, H = 174, 136
     s = SVG(W, H)
-    c = Chart(s, 16, 6, 154, 84, (1400, 2030), (1, 1e15), ylog=True)
+    c = Chart(s, 16, 6, 154, 116, (1400, 2030), (1, 1e15), ylog=True)
     ticks = [1, 1e3, 1e6, 1e9, 1e12, 1e15]
     names = {1: "1", 1e3: "1,000", 1e6: "1 million", 1e9: "1 billion", 1e12: "1 trillion", 1e15: "1,000 trillion"}
     c.grid(yticks=ticks, xticks=range(1400, 2030, 100), yfmt=lambda v: names[v], size=6.2)
