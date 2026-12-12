@@ -181,7 +181,17 @@
       "num": 11,
       "id": "reference",
       "title": "Reference",
-      "files": []
+      "files": [
+        "11-reference/timeline.html",
+        "11-reference/formulas.html",
+        "11-reference/whos-who.html",
+        "11-reference/glossary.html",
+        "11-reference/decimals.html",
+        "11-reference/sources.html",
+        "11-reference/credits.html",
+        "11-reference/index.html",
+        "11-reference/back.html"
+      ]
     }
   ]
 }

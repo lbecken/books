@@ -503,11 +503,14 @@ The four research files (about 400 KB, every claim tagged and sourced) overturne
 |---|---|---|
 | 0 ✔ | Pipeline, design system, sample spreads | 13 |
 | 1 ✔ | Front matter, Part 1, Part 2 | 37 |
-| 2 | Parts 3–4 | ~35 |
-| 3 | Parts 5–6 | ~25 |
-| 4 | Part 7 | ~38 |
-| 5 | Part 8 | ~26 |
-| 6 | Parts 9–10 | ~36 |
-| 7 | Reference section, index, picture credits, final proofread | ~16 |
+| 2 ✔ | Parts 3–4 | 30 |
+| 3 ✔ | Parts 5–6 | 28 |
+| 4 ✔ | Part 7 | 38 |
+| 5 ✔ | Part 8 | 26 |
+| 6 ✔ | Parts 9–10 | 38 |
+| 7 ✔ | Reference section, index, picture credits, back cover | 17 |
+| 8 | Final layout polish (remaining empty bands) and proofread | – |
+
+Status, December 2026: the whole book is built, 210 pages. Verification scripts for Part 10 are in `research/checks/`.
 
 A new PDF is built and pushed at the end of each phase.

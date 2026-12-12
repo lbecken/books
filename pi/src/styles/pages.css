@@ -129,3 +129,6 @@
 /* a long "In this part" list in two columns */
 .opener-l .inthis.two-col .cols { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(9, auto); grid-auto-flow: column; column-gap: 8mm; }
 .opener-l .inthis.two-col a { font-size: 8pt; padding: 1.2mm 0; }
+.toc .toc-row { break-inside: avoid; }
+.toc.tight .toc-row { padding: 0.45mm 0; }
+.toc.tight .toc-row.l1 { margin-top: 2.4mm; }
