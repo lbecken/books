@@ -1,0 +1,92 @@
+<!-- Part 1 · A number that never ends. Errors computed with mpmath; history: research 01 (Lambert 1768, Lindemann 1882). -->
+<article class="page" id="never-ends" data-spread-start data-toc="A number that never ends">
+  <div class="live">
+    <div class="kicker">Irrational and transcendental</div>
+    <h1>A number that never ends</h1>
+    <p class="standfirst" style="max-width:165mm"><span data-digits="40"></span>… The decimals of π go on for ever, and they never settle into a repeating pattern. <b>That makes π an irrational number, and it turns out to be stranger still.</b></p>
+
+    <div class="grid" style="margin-top:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p1-number-family.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>The family of numbers.</b> Each box sits inside a bigger one. π lives in the strangest corner: real, irrational and transcendental.</p>
+      </div>
+      <div class="c6">
+        <h3>Fractions repeat</h3>
+        <p>Turn any fraction into a decimal and it either stops, like ¼ = 0.25, or repeats for ever, like <span class="lining">1⁄7 = 0.142857 142857 142857…</span> It cannot do anything else: when you divide by 7 there are only seven possible remainders, so sooner or later one comes round again and the digits start to repeat.</p>
+        <h3>π doesn't</h3>
+        <p>π's decimals never stop and never repeat, so π is not any fraction at all. It is <b>irrational</b>. This was proved by Johann Lambert in Berlin in 1768 (Part 4), and there is a full proof in Part 7.</p>
+        <h3>Even stranger: transcendental</h3>
+        <p>√2 is irrational too, but it is the answer to a simple equation, <i>x</i>² = 2. π is not the answer to <i>any</i> equation of that kind built from whole numbers. Such numbers are called <b>transcendental</b>. Ferdinand von Lindemann proved it in 1882, and it settled a 2,000-year-old puzzle: squaring the circle is impossible (Part 5).</p>
+      </div>
+    </div>
+
+    <div class="grid" style="position:absolute;left:0;right:0;bottom:0;align-items:end">
+      <div class="c5">
+        <figure class="fig-fill"><include src="@dg/p1-hundred.svg"/></figure>
+      </div>
+      <div class="c7">
+        <p class="cap"><b>The first 100 decimals</b>, one coloured square per digit. If you look for a pattern, you will not find one. Nobody ever has, and the mathematics says there is no repeating pattern to find. Whether every digit turns up equally often in the long run is still an unsolved question (Part 7).</p>
+        <div class="fact" style="margin-top:4mm">The record calculation of π, completed in November 2025, reached <b>314 trillion decimals</b>. Printed in this book's ribbon, it would need about two trillion pages.</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="never-ends-2">
+  <div class="live">
+    <div class="grid" style="row-gap:6mm">
+      <div class="c5">
+        <h2>Zooming in on π</h2>
+        <figure class="fig-fill"><include src="@dg/p1-zoom.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Ten times closer each time.</b> However far you zoom in on the number line, π never lands exactly on a mark. Each new zoom adds one more decimal.</p>
+      </div>
+      <div class="c7">
+        <h2>Good fractions for π</h2>
+        <p>Since π is not a fraction, no fraction is exactly right. But some come astonishingly close, and they were used for thousands of years before decimals existed.</p>
+        <table class="data" style="margin-top:2mm">
+          <thead><tr><th>Fraction</th><th class="num">As a decimal</th><th class="num">Error</th><th>Used by</th></tr></thead>
+          <tbody>
+            <tr><td class="lining">3</td><td class="num mono">3.000000000</td><td class="num mono">−0.14</td><td>Babylon, China, the Bible</td></tr>
+            <tr><td class="lining">22⁄7</td><td class="num mono">3.142857143</td><td class="num mono">+0.0013</td><td>Archimedes, schools today</td></tr>
+            <tr><td class="lining">333⁄106</td><td class="num mono">3.141509434</td><td class="num mono">−0.000083</td><td>a step on the way</td></tr>
+            <tr class="hl"><td class="lining">355⁄113</td><td class="num mono">3.141592920</td><td class="num mono">+0.00000027</td><td>Zu Chongzhi, c. 480 CE</td></tr>
+            <tr><td class="lining">103993⁄33102</td><td class="num mono">3.141592653</td><td class="num mono">−0.00000000058</td><td>the next better one</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.6mm"><b>355⁄113 is extraordinary.</b> It is right to six decimals, and no fraction with a smaller bottom number comes closer. The reason lies in π's continued fraction (Part 7).</p>
+        <div class="box myth" style="margin-top:4mm">
+          <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict myth">Myth</span></div>
+          <p><b>“π equals 22⁄7.”</b> 22⁄7 is 3.142857…, too big by about 0.0013. Archimedes used it as an <i>upper limit</i>: he proved π is smaller than 22⁄7, never that it is equal.</p>
+        </div>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl ks3">KS3</span><span class="lvl gcse">GCSE</span></span></div>
+        <h3>Repeating decimals are fractions <span class="lvl ks3" style="transform:scale(.85)">KS3</span></h3>
+        <p>Let \(x = 0.\overline{142857}\). Multiply by \(10^6\) to shift the pattern along one block: \(10^6x = 142857.\overline{142857}\). Subtracting, \(999999x = 142857\), so \(x = \tfrac{142857}{999999} = \tfrac17\). The same trick turns <i>any</i> repeating decimal into a fraction, so π cannot be one.</p>
+        <h3 style="margin-top:2mm">Why √2 is irrational <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>Suppose \(\sqrt2 = \tfrac{a}{b}\) in lowest terms. Then \(a^2 = 2b^2\), so \(a^2\) is even, so \(a\) is even: \(a = 2c\). Then \(4c^2 = 2b^2\), so \(b^2 = 2c^2\) and \(b\) is even too. Both even contradicts “lowest terms”, so \(\sqrt2\) is not a fraction. Proving the same for π is much harder; see the deep dive in Part 7.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box try">
+          <div class="box-head">Try it: long division by 7</div>
+          <p>Work out 1 ÷ 7 by long division and write down each remainder. After six steps a remainder comes back and the decimals repeat. Now try 1 ÷ 13 and 1 ÷ 17. How long is each cycle?</p>
+        </div>
+        <div class="stat"><div class="num">1768</div><div class="txt">The year Johann Lambert's proof that π is irrational was printed in Berlin.</div></div>
+      </div>
+    </div>
+
+    <div class="box" style="position:absolute;left:0;right:0;bottom:0;background:var(--cream)">
+      <h3>π in other number systems</h3>
+      <p class="small" style="margin-bottom:2mm">We write numbers in tens, but π does not care which base you use: its digits never end and never repeat in any of them.</p>
+      <table class="data">
+        <tbody>
+          <tr><td style="width:34mm"><b>Binary</b> (base 2)</td><td class="mono">11.001001000011111101101010100010001000010110100011…</td></tr>
+          <tr><td><b>Base 12</b> (A = 10, B = 11)</td><td class="mono">3.184809493B918664573A6211…</td></tr>
+          <tr><td><b>Hexadecimal</b> (base 16)</td><td class="mono">3.243F6A8885A308D313198A2E…</td></tr>
+          <tr><td><b>Base 60</b> (Babylonian)</td><td class="mono">3; 8, 29, 44, 0, 47, 25, 53, 7…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>

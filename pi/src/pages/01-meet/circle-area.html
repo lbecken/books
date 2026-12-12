@@ -1,0 +1,95 @@
+<!-- Part 1 · Area of a circle. Numbers: diagrams/part1.py (slices, lattice), computed in session. -->
+<article class="page" id="circle-area" data-spread-start data-toc="How big is a circle?">
+  <div class="live">
+    <div class="kicker">Area</div>
+    <h1>How big is a circle?</h1>
+    <p class="standfirst" style="max-width:165mm">π tells you the distance round a circle. Amazingly, the same number also tells you how much space is inside it: <b>area = π × radius × radius</b>, or <i>A</i> = π<i>r</i>². Here are two ways to see why, one with a pizza and one with an onion.</p>
+
+    <div class="grid" style="margin-top:7mm">
+      <div class="c7">
+        <figure class="fig-fill"><include src="@dg/p1-pizza.svg"/></figure>
+      </div>
+      <div class="c5">
+        <h3>Slice it up</h3>
+        <p>Cut a pizza into equal slices and lay them in a row, points up and points down, top half on one side and bottom half on the other. The result is a bumpy shape whose height is the radius, <i>r</i>, and whose length is half the crust: half the circumference, π<i>r</i>.</p>
+        <p>The thinner the slices, the less bumpy the edges. With very many slices the shape becomes a rectangle, π<i>r</i> long and <i>r</i> high. Its area is π<i>r</i> × <i>r</i> = π<i>r</i>².</p>
+        <p class="cap"><b>The pizza proof.</b> With 8, 16 and 48 slices. The row's length shrinks towards π<i>r</i>: 3.44<i>r</i>, 3.32<i>r</i>, 3.20<i>r</i>.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c5">
+        <h3>Peel the onion</h3>
+        <p>Now think of a circle as a set of thin rings, like the layers of an onion. Snip each ring and straighten it. The rings stack into a triangle: the outermost ring, the circumference 2π<i>r</i>, forms the base, and the stack is <i>r</i> high. A triangle's area is half the base times the height: ½ × 2π<i>r</i> × <i>r</i> = π<i>r</i>². Archimedes proved this properly about 2,250 years ago.</p>
+      </div>
+      <div class="c7">
+        <figure class="fig-fill" style="margin-top:3mm"><include src="@dg/archimedes-rings.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>The onion proof.</b> Each ring becomes a strip; the strips build a triangle with the same area as the circle.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="position:absolute;left:0;right:0;bottom:0">
+      <div class="c4 stat"><div class="num">78.5%</div><div class="txt">How much of a square a circle fills when it just fits inside: π ÷ 4 = 0.785…</div></div>
+      <div class="c8 box" style="background:var(--cream)">
+        <h3>Puzzle: the pizza deal</h3>
+        <p style="margin:0">Which is more pizza: <b>one</b> 18-inch pizza, or <b>two</b> 12-inch pizzas? (Pizzas are measured across.) Most people guess the two. Work out π<i>r</i>² for each before you look at the answer at the back of the book.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="circle-area-2">
+  <div class="live">
+    <div class="grid" style="row-gap:6mm">
+      <div class="c6">
+        <h2>Counting squares</h2>
+        <p>Here is a way to find π with nothing but squared paper. Draw a circle with a radius of 10 squares and count the grid points that lie inside it, or on it. There are <b>317</b>. The circle's area is π × 10², so π should be about 317 ÷ 100 = 3.17.</p>
+        <p>Bigger circles do better. A circle of radius 100 squares contains 31,417 points, giving 3.1417. A circle of radius 1,000 contains 3,141,549 points, giving 3.141549. Counting points in a circle is a real research problem, called the <b>Gauss circle problem</b>: nobody yet knows exactly how fast the error shrinks.</p>
+        <table class="data" style="margin-top:3mm">
+          <thead><tr><th class="num">Radius</th><th class="num">Points inside</th><th class="num">Points ÷ r²</th></tr></thead>
+          <tbody>
+            <tr><td class="num">5</td><td class="num">81</td><td class="num mono">3.24</td></tr>
+            <tr><td class="num">10</td><td class="num">317</td><td class="num mono">3.17</td></tr>
+            <tr><td class="num">100</td><td class="num">31,417</td><td class="num mono">3.1417</td></tr>
+            <tr class="hl"><td class="num">1,000</td><td class="num">3,141,549</td><td class="num mono">3.141549</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p1-lattice.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>317 points.</b> Every grid point inside a circle of radius 10 squares, marked with a dot.</p>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl ks3">KS3</span><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span></span></div>
+        <h3>Area, sectors and arcs <span class="lvl ks3" style="transform:scale(.85)">KS3</span> <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>A circle of radius 5&nbsp;cm has area \(\pi \times 5^2 \approx 78.5\ \text{cm}^2\). A slice with angle \(\theta\) is the fraction \(\theta/360^\circ\) of the whole, so</p>
+        \[ \text{sector area} = \frac{\theta}{360^\circ}\,\pi r^2, \qquad \text{arc length} = \frac{\theta}{360^\circ}\,2\pi r. \]
+        <h3 style="margin-top:2mm">The onion made exact <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>A ring at radius \(s\) with thickness \(\delta s\) has area about \(2\pi s\,\delta s\). Adding up all the rings is an integral:</p>
+        \[ A = \int_0^r 2\pi s \,\mathrm{d}s = \pi r^2. \]
+      </div>
+      <div class="c5 stack">
+        <div class="box try">
+          <div class="box-head">Try it: π on squared paper</div>
+          <ol>
+            <li>Use compasses to draw a circle of radius 10&nbsp;cm on 1&nbsp;cm squared paper, centred on a grid point.</li>
+            <li>Count the grid points inside it or on it. Work in quarters to save time.</li>
+            <li>Divide your count by 100. Did you get 3.17?</li>
+          </ol>
+        </div>
+        <div class="fact">Doubling a pizza's width gives you <b>four times</b> as much pizza, because area depends on the radius squared.</div>
+      </div>
+    </div>
+
+    <div class="grid" style="position:absolute;left:0;right:0;bottom:0;align-items:end">
+      <div class="c7">
+        <h3>Circles hold the most</h3>
+        <p class="small">Make four shapes from a loop of string 12 units long. The triangle encloses 6.93 square units, the square 9, the hexagon 10.39 and the circle 11.46, the most of any shape. This is the <b>isoperimetric property</b>, and it is why soap bubbles, water droplets and storage tanks tend to be round. Legend says that Queen Dido, granted as much land as an ox-hide could enclose, cut the hide into a thin strip and laid it in a great curve, founding the city of Carthage.</p>
+      </div>
+      <div class="c5">
+        <figure class="fig-fill"><include src="@dg/p1-same-perimeter.svg"/></figure>
+      </div>
+    </div>
+  </div>
+</article>

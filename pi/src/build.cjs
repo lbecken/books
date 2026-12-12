@@ -160,18 +160,23 @@ pages.forEach(pg => {
 
 // ---------- contents and references ----------
 document.querySelectorAll('[data-toc-auto]').forEach(nav => {
-  const items = [];
   const range = (nav.getAttribute('data-toc-auto') || '').match(/^(\d+)-(\d+)$/);
-  for (const pg of pages) {
-    const t = pg.getAttribute('data-toc');
-    if (!t) continue;
-    const pn = Number(pg.getAttribute('data-part'));
-    if (range && (pn < Number(range[1]) || pn > Number(range[2]))) continue;
-    items.push({ n: Number(pg.getAttribute('data-n')), t, part: pg.getAttribute('data-part'),
-                 lvl: pg.getAttribute('data-toc-level') || '2', id: pg.id });
+  const lo = range ? Number(range[1]) : 1, hi = range ? Number(range[2]) : 99;
+  const rows = [];
+  for (const part of book.parts) {
+    if (part.num < lo || part.num > hi) continue;
+    const inPart = pages.filter(pg => Number(pg.getAttribute('data-part')) === part.num);
+    if (!inPart.length) continue;
+    const first = inPart[0];
+    const label = part.num >= 1 && part.num <= 10 ? `Part ${part.num} · ${part.title}` : part.title;
+    rows.push(`<a class="toc-row l1" data-part="${part.num}" href="#${first.id}"><span class="t">${label}</span><span class="dots"></span><span class="n">${first.getAttribute('data-n')}</span></a>`);
+    for (const pg of inPart) {
+      const t = pg.getAttribute('data-toc');
+      if (!t || (pg.getAttribute('data-toc-level') || '2') === '1') continue;
+      rows.push(`<a class="toc-row l2" data-part="${part.num}" href="#${pg.id}"><span class="t">${t}</span><span class="dots"></span><span class="n">${pg.getAttribute('data-n')}</span></a>`);
+    }
   }
-  nav.innerHTML = items.map(it =>
-    `<a class="toc-row l${it.lvl}" data-part="${it.part}" href="#${it.id}"><span class="t">${it.t}</span><span class="dots"></span><span class="n">${it.n}</span></a>`).join('');
+  nav.innerHTML = rows.join('');
 });
 document.querySelectorAll('a.ref').forEach(a => {
   const id = (a.getAttribute('href') || '').replace(/^#/, '');

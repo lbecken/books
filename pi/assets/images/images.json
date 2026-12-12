@@ -5,5 +5,21 @@
     "credit": "Domenico Fetti, Archimedes Thoughtful (1620), Gemäldegalerie Alte Meister, Dresden",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg"
+  },
+  {
+    "id": "euclid-ribera",
+    "commons": "Jusepe de Ribera - Euclid - 2001.26 - J. Paul Getty Museum.jpg",
+    "width": 1280,
+    "credit": "Jusepe de Ribera, Euclid, c. 1630–35. J. Paul Getty Museum, Los Angeles (Open Content)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Jusepe_de_Ribera_-_Euclid_-_2001.26_-_J._Paul_Getty_Museum.jpg"
+  },
+  {
+    "id": "byrne-pythagoras",
+    "commons": "Byrne 1847 Satz des Pythagoras Hochformat.jpg",
+    "width": 1280,
+    "credit": "Oliver Byrne, The First Six Books of the Elements of Euclid (London, 1847), Proposition I.47",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Byrne_1847_Satz_des_Pythagoras_Hochformat.jpg"
   }
 ]

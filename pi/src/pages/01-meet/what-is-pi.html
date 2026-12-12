@@ -1,0 +1,90 @@
+<!-- Part 1 · What is pi? Numbers: diagrams/part1.py (REAL_CIRCLES, rolling_wheel). -->
+<article class="page" id="what-is-pi" data-spread-start data-toc="What is π?">
+  <div class="live">
+    <div class="kicker">The circle's secret</div>
+    <h1>What is π?</h1>
+    <p class="standfirst" style="max-width:165mm">Take any circle: a coin, a plate, the rim of a mug, the London Eye. Measure the distance around it and the distance across it, then divide the first by the second. <b>The answer is always the same, a little more than three. That number is π.</b></p>
+
+    <figure class="fig-fill" style="margin:7mm 0 1mm"><include src="@dg/p1-wheel.svg"/></figure>
+    <p class="cap" style="max-width:160mm"><b>One turn of a wheel.</b> Roll a wheel through exactly one turn and the distance it covers is its circumference. Lay its diameter along that track and it fits three times, with a little left over: 0.14159… of a diameter. The dotted curve is the path of a speck of mud on the tyre.</p>
+
+    <div class="cols2" style="margin-top:6mm">
+      <h3>Round and round</h3>
+      <p>The distance around a circle is its <b>circumference</b>. The distance across it, through the centre, is its <b>diameter</b>, and half of that is the <b>radius</b>. For every circle the circumference is about 3.14 times the diameter. Mathematicians call that ratio π, the Greek letter “pi”, and write <span class="lining">C = π × d</span>.</p>
+      <h3>Always the same</h3>
+      <p>It does not matter whether the circle is drawn on paper, cut from metal or traced out by a giant wheel. Make it twice as wide and its circumference is exactly twice as long. The ratio never changes, so π is a <b>constant</b>: one fixed number, the same for every circle there is.</p>
+      <h3>Why a Greek letter?</h3>
+      <p>π is the first letter of the Greek words for “periphery” and “perimeter”. For most of history there was no symbol at all: people wrote “the ratio of the circumference to the diameter”. The Welsh mathematician William Jones first used π for it in 1706, and it caught on when Leonhard Euler adopted it.</p>
+      <h3>Measured, never exact</h3>
+      <p>Measure a can with a piece of string and you might get 3.1 or 3.2. Better measuring gives better answers, but no ruler can ever give π exactly, because its decimals never end. Today we know π not by measuring circles but by calculating, with methods you will meet throughout this book.</p>
+    </div>
+
+    <div style="position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:86mm 1fr;column-gap:6mm;align-items:end">
+      <figure class="fig-fill"><include src="@dg/p1-anatomy.svg"/></figure>
+      <div class="box" style="background:var(--cream)">
+        <h3>Words to know</h3>
+        <p><b>Radius</b>: centre to edge. <b>Diameter</b>: edge to edge through the centre. <b>Circumference</b>: the whole way round. <b>Arc</b>: part of the way round. <b>Chord</b>: a straight line joining two points on the circle. <b>Sector</b>: a slice, like a piece of pizza. <b>Segment</b>: the part cut off by a chord. <b>Tangent</b>: a line that touches the circle at just one point.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="what-is-pi-2">
+  <div class="live">
+    <div class="grid" style="row-gap:5mm">
+      <div class="c7">
+        <h2>From a 5p coin to the London Eye</h2>
+        <figure class="fig-fill"><include src="@dg/p1-every-circle.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Every circle on one line.</b> Plot circumference against diameter for circles of any size and they all fall on the same straight line. Its slope is π. The scales are logarithmic, so each step is ten times bigger.</p>
+      </div>
+      <div class="c5">
+        <h3 style="margin-top:2mm">Measuring with a tape</h3>
+        <table class="data">
+          <thead><tr><th>Circle</th><th class="num">d (mm)</th><th class="num">C (mm)</th><th class="num">C ÷ d</th></tr></thead>
+          <tbody>
+            <tr><td>5p coin</td><td class="num">18</td><td class="num">57</td><td class="num mono">3.17</td></tr>
+            <tr><td>2p coin</td><td class="num">25.9</td><td class="num">81</td><td class="num mono">3.13</td></tr>
+            <tr><td>CD</td><td class="num">120</td><td class="num">377</td><td class="num mono">3.142</td></tr>
+            <tr><td>Dartboard</td><td class="num">451</td><td class="num">1,417</td><td class="num mono">3.1419</td></tr>
+            <tr><td>Big Ben dial</td><td class="num">7,000</td><td class="num">21,991</td><td class="num mono">3.14157</td></tr>
+            <tr class="hl"><td>London Eye</td><td class="num">120,000</td><td class="num">376,991</td><td class="num mono">3.141592</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.6mm"><b>Bigger circles, better π.</b> Diameters are the official sizes. Circumferences are what a tape measure accurate to 1&nbsp;mm would show. An error of a millimetre spoils a coin's π in the second decimal but barely touches the London Eye's.</p>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl ks3">KS3</span><span class="lvl gcse">GCSE</span></span></div>
+        <h3>Two formulas, one idea <span class="lvl ks3" style="transform:scale(.85)">KS3</span></h3>
+        <p>Since the diameter is twice the radius, \(C = \pi d = 2\pi r\). A bicycle wheel with its tyre is about 0.67&nbsp;m across, so each turn rolls the bike forward \(\pi \times 0.67 \approx 2.10\) metres. To ride 1&nbsp;km, the wheel turns about \(1000 \div 2.10 \approx 475\) times.</p>
+        <h3 style="margin-top:2mm">Why big circles give a better π <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>A tape read to the nearest millimetre can be out by up to 0.5&nbsp;mm. Dividing by the diameter, the error in \(C \div d\) can be up to</p>
+        \[ \frac{0.5\ \text{mm}}{d}. \]
+        <p>For a 5p coin (\(d = 18\) mm) that is about 0.03, enough to spoil the second decimal. For the London Eye (\(d = 120{,}000\) mm) it is about 0.000004.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box try">
+          <div class="box-head">Try it: measure π</div>
+          <ol>
+            <li>Find five round things: tins, mugs, plates, a bin, a bike wheel.</li>
+            <li>Wrap a string round each, mark it, and measure the string: that's C. Measure straight across the middle: that's d.</li>
+            <li>Work out C ÷ d for each. Which object gives the best π, and why?</li>
+            <li>Plot C against d on graph paper and draw the line of best fit. Its gradient is your value of π.</li>
+          </ol>
+        </div>
+        <div class="fact">The London Eye's rim is about <b>377 metres</b> round, yet the wheel turns so slowly, once in about half an hour, that passengers step on and off without it stopping.</div>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:0;right:0;bottom:0">
+      <h3 style="margin-bottom:5mm">π through the ages: some famous values</h3>
+      <div class="timeline">
+        <div class="ev"><div class="yr">3</div><div class="tx">Babylon, China and the Bible: good enough for building.</div></div>
+        <div class="ev"><div class="yr">3⅛</div><div class="tx">A Babylonian-era clay tablet from Susa, 1900–1600 BCE.</div></div>
+        <div class="ev"><div class="yr">3.16</div><div class="tx">The Rhind Papyrus, Egypt, about 1550 BCE.</div></div>
+        <div class="ev"><div class="yr">22⁄7</div><div class="tx">Archimedes' upper limit, about 250 BCE (<a class="ref" href="#archimedes-polygon"></a>).</div></div>
+        <div class="ev"><div class="yr">355⁄113</div><div class="tx">Zu Chongzhi, China, about 480 CE: right to 6 decimals.</div></div>
+      </div>
+    </div>
+  </div>
+</article>

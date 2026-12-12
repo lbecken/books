@@ -256,3 +256,10 @@ table.data tr.hl td { background: var(--tint-2); font-weight: 650; }
 .page.dark .folio .num { color: #fff; }
 .page.dark .ribbon .from { color: #fff; }
 .page.dark .folio .run .p { color: #fff; }
+
+/* Scale an inlined SVG diagram to the width of its container (labels scale with it) */
+.fig-fill svg { width: 100%; height: auto; }
+
+/* Cross-references look like print, not like web links */
+a.ref, a.ref:visited { color: var(--accent-deep); text-decoration: none; font-weight: 600; white-space: nowrap; }
+.page.dark a.ref { color: #fff; }

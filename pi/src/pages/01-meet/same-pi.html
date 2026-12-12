@@ -1,0 +1,101 @@
+<!-- Part 1 · Why every circle has the same pi. Numbers: diagrams/part1.py; history: research 01 §1.2 (Euclid XII.2 is the AREA constant). -->
+<article class="page" id="same-pi" data-spread-start data-toc="One number for every circle">
+  <div class="live">
+    <div class="kicker">Similarity</div>
+    <h1>One number for every circle</h1>
+    <p class="standfirst" style="max-width:160mm">A 5p coin and the London Eye are wildly different sizes, yet they share exactly the same π. The reason is simple and beautiful: <b>every circle is an enlargement of every other circle.</b></p>
+
+    <div class="grid" style="margin-top:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p1-similar.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Zoom in, zoom out.</b> Enlarge a circle by 2, 3 or 4 from its centre and you get another circle. Its hexagon, its diameter and its circumference are all enlarged by the same amount.</p>
+      </div>
+      <div class="c6">
+        <h3>Same shape, different size</h3>
+        <p>Squares, equilateral triangles and circles have something special in common: all of them are the same shape. Any one can be turned into any other of its kind just by enlarging or shrinking it. Mathematicians call such shapes <b>similar</b>.</p>
+        <h3>Everything grows together</h3>
+        <p>When a shape is enlarged by a scale factor, <i>every</i> length in it is multiplied by that factor. Double a circle and its diameter doubles, but so does its circumference. Ten times bigger, and both are ten times longer. Their ratio, circumference ÷ diameter, cannot change. That unchanging ratio is π.</p>
+        <h3>Every shape has its own “π”</h3>
+        <p>Any regular shape has a fixed ratio of perimeter to width. For a square measured across its corners it is about 2.83; for a hexagon it is exactly 3. The more sides, the closer the ratio creeps to π, which is why Archimedes could trap π with polygons (<a class="ref" href="#archimedes-polygon"></a>).</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c7">
+        <h3>Perimeter ÷ distance across the corners</h3>
+        <table class="data">
+          <thead><tr><th>Shape</th><th class="num">Sides</th><th class="num">Ratio</th></tr></thead>
+          <tbody>
+            <tr><td>Equilateral triangle</td><td class="num">3</td><td class="num mono">2.59808</td></tr>
+            <tr><td>Square</td><td class="num">4</td><td class="num mono">2.82843</td></tr>
+            <tr><td>Hexagon</td><td class="num">6</td><td class="num mono">3.00000</td></tr>
+            <tr><td>Octagon</td><td class="num">8</td><td class="num mono">3.06147</td></tr>
+            <tr><td>Dodecagon</td><td class="num">12</td><td class="num mono">3.10583</td></tr>
+            <tr><td>Archimedes' 96-gon</td><td class="num">96</td><td class="num mono">3.14103</td></tr>
+            <tr class="hl"><td>Circle</td><td class="num">∞</td><td class="num mono">3.14159…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="c5">
+        <div class="box myth">
+          <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict half">Half true</span></div>
+          <p><b>“π is the same everywhere in the universe.”</b> The number π is fixed forever by mathematics. But circles drawn on a curved surface, such as a globe, really do have a different ratio of circumference to diameter. See <a class="ref" href="#other-worlds"></a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="same-pi-2">
+  <div class="live">
+    <div class="grid" style="row-gap:6mm">
+      <div class="c12">
+        <h2>Two jobs, one number</h2>
+        <p style="max-width:170mm">π does two different jobs. It links a circle's <b>circumference</b> to its diameter (<i>C</i> = π<i>d</i>), and it links a circle's <b>area</b> to its radius (<i>A</i> = π<i>r</i>²). It is not obvious that the same number should do both. The ancient Greeks proved it in two steps.</p>
+      </div>
+      <div class="c6">
+        <h3>Step 1: Euclid's areas</h3>
+        <p>Around 300 BCE, Euclid of Alexandria proved in his <i>Elements</i> (Book XII, Proposition 2) that the areas of circles are in the same ratio as the squares on their diameters. In modern words: area ÷ (radius²) is the same for every circle. Euclid did not say what that number was, and he said nothing about circumferences.</p>
+      </div>
+      <div class="c6">
+        <h3>Step 2: Archimedes joins them up</h3>
+        <p>About fifty years later, Archimedes proved that a circle has the same area as a triangle whose base is the circumference and whose height is the radius. So <i>A</i> = ½ × <i>C</i> × <i>r</i>. Put in <i>C</i> = π<i>d</i> = 2π<i>r</i> and out comes <i>A</i> = π<i>r</i>². The two constants are the same number (<a class="ref" href="#archimedes-polygon"></a>).</p>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span></span></div>
+        <h3>Scale factors <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>Enlarge any shape by a scale factor \(k\). Lengths are multiplied by \(k\), areas by \(k^2\) and volumes by \(k^3\). For circles this means</p>
+        \[ \frac{C}{d} \;\to\; \frac{kC}{kd} = \frac{C}{d}, \qquad \frac{A}{r^2} \;\to\; \frac{k^2A}{(kr)^2} = \frac{A}{r^2}. \]
+        <p>So both ratios are constants. Neither calculation says what the constants are.</p>
+        <h3 style="margin-top:2mm">Why they are equal <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>Grow a circle from radius \(r\) to \(r + \delta r\). The extra area is a thin ring of length about \(C\) and width \(\delta r\), so \(\delta A \approx C\,\delta r\), which gives \(\dfrac{dA}{dr} = C = 2\pi r\). Integrating, \(A = \pi r^2\): the same π.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box try">
+          <div class="box-head">Try it: the rope round the world</div>
+          <p>A rope is tied tightly round the Earth's equator, 40,075&nbsp;km long. Add just <b>1 metre</b> to it and prop it up evenly all the way round. Could a cat crawl under it?</p>
+          <p style="margin:0">Answer: yes! The gap is 1 ÷ 2π metres, about <b>16&nbsp;cm</b>. Surprisingly, the gap is the same for a rope round a football, because the extra radius depends only on the extra length.</p>
+        </div>
+        <div class="stat"><div class="num">15.9&nbsp;cm</div><div class="txt">How far a rope round the Earth rises if you make it just one metre longer.</div></div>
+      </div>
+    </div>
+
+    <div class="grid" style="position:absolute;left:0;right:0;bottom:0;align-items:end">
+      <div class="c7">
+        <div class="who" style="grid-template-columns:24mm 1fr">
+          <div class="portrait" style="width:24mm;height:24mm"><img src="@img/euclid-ribera.jpg" alt="Painting of Euclid" style="object-position:50% 18%"></div>
+          <div>
+            <div class="name">Euclid of Alexandria</div>
+            <div class="dates">Lived c. 300 BCE · Alexandria, Egypt</div>
+            <div>Almost nothing is known about his life. His <i>Elements</i>, thirteen books of geometry and number built up step by step from a few simple rules, was used to teach mathematics for more than two thousand years.</div>
+          </div>
+        </div>
+        <p class="cap" style="margin-top:2mm"><b>An imagined face.</b> Jusepe de Ribera painted this Euclid around 1630–35; no real portrait survives. The book on the right is a page from Oliver Byrne's 1847 edition, which replaced the letters in Euclid's diagrams with colours.</p>
+      </div>
+      <div class="c5">
+        <figure class="photo" style="height:70mm"><img src="@img/byrne-pythagoras.jpg" alt="Page of Byrne's coloured Euclid" style="object-position:50% 30%"></figure>
+      </div>
+    </div>
+  </div>
+</article>

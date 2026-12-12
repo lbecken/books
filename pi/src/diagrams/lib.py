@@ -119,3 +119,65 @@ class SVG:
         p = OUT / name
         p.write_text(self.svg())
         return p
+
+
+# ---------------------------------------------------------------- charts
+class Chart:
+    """A simple line/scatter/bar chart in a box of w x h mm, drawn into an SVG.
+
+    xs/ys map data to mm. Axis labels use the book's sans font. Log scales are supported.
+    """
+
+    def __init__(self, s: SVG, x0, y0, w, h, xlim, ylim, xlog=False, ylog=False):
+        self.s, self.x0, self.y0, self.w, self.h = s, x0, y0, w, h
+        self.xlim, self.ylim, self.xlog, self.ylog = xlim, ylim, xlog, ylog
+
+    def _t(self, v, lim, log):
+        if log:
+            return (math.log10(v) - math.log10(lim[0])) / (math.log10(lim[1]) - math.log10(lim[0]))
+        return (v - lim[0]) / (lim[1] - lim[0])
+
+    def X(self, v):
+        return self.x0 + self._t(v, self.xlim, self.xlog) * self.w
+
+    def Y(self, v):
+        return self.y0 + self.h - self._t(v, self.ylim, self.ylog) * self.h
+
+    def grid(self, yticks=(), xticks=(), yfmt=str, xfmt=str, size=6):
+        for v in yticks:
+            self.s.line(self.x0, self.Y(v), self.x0 + self.w, self.Y(v), stroke=RULE, sw=0.18)
+            self.s.text(self.x0 - 1.4, self.Y(v) + 0.9, yfmt(v), size=size, anchor="end", fill=INK2, family="tight")
+        for v in xticks:
+            self.s.line(self.X(v), self.y0 + self.h, self.X(v), self.y0 + self.h + 1, stroke=INK, sw=0.25)
+            self.s.text(self.X(v), self.y0 + self.h + 3.6, xfmt(v), size=size, anchor="middle", fill=INK2, family="tight")
+        self.s.line(self.x0, self.y0 + self.h, self.x0 + self.w, self.y0 + self.h, stroke=INK, sw=0.3)
+        return self
+
+    def labels(self, xlabel="", ylabel="", size=6):
+        if xlabel:
+            self.s.text(self.x0 + self.w / 2, self.y0 + self.h + 7.4, xlabel, size=size, anchor="middle", fill=INK2)
+        if ylabel:
+            self.s.text(self.x0, self.y0 - 2.2, ylabel, size=size, fill=INK2, weight=600)
+        return self
+
+    def line(self, xs, ys, stroke=ACCENT, sw=0.7, **kw):
+        self.s.poly([(self.X(x), self.Y(y)) for x, y in zip(xs, ys)], closed=False, stroke=stroke, sw=sw, **kw)
+        return self
+
+    def dots(self, xs, ys, r=0.8, fill=ACCENT):
+        for x, y in zip(xs, ys):
+            self.s.dot(self.X(x), self.Y(y), r, fill=fill)
+        return self
+
+    def bars(self, xs, ys, width, fill=ACCENT, base=None):
+        b = self.ylim[0] if base is None else base
+        for x, y in zip(xs, ys):
+            x0 = self.X(x) - width / 2
+            self.s.rect(x0, min(self.Y(y), self.Y(b)), width, abs(self.Y(b) - self.Y(y)), fill=fill)
+        return self
+
+    def hline(self, v, stroke=INK, sw=0.4, dash=None, label=None, size=6):
+        self.s.line(self.x0, self.Y(v), self.x0 + self.w, self.Y(v), stroke=stroke, sw=sw, stroke_dasharray=dash)
+        if label:
+            self.s.text(self.x0 + self.w, self.Y(v) - 1.2, label, size=size, anchor="end", fill=stroke, weight=650)
+        return self

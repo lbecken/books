@@ -19,7 +19,13 @@
       "num": 1,
       "id": "meet",
       "title": "Meet π",
-      "files": []
+      "files": [
+        "01-meet/opener.html",
+        "01-meet/what-is-pi.html",
+        "01-meet/same-pi.html",
+        "01-meet/circle-area.html",
+        "01-meet/never-ends.html"
+      ]
     },
     {
       "num": 2,
