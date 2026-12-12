@@ -1,0 +1,107 @@
+<!-- Part 5.2 · Hermite and Lindemann. Facts: research 01 §9.21–9.22; maths 03 §G10. Liouville 1844/1851, Cantor 1874,
+     Wantzel 1837, Gelfond 1934 are standard results. -->
+<article class="page" id="lindemann" data-spread-start data-toc="The end of the quest">
+  <div class="live">
+    <div class="grid" style="column-gap:6mm">
+      <div class="c4">
+        <figure class="photo" style="height:84mm;background:#fff"><img src="@img/hermite-portrait.jpg" alt="Charles Hermite" style="object-position:50% 20%"></figure>
+        <p class="cap" style="margin-top:1.6mm"><b>Charles Hermite</b> (1822–1901), photographed by Eugène Pirou. He proved <i>e</i> transcendental in 1873. Wikimedia Commons, public domain.</p>
+      </div>
+      <div class="c8">
+        <div class="kicker">Paris and Freiburg · 1873 – 1882</div>
+        <h1>The end of the quest</h1>
+        <p class="standfirst">In 1882 the German mathematician Ferdinand von Lindemann proved that π is not just irrational but <b>transcendental</b>. <b>With that single result, the circle could never be squared, and a problem older than Euclid was closed for ever.</b></p>
+        <h3 style="margin-top:4mm">What the rules can make</h3>
+        <p>Every ruler-and-compasses construction builds new lengths from old ones by adding, subtracting, multiplying, dividing and taking square roots, and nothing else. So a length can be constructed only if it is a root of an equation with whole-number coefficients, built up in steps of square roots. Mathematicians call such numbers <b>constructible</b>.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c7">
+        <figure class="fig-fill"><include src="@dg/p5-number-world.svg"/></figure>
+        <p class="cap" style="margin-top:1.4mm"><b>Where π lives.</b> Every constructible number is algebraic, a root of an equation like <i>x</i>² − 2 = 0 or <i>x</i>³ − 2 = 0. π lies outside them all.</p>
+      </div>
+      <div class="c5">
+        <h3>Algebraic or transcendental?</h3>
+        <p>A number is <b>algebraic</b> if it solves some equation made of whole numbers and powers of <i>x</i>: √2 solves <i>x</i>² = 2. A number that solves no such equation, however long, is <b>transcendental</b>. In 1844 Joseph Liouville proved that such numbers exist at all, but nobody knew whether π was one of them.</p>
+      </div>
+    </div>
+
+    <div class="cols2" style="margin-top:5mm">
+      <h3>Hermite's near miss</h3>
+      <p>In 1873 the French mathematician Charles Hermite proved that <i>e</i>, the base of natural logarithms, is transcendental. Lindemann studied his methods and discussed them with him in Paris. As one historian put it, Hermite "did most of the hard work but missed the final step" for π.</p>
+      <h3>Lindemann's proof</h3>
+      <p>Lindemann, then a young professor at Freiburg, presented his proof to the Berlin Academy in June 1882 and published it as "Ueber die Zahl π" ("On the number π"). It combined Hermite's ideas with Euler's equation <i>e</i><sup><i>i</i>π</sup> = −1. One of his later students at Königsberg was David Hilbert.</p>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="lindemann-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>Why constructions only give square roots <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>A line has an equation \(ax + by = c\) and a circle has \((x - p)^2 + (y - q)^2 = r^2\). Finding where two of them cross means solving a <b>quadratic</b>, whose solution needs at most one square root. So each step can only add square roots to the numbers you already have.</p>
+        <h3 style="margin-top:2mm">Why π is not algebraic <span class="lvl uni" style="transform:scale(.85)">Beyond</span></h3>
+        <p>The <b>Lindemann–Weierstrass theorem</b> says: if \(\alpha \neq 0\) is algebraic, then \(e^{\alpha}\) is transcendental. Suppose π were algebraic. Then so would be \(i\pi\), and \(e^{i\pi}\) would be transcendental. But \(e^{i\pi} = -1\), a whole number. So π is transcendental, \(\sqrt{\pi}\) is not constructible, and the circle cannot be squared.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="who" style="grid-template-columns:24mm 1fr">
+          <div class="portrait" style="width:24mm;height:24mm"><img src="@img/lindemann-portrait.jpg" alt="" style="object-position:50% 25%"></div>
+          <div><div class="name">Ferdinand von Lindemann</div><div class="dates">1852–1939 · Germany</div></div>
+          <div style="grid-column:1 / -1;margin-top:1.6mm">Professor at Freiburg, Königsberg and Munich. His proof made him famous at 30. Photographer unknown; Wikimedia Commons, public domain.</div>
+        </div>
+        <div class="fact">At least one of π + <i>e</i> and π × <i>e</i> must be transcendental, yet nobody knows which. Nobody has even proved that π + <i>e</i> is irrational.</div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p5-theodorus.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Square roots are easy.</b> Stack right-angled triangles, each with a side of 1, and the long sides become √2, √3, 2, √5, … Every square root can be drawn this way. π cannot be reached by any such steps.</p>
+      </div>
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">Transcendental or not?</h3>
+        <table class="data">
+          <thead><tr><th>Number</th><th>Transcendental?</th><th class="num">Proved</th></tr></thead>
+          <tbody>
+            <tr><td><i>e</i></td><td>yes</td><td class="num">1873</td></tr>
+            <tr class="hl"><td>π</td><td>yes</td><td class="num">1882</td></tr>
+            <tr><td><i>e</i><sup>π</sup></td><td>yes</td><td class="num">1934</td></tr>
+            <tr><td>2<sup>√2</sup></td><td>yes</td><td class="num">1934</td></tr>
+            <tr><td>π + <i>e</i></td><td><i>nobody knows</i></td><td class="num">–</td></tr>
+            <tr><td>π<sup><i>e</i></sup></td><td><i>nobody knows</i></td><td class="num">–</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.4mm">The 1934 results are due to Aleksandr Gelfond and Theodor Schneider, working separately.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">Three famous problems, three impossibility proofs</h3>
+      <table class="data">
+        <thead><tr><th>Problem, with ruler and compasses only</th><th>What you would need to construct</th><th>Proved impossible</th></tr></thead>
+        <tbody>
+          <tr><td>Double the cube: a cube with twice the volume</td><td>∛2, which needs a cube root</td><td>Pierre Wantzel, 1837</td></tr>
+          <tr><td>Trisect any angle into three equal parts</td><td>solutions of a cubic equation</td><td>Pierre Wantzel, 1837</td></tr>
+          <tr class="hl"><td>Square the circle</td><td>√π, which is transcendental</td><td>Ferdinand von Lindemann, 1882</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">The three classical problems of Greek geometry (Part 2). All three can be solved with other tools, such as a marked ruler or special curves, but never with ruler and compasses alone.</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6 box" style="background:var(--cream)">
+        <h3>Almost every number is transcendental</h3>
+        <p class="small" style="margin:0">In 1874 Georg Cantor showed that the algebraic numbers can be listed one by one, like the whole numbers, but the points of the number line cannot. So in a precise sense almost every number is transcendental. Yet proving it for any particular number, like π, is extremely hard.</p>
+      </div>
+      <div class="c6 box" style="background:var(--cream)">
+        <h3>Liouville's strange number</h3>
+        <p class="small">The first number shown to be transcendental (1851) has a 1 in decimal places 1, 2, 6, 24, 120, …, the factorials, and 0 everywhere else:</p>
+        <p class="mono" style="font-size:8.6pt;margin:0;letter-spacing:.02em">0.110001000000000000000001000…</p>
+      </div>
+    </div>
+
+  </div>
+</article>

@@ -1,0 +1,94 @@
+<!-- Part 5.5 · Ramanujan. Biography: MacTutor (checked Dec 2026). π: research 01 §11, maths 03 §A12, §G11 (construction verified
+     by coordinates); partial sums and decimals per term computed (digit-by-digit agreement, no rounding). -->
+<article class="page" id="ramanujan" data-spread-start data-toc="Ramanujan">
+  <div class="live">
+    <div class="grid" style="column-gap:6mm">
+      <div class="c4">
+        <figure class="photo" style="height:74mm"><img src="@img/ramanujan-portrait.jpg" alt="Srinivasa Ramanujan" style="object-position:50% 20%"></figure>
+        <p class="cap" style="margin-top:1.6mm"><b>Srinivasa Ramanujan</b> (1887–1920). Oberwolfach Photo Collection, Wikimedia Commons, public domain.</p>
+      </div>
+      <div class="c8">
+        <div class="kicker">Kumbakonam, Madras and Cambridge · 1887 – 1920</div>
+        <h1>Ramanujan</h1>
+        <p class="standfirst">In January 1913 a Cambridge professor opened a letter from an unknown clerk in Madras. <b>It was crammed with formulas, some known, some wrong, and some so astonishing that they could only have come from a genius. Among them were new ways to calculate π that are still used today.</b></p>
+        <h3 style="margin-top:4mm">A clerk with a notebook</h3>
+        <p>Srinivasa Ramanujan was born in Erode, in southern India, on 22 December 1887, and grew up in the temple town of Kumbakonam. At school he found G. S. Carr's <i>Synopsis of Elementary Results in Pure Mathematics</i>, a dry list of thousands of formulas, and taught himself from it. He failed to finish university and in 1912 became a clerk at the Madras Port Trust, filling notebooks with his discoveries in his spare time.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c7">
+        <figure class="photo" style="height:66mm;background:#fff"><img src="@img/ramanujan-cambridge.jpg" alt="Ramanujan with colleagues in Cambridge" style="object-fit:contain"></figure>
+        <p class="cap" style="margin-top:1.4mm"><b>Ramanujan in Cambridge</b> (centre), with G. H. Hardy (far right) and colleagues, about 1914–19. Wikimedia Commons, public domain.</p>
+      </div>
+      <div class="c5">
+        <h3>The letter to Hardy</h3>
+        <p>Ramanujan wrote to G. H. Hardy of Trinity College, Cambridge, enclosing a long list of results without proofs. Hardy and his colleague J. E. Littlewood studied it and soon decided that the writer was a genius. Of some formulas Hardy later wrote that they "must be true, because, if they were not true, no one would have had the imagination to invent them".</p>
+      </div>
+    </div>
+
+    <div class="cols2" style="margin-top:5mm">
+      <h3>Cambridge</h3>
+      <p>Ramanujan sailed for England in March 1914 and arrived at Trinity in April. With Hardy he wrote a series of remarkable papers. In 1918 he was elected a Fellow of the Royal Society and a Fellow of Trinity College, the first Indian to be elected a Fellow of Trinity.</p>
+      <h3>A short life</h3>
+      <p>The cold, wartime food shortages and the difficulty of keeping to his strict vegetarian diet wore down his health. He sailed home in 1919 and died in Kumbakonam on 26 April 1920, aged 32. His notebooks are still being studied today.</p>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="ramanujan-2">
+  <div class="live">
+    <h2>Eight digits a term</h2>
+    <div style="font-size:13.5pt;margin:4mm 0 2mm">\[ \frac{1}{\pi} = \frac{2\sqrt2}{9801}\sum_{k=0}^{\infty} \frac{(4k)!\,(1103 + 26390k)}{(k!)^4\,396^{4k}} \]</div>
+    <p class="cap" style="text-align:center">One of 17 series for 1/π in Ramanujan's 1914 paper "Modular equations and approximations to π". The first term alone gives π = 3.14159273…</p>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p5-digits-race.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Correct decimals after 1 to 4 terms.</b> Machin's formula adds about one and a half decimals a term, Ramanujan's about eight, and the Chudnovsky brothers' 1988 series, built on Ramanujan's ideas, about fourteen (Part 6).</p>
+      </div>
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">Ramanujan's series, term by term</h3>
+        <table class="data">
+          <thead><tr><th>Terms</th><th class="num">Value of π</th><th class="num">Correct</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="num mono"><b>3.141592</b>73001</td><td class="num">6</td></tr>
+            <tr><td>2</td><td class="num mono"><b>3.141592653589793</b>878</td><td class="num">15</td></tr>
+            <tr><td>3</td><td class="num mono">…</td><td class="num">23</td></tr>
+            <tr><td>4</td><td class="num mono">…</td><td class="num">31</td></tr>
+          </tbody>
+        </table>
+        <div class="box" style="background:var(--cream);margin-top:4mm">
+          <h3>Unproved, but used</h3>
+          <p class="small" style="margin:0">In 1985 Bill Gosper used this series to compute 17,526,200 digits of π, a world record. At the time nobody had proved the series was exactly right; the digits agreed with earlier records, which was strong evidence. Jonathan and Peter Borwein published the first complete proofs in 1987.</p>
+        </div>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>Why eight digits a term? <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>Divide term \(k + 1\) by term \(k\). For large \(k\) the factorials give about \(\frac{(4k)^4}{k^4} = 256\), and the powers give \(\frac{1}{396^4}\). So each term is about \(\frac{256}{396^4} \approx \frac{1}{96\,000\,000}\) of the one before, \(10^{-7.98}\): almost 8 more decimals each time.</p>
+        <h3 style="margin-top:2mm">Where do 9801 and 396 come from? <span class="lvl uni" style="transform:scale(.85)">Beyond</span></h3>
+        <p style="margin:0">From <b>modular equations</b>, a theory of special functions with deep symmetries. The numbers are tied to a near-miss: \(e^{\pi\sqrt{58}} = 24\,591\,257\,751.99999982\ldots\), which is almost exactly \(396^4 - 104\). Note \(9801 = 99^2\) and \(396 = 4 \times 99\).</p>
+      </div>
+      <div class="c5 stack">
+        <div class="fact">Hardy once visited Ramanujan, ill in Putney, in taxi-cab number 1729, and remarked that it seemed a dull number. "No," Ramanujan replied, "it is a very interesting number": the smallest that is the sum of two cubes in two ways, 1³ + 12³ = 9³ + 10³.</div>
+        <div class="box" style="background:var(--cream)">
+          <h3>Another near miss</h3>
+          <p class="small" style="margin:0">Ramanujan also noticed that \(\left(9^2 + \frac{19^2}{22}\right)^{1/4}\) = 3.14159265258…, which is π to eight decimals.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p5-ramanujan-1913.svg"/></figure>
+      </div>
+      <div class="c6">
+        <h3>Squaring the circle, almost</h3>
+        <p>In 1913 Ramanujan published a ruler-and-compasses construction in which a length RD satisfies RD² = 355⁄113 × r². A square on RD then has almost exactly the area of the circle, because 355⁄113 is Zu Chongzhi's superb fraction for π (Part 3).</p>
+        <p>He noted that for a circle with an area of 140,000 square miles, the side of the square would be too long by only about an inch. Lindemann had proved that perfection is impossible; Ramanujan showed how close you can get.</p>
+      </div>
+    </div>
+  </div>
+</article>

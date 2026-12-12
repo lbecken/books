@@ -1,444 +1,532 @@
 [
-  {
-    "id": "archimedes-fetti",
-    "commons": "Domenico-Fetti Archimedes 1620.jpg",
-    "credit": "Domenico Fetti, Archimedes (Portrait of a Scholar), c. 1620. Gemäldegalerie Alte Meister, Dresden",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg",
-    "orig": [
-      1364,
-      1818
-    ],
-    "keep": true,
-    "note": "original file (1364 px), downloaded before Wikimedia began refusing originals"
-  },
-  {
-    "id": "euclid-ribera",
-    "commons": "Jusepe de Ribera - Euclid - 2001.26 - J. Paul Getty Museum.jpg",
-    "credit": "Jusepe de Ribera, Euclid, c. 1630–35. J. Paul Getty Museum, Los Angeles (Open Content)",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Jusepe_de_Ribera_-_Euclid_-_2001.26_-_J._Paul_Getty_Museum.jpg",
-    "orig": [
-      3174,
-      4306
-    ]
-  },
-  {
-    "id": "byrne-pythagoras",
-    "commons": "Byrne 1847 Satz des Pythagoras Hochformat.jpg",
-    "credit": "Oliver Byrne, The First Six Books of the Elements of Euclid (London, 1847), Proposition I.47",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Byrne_1847_Satz_des_Pythagoras_Hochformat.jpg",
-    "orig": [
-      2526,
-      5272
-    ]
-  },
-  {
-    "id": "rhind-section",
-    "commons": "Egyptian A'h-mosè or Rhind Papyrus (1065x1330).png",
-    "credit": "Rhind Mathematical Papyrus, British Museum",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_A'h-mosè_or_Rhind_Papyrus_(1065x1330).png",
-    "orig": [
-      1065,
-      1330
-    ]
-  },
-  {
-    "id": "rhind-detail",
-    "commons": "Rhind Mathematical Papyrus.jpg",
-    "credit": "Rhind Mathematical Papyrus (detail), British Museum EA 10057",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Rhind_Mathematical_Papyrus.jpg",
-    "orig": [
-      750,
-      449
-    ]
-  },
-  {
-    "id": "moscow-papyrus",
-    "commons": "Papyrus moscow 4676-problem 14 part 1.jpg",
-    "credit": "Moscow Mathematical Papyrus, Problem 14. Pushkin State Museum of Fine Arts, Moscow",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Papyrus_moscow_4676-problem_14_part_1.jpg",
-    "orig": [
-      1024,
-      842
-    ]
-  },
-  {
-    "id": "ybc7289",
-    "commons": "YBC-7289-OBV-REV.jpg",
-    "credit": "YBC 7289, Yale Babylonian Collection. Photo: A. Urcia, Yale Peabody Museum of Natural History",
-    "license": "CC0 1.0",
-    "source": "https://commons.wikimedia.org/wiki/File:YBC-7289-OBV-REV.jpg",
-    "orig": [
-      1920,
-      2665
-    ]
-  },
-  {
-    "id": "palimpsest-pseudo",
-    "commons": "001v pseudocolor (9737597558).jpg",
-    "credit": "Archimedes Palimpsest, fol. 1v, pseudocolour image. © The Owner of the Archimedes Palimpsest",
-    "license": "CC BY 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:001v_pseudocolor_(9737597558).jpg",
-    "orig": [
-      5116,
-      3844
-    ]
-  },
-  {
-    "id": "archimedes-ribera",
-    "commons": "José de Ribera - Arquímedes.jpg",
-    "credit": "Jusepe de Ribera, Archimedes, 1630. Museo del Prado, Madrid",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:José_de_Ribera_-_Arquímedes.jpg",
-    "orig": [
-      2301,
-      2952
-    ]
-  },
-  {
-    "id": "archimedes-mosaic",
-    "commons": "Archimedes before his death with the Roman soldier, Roman mosaic.jpg",
-    "credit": "Death of Archimedes, mosaic (18th century, formerly thought Roman). Liebieghaus, Frankfurt",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Archimedes_before_his_death_with_the_Roman_soldier,_Roman_mosaic.jpg",
-    "orig": [
-      1570,
-      1200
-    ]
-  },
-  {
-    "id": "cicero-tomb-west",
-    "commons": "Cicero Discovering the Tomb of Archimedes by Benjamin West.jpeg",
-    "credit": "Benjamin West, Cicero Discovering the Tomb of Archimedes, 1804. Yale University Art Gallery",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Cicero_Discovering_the_Tomb_of_Archimedes_by_Benjamin_West.jpeg",
-    "orig": [
-      5937,
-      4081
-    ]
-  },
-  {
-    "id": "archimedes-1615",
-    "commons": "Archimedous Panta Sozomena.tif",
-    "credit": "Archimedes, Opera quae extant (Paris, 1615), title page. BEIC",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Archimedous_Panta_Sozomena.tif",
-    "orig": [
-      4442,
-      6814
-    ]
-  },
-  {
-    "id": "pantheon-dome",
-    "commons": "Dome of Pantheon (Rome) - interior.jpg",
-    "credit": "Dome and oculus of the Pantheon, Rome. Photo: Livioandronico2013",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Dome_of_Pantheon_(Rome)_-_interior.jpg",
-    "orig": [
-      6016,
-      4000
-    ]
-  },
-  {
-    "id": "stonehenge",
-    "commons": "Stonehenge2007 07 30.jpg",
-    "credit": "Stonehenge, Wiltshire. Photo: garethwiscombe",
-    "license": "CC BY-SA 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg",
-    "orig": [
-      2816,
-      2112
-    ]
-  },
-  {
-    "id": "ulughbeg-observatory",
-    "commons": "Ulugh Beg Observatory inside.jpg",
-    "orig": [
-      3456,
-      5184
-    ],
-    "credit": "Remains of the meridian sextant, Ulugh Beg Observatory, Samarkand. Photo: Benjamin Goetzinger, CC BY-SA 4.0",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Ulugh_Beg_Observatory_inside.jpg"
-  },
-  {
-    "id": "zu-chongzhi-statue",
-    "commons": "昆山亭林公园祖冲之像.jpg",
-    "orig": [
-      2000,
-      1125
-    ],
-    "credit": "Statue of Zu Chongzhi, Tinglin Park, Kunshan. Photo: Gisling, CC BY-SA 3.0",
-    "license": "CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:%E6%98%86%E5%B1%B1%E4%BA%AD%E6%9E%97%E5%85%AC%E5%9B%AD%E7%A5%96%E5%86%B2%E4%B9%8B%E5%83%8F.jpg"
-  },
-  {
-    "id": "aryabhata-statue",
-    "commons": "2064 aryabhata-crp.jpg",
-    "orig": [
-      951,
-      1361
-    ],
-    "credit": "Statue of Aryabhata, IUCAA, Pune. Wikimedia Commons, public domain",
-    "license": "Public domain (released by uploader Mukerjee); Indian FoP",
-    "source": "https://commons.wikimedia.org/wiki/File:2064_aryabhata-crp.jpg"
-  },
-  {
-    "id": "aryabhata-garden",
-    "commons": "Garden of IUCAA with statues.jpg",
-    "orig": [
-      4000,
-      3000
-    ],
-    "credit": "Garden of IUCAA, Pune, with statues of Aryabhata and Galileo. Photo: DesiBoy101, CC BY 4.0",
-    "license": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Garden_of_IUCAA_with_statues.jpg"
-  },
-  {
-    "id": "al-kashi-manuscript",
-    "commons": "Jamshid bin Mas'ud bin Mahmud al-Tabib al-Kashi, known as Ghiyath (d. 1429); Miftah al-Hisab signed ibn Muhammad Mu'min Taj al-Din al-Shirazi, Iran, dated 31 May 1656.jpg",
-    "orig": [
-      3200,
-      2481
-    ],
-    "credit": "Al-Kashi, Miftah al-Hisab (The Key to Arithmetic), manuscript copy dated 1656. Wikimedia Commons, public domain",
-    "license": "Public domain (PD-Art, PD-old-100; Commons notes a US tag is missing)",
-    "source": "https://commons.wikimedia.org/wiki/File:Jamshid_bin_Mas'ud_bin_Mahmud_al-Tabib_al-Kashi,_known_as_Ghiyath_(d._1429);_Miftah_al-Hisab_signed_ibn_Muhammad_Mu'min_Taj_al-Din_al-Shirazi,_Iran,_dated_31_May_1656.jpg"
-  },
-  {
-    "id": "registan-tiles",
-    "commons": "Registon majmuasi 07.jpg",
-    "orig": [
-      6000,
-      4000
-    ],
-    "credit": "Star-shaped girih inscription, Ulugh Beg Madrasa, Registan, Samarkand. Photo: Iaa2023, CC BY-SA 4.0",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Registon_majmuasi_07.jpg"
-  },
-  {
-    "id": "viete-portrait",
-    "commons": "Charles Meryon after Jean Rabel, François Viète, 1861, NGA 9116.jpg",
-    "orig": [
-      2258,
-      4000
-    ],
-    "credit": "Charles Meryon after Jean Rabel, François Viète, etching, 1861. National Gallery of Art, Washington, CC0",
-    "license": "CC0 1.0 (National Gallery of Art, Washington)",
-    "source": "https://commons.wikimedia.org/wiki/File:Charles_Meryon_after_Jean_Rabel,_Fran%C3%A7ois_Vi%C3%A8te,_1861,_NGA_9116.jpg"
-  },
-  {
-    "id": "ceulen-titlepage",
-    "commons": "Titelblad Ludolf van Ceulen, Vanden circkel (Delft 1596), met portret van Ludolf van Ceulen op 56-jarige leeftijd, RP-P-1906-876.jpg",
-    "orig": [
-      3820,
-      6264
-    ],
-    "credit": "Jacob de Gheyn II, title page of Ludolph van Ceulen, Vanden circkel (Delft 1596). Rijksmuseum, Amsterdam, CC0",
-    "license": "CC0 1.0 (Rijksmuseum)",
-    "source": "https://commons.wikimedia.org/wiki/File:Titelblad_Ludolf_van_Ceulen,_Vanden_circkel_(Delft_1596),_met_portret_van_Ludolf_van_Ceulen_op_56-jarige_leeftijd,_RP-P-1906-876.jpg"
-  },
-  {
-    "id": "ceulen-stone",
-    "commons": "Monument voor PI.jpg",
-    "orig": [
-      715,
-      1216
-    ],
-    "credit": "Replica of Ludolph van Ceulen's tombstone with π to 35 decimals, Pieterskerk, Leiden. Photo: A.L. Boon, CC BY-SA 3.0",
-    "license": "CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Monument_voor_PI.jpg"
-  },
-  {
-    "id": "pieterskerk",
-    "commons": "25446 Pieterskerk.jpg",
-    "orig": [
-      5082,
-      3695
-    ],
-    "credit": "Pieterskerk, Leiden, west front. Photo: Johan Bakker, CC BY-SA 3.0 NL",
-    "license": "CC BY-SA 3.0 NL",
-    "source": "https://commons.wikimedia.org/wiki/File:25446_Pieterskerk.jpg"
-  },
-  {
-    "id": "snell-portrait",
-    "commons": "Portret van Willebrordus Snellius, RP-P-OB-15.346.jpg",
-    "orig": [
-      4030,
-      6004
-    ],
-    "credit": "Portrait of Willebrord Snellius, engraving, 1625 (from Meursius, Athenae Batavae). Rijksmuseum, Amsterdam, CC0",
-    "license": "CC0 1.0 (Rijksmuseum)",
-    "source": "https://commons.wikimedia.org/wiki/File:Portret_van_Willebrordus_Snellius,_RP-P-OB-15.346.jpg"
-  },
-  {
-    "id": "huygens-portrait",
-    "commons": "Caspar Netscher - Christiaan Huygens, the astronomer, 1671.jpg",
-    "orig": [
-      1682,
-      2204
-    ],
-    "credit": "Caspar Netscher, Christiaan Huygens, 1671. Haags Historisch Museum / Kunstmuseum Den Haag. Wikimedia Commons, public domain",
-    "license": "Public domain (PD-Art, PD-old-100)",
-    "source": "https://commons.wikimedia.org/wiki/File:Caspar_Netscher_-_Christiaan_Huygens,_the_astronomer,_1671.jpg"
-  },
-  {
-    "id": "snell-cyclometricus",
-    "commons": "Snell - Cyclometricus, 1621 - 183410.jpg",
-    "orig": [
-      1768,
-      2351
-    ],
-    "credit": "Willebrord Snellius, Cyclometricus (Leiden 1621), title page. BEIC, Wikimedia Commons, public domain",
-    "license": "Public domain (PD-old-100; PD-1923 US)",
-    "source": "https://commons.wikimedia.org/wiki/File:Snell_-_Cyclometricus,_1621_-_183410.jpg"
-  },
-  {
-    "id": "aryabhata-relief",
-    "commons": "Bas-relief of Aryabhatta.jpg",
-    "orig": [
-      4208,
-      3120
-    ],
-    "credit": "Bas-relief of Aryabhata, Shaheedi Park, Delhi. Wikimedia Commons, CC0",
-    "license": "CC0 1.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Bas-relief_of_Aryabhatta.jpg"
-  },
-  {
-    "id": "wallis-engraving",
-    "commons": "Portrait of John Wallis by D. Loggan; 1678 Wellcome M0011983.jpg",
-    "orig": [
-      2877,
-      3782
-    ],
-    "credit": "David Loggan, John Wallis, engraving, 1678. Wellcome Collection, CC BY 4.0",
-    "license": "CC BY 4.0 (Wellcome Collection)",
-    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_John_Wallis_by_D._Loggan;_1678_Wellcome_M0011983.jpg"
-  },
-  {
-    "id": "gregory-portrait",
-    "commons": "James Gregory. Stipple engraving by E. Harding after Count H Wellcome V0002397.jpg",
-    "orig": [
-      2212,
-      3371
-    ],
-    "credit": "Edward Harding after the Earl of Buchan, James Gregory, stipple engraving. Wellcome Collection, CC BY 4.0",
-    "license": "CC BY 4.0 (Wellcome Collection)",
-    "source": "https://commons.wikimedia.org/wiki/File:James_Gregory._Stipple_engraving_by_E._Harding_after_Count_H_Wellcome_V0002397.jpg"
-  },
-  {
-    "id": "leibniz-portrait",
-    "commons": "Gottfried Wilhelm Leibniz, Bernhard Christoph Francke.jpg",
-    "orig": [
-      4486,
-      5538
-    ],
-    "credit": "Christoph Bernhard Francke, Gottfried Wilhelm Leibniz, c. 1695. Herzog Anton Ulrich-Museum, Braunschweig. Wikimedia Commons, public domain",
-    "license": "Public domain (PD-old-100; PD Mark; Commons notes a US tag is missing)",
-    "source": "https://commons.wikimedia.org/wiki/File:Gottfried_Wilhelm_Leibniz,_Bernhard_Christoph_Francke.jpg"
-  },
-  {
-    "id": "newton-portrait",
-    "commons": "Portrait of Sir Isaac Newton, 1689.jpg",
-    "orig": [
-      2218,
-      2671
-    ],
-    "credit": "Sir Godfrey Kneller, Isaac Newton, 1689. Wikimedia Commons, public domain",
-    "license": "Public domain (PD-Art; PD-1923 US)",
-    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689.jpg"
-  },
-  {
-    "id": "jones-portrait",
-    "commons": "William Jones by William Hogarth.jpg",
-    "orig": [
-      2400,
-      3039
-    ],
-    "credit": "William Hogarth, William Jones, c. 1740. National Portrait Gallery, London (NPG 5734). Wikimedia Commons, public domain",
-    "license": "Public domain (PD-Art, PD-old-100). FLAG: third-party copyright claim (NPG)",
-    "source": "https://commons.wikimedia.org/wiki/File:William_Jones_by_William_Hogarth.jpg"
-  },
-  {
-    "id": "synopsis-pi",
-    "commons": "Synopsis Palmariorum Matheseos pi.jpg",
-    "orig": [
-      767,
-      443
-    ],
-    "credit": "William Jones, Synopsis Palmariorum Matheseos (London 1706), p. 263: the first use of π for the circle ratio. Wikimedia Commons, public domain",
-    "license": "Public domain (PD Mark; PD-1923 US)",
-    "source": "https://commons.wikimedia.org/wiki/File:Synopsis_Palmariorum_Matheseos_pi.jpg"
-  },
-  {
-    "id": "euler-portrait",
-    "commons": "Leonhard Euler.jpg",
-    "orig": [
-      4672,
-      6040
-    ],
-    "credit": "Jakob Emanuel Handmann, Leonhard Euler, pastel, 1753. Kunstmuseum Basel. Wikimedia Commons, public domain",
-    "license": "Public domain (PD-Art, PD-old-100; PD-1923 US)",
-    "source": "https://commons.wikimedia.org/wiki/File:Leonhard_Euler.jpg"
-  },
-  {
-    "id": "euler-introductio",
-    "commons": "Introductio in analysin infinitorum. T. 1 - Leonhard Euler, 1748 (title page).jpg",
-    "orig": [
-      2273,
-      3007
-    ],
-    "credit": "Leonhard Euler, Introductio in analysin infinitorum, vol. 1 (Lausanne 1748), title page. Wikimedia Commons, public domain",
-    "license": "Public domain (PD-old-100; PD-1923 US)",
-    "source": "https://commons.wikimedia.org/wiki/File:Introductio_in_analysin_infinitorum._T._1_-_Leonhard_Euler,_1748_(title_page).jpg"
-  },
-  {
-    "id": "lambert-portrait",
-    "commons": "Johann Heinrich Lambert 1829 Engelmann.png",
-    "orig": [
-      1151,
-      1164
-    ],
-    "credit": "Godefroy Engelmann, Johann Heinrich Lambert, lithograph, 1829. Wikimedia Commons, public domain",
-    "license": "Public domain by age (licence page not opened)",
-    "source": "https://commons.wikimedia.org/wiki/File:Johann_Heinrich_Lambert_1829_Engelmann.png"
-  },
-  {
-    "id": "legendre-caricature",
-    "commons": "Legendre and Fourier (1820).jpg",
-    "orig": [
-      691,
-      563
-    ],
-    "credit": "Julien-Léopold Boilly, caricatures of Adrien-Marie Legendre and Joseph Fourier, watercolour, 1820. Bibliothèque de l'Institut de France. Wikimedia Commons, public domain",
-    "license": "Public domain (PD-old; Commons notes a US tag is missing)",
-    "source": "https://commons.wikimedia.org/wiki/File:Legendre_and_Fourier_(1820).jpg"
-  },
-  {
-    "id": "gregory-vera",
-    "commons": "Gregory - Vera circuli et hyperbolae quadratura, in propria sua proportionis specie, inventa et demonstrata, 1667 - 878952.jpg",
-    "orig": [
-      1181,
-      1652
-    ],
-    "credit": "James Gregory, Vera circuli et hyperbolae quadratura (Padua 1667), title page. BEIC, Wikimedia Commons, public domain",
-    "license": "Public domain (PD-old-100; PD-1923 US)",
-    "source": "https://commons.wikimedia.org/wiki/File:Gregory_-_Vera_circuli_et_hyperbolae_quadratura,_in_propria_sua_proportionis_specie,_inventa_et_demonstrata,_1667_-_878952.jpg"
-  },
-  {
-    "id": "buffon-portrait",
-    "commons": "Buffon 1707-1788.jpg",
-    "orig": [
-      765,
-      1134
-    ],
-    "credit": "François-Hubert Drouais, Buffon, 1753. Musée Buffon, Montbard. Wikimedia Commons, public domain",
-    "license": "Public domain (PD-Art; PD-1923 US)",
-    "source": "https://commons.wikimedia.org/wiki/File:Buffon_1707-1788.jpg"
-  }
+ {
+  "id": "archimedes-fetti",
+  "commons": "Domenico-Fetti Archimedes 1620.jpg",
+  "credit": "Domenico Fetti, Archimedes (Portrait of a Scholar), c. 1620. Gemäldegalerie Alte Meister, Dresden",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg",
+  "orig": [
+   1364,
+   1818
+  ],
+  "keep": true,
+  "note": "original file (1364 px), downloaded before Wikimedia began refusing originals"
+ },
+ {
+  "id": "euclid-ribera",
+  "commons": "Jusepe de Ribera - Euclid - 2001.26 - J. Paul Getty Museum.jpg",
+  "credit": "Jusepe de Ribera, Euclid, c. 1630–35. J. Paul Getty Museum, Los Angeles (Open Content)",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Jusepe_de_Ribera_-_Euclid_-_2001.26_-_J._Paul_Getty_Museum.jpg",
+  "orig": [
+   3174,
+   4306
+  ]
+ },
+ {
+  "id": "byrne-pythagoras",
+  "commons": "Byrne 1847 Satz des Pythagoras Hochformat.jpg",
+  "credit": "Oliver Byrne, The First Six Books of the Elements of Euclid (London, 1847), Proposition I.47",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Byrne_1847_Satz_des_Pythagoras_Hochformat.jpg",
+  "orig": [
+   2526,
+   5272
+  ]
+ },
+ {
+  "id": "rhind-section",
+  "commons": "Egyptian A'h-mosè or Rhind Papyrus (1065x1330).png",
+  "credit": "Rhind Mathematical Papyrus, British Museum",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Egyptian_A'h-mosè_or_Rhind_Papyrus_(1065x1330).png",
+  "orig": [
+   1065,
+   1330
+  ]
+ },
+ {
+  "id": "rhind-detail",
+  "commons": "Rhind Mathematical Papyrus.jpg",
+  "credit": "Rhind Mathematical Papyrus (detail), British Museum EA 10057",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Rhind_Mathematical_Papyrus.jpg",
+  "orig": [
+   750,
+   449
+  ]
+ },
+ {
+  "id": "moscow-papyrus",
+  "commons": "Papyrus moscow 4676-problem 14 part 1.jpg",
+  "credit": "Moscow Mathematical Papyrus, Problem 14. Pushkin State Museum of Fine Arts, Moscow",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Papyrus_moscow_4676-problem_14_part_1.jpg",
+  "orig": [
+   1024,
+   842
+  ]
+ },
+ {
+  "id": "ybc7289",
+  "commons": "YBC-7289-OBV-REV.jpg",
+  "credit": "YBC 7289, Yale Babylonian Collection. Photo: A. Urcia, Yale Peabody Museum of Natural History",
+  "license": "CC0 1.0",
+  "source": "https://commons.wikimedia.org/wiki/File:YBC-7289-OBV-REV.jpg",
+  "orig": [
+   1920,
+   2665
+  ]
+ },
+ {
+  "id": "palimpsest-pseudo",
+  "commons": "001v pseudocolor (9737597558).jpg",
+  "credit": "Archimedes Palimpsest, fol. 1v, pseudocolour image. © The Owner of the Archimedes Palimpsest",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:001v_pseudocolor_(9737597558).jpg",
+  "orig": [
+   5116,
+   3844
+  ]
+ },
+ {
+  "id": "archimedes-ribera",
+  "commons": "José de Ribera - Arquímedes.jpg",
+  "credit": "Jusepe de Ribera, Archimedes, 1630. Museo del Prado, Madrid",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:José_de_Ribera_-_Arquímedes.jpg",
+  "orig": [
+   2301,
+   2952
+  ]
+ },
+ {
+  "id": "archimedes-mosaic",
+  "commons": "Archimedes before his death with the Roman soldier, Roman mosaic.jpg",
+  "credit": "Death of Archimedes, mosaic (18th century, formerly thought Roman). Liebieghaus, Frankfurt",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Archimedes_before_his_death_with_the_Roman_soldier,_Roman_mosaic.jpg",
+  "orig": [
+   1570,
+   1200
+  ]
+ },
+ {
+  "id": "cicero-tomb-west",
+  "commons": "Cicero Discovering the Tomb of Archimedes by Benjamin West.jpeg",
+  "credit": "Benjamin West, Cicero Discovering the Tomb of Archimedes, 1804. Yale University Art Gallery",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Cicero_Discovering_the_Tomb_of_Archimedes_by_Benjamin_West.jpeg",
+  "orig": [
+   5937,
+   4081
+  ]
+ },
+ {
+  "id": "archimedes-1615",
+  "commons": "Archimedous Panta Sozomena.tif",
+  "credit": "Archimedes, Opera quae extant (Paris, 1615), title page. BEIC",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Archimedous_Panta_Sozomena.tif",
+  "orig": [
+   4442,
+   6814
+  ]
+ },
+ {
+  "id": "pantheon-dome",
+  "commons": "Dome of Pantheon (Rome) - interior.jpg",
+  "credit": "Dome and oculus of the Pantheon, Rome. Photo: Livioandronico2013",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dome_of_Pantheon_(Rome)_-_interior.jpg",
+  "orig": [
+   6016,
+   4000
+  ]
+ },
+ {
+  "id": "stonehenge",
+  "commons": "Stonehenge2007 07 30.jpg",
+  "credit": "Stonehenge, Wiltshire. Photo: garethwiscombe",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg",
+  "orig": [
+   2816,
+   2112
+  ]
+ },
+ {
+  "id": "ulughbeg-observatory",
+  "commons": "Ulugh Beg Observatory inside.jpg",
+  "orig": [
+   3456,
+   5184
+  ],
+  "credit": "Remains of the meridian sextant, Ulugh Beg Observatory, Samarkand. Photo: Benjamin Goetzinger, CC BY-SA 4.0",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ulugh_Beg_Observatory_inside.jpg"
+ },
+ {
+  "id": "zu-chongzhi-statue",
+  "commons": "昆山亭林公园祖冲之像.jpg",
+  "orig": [
+   2000,
+   1125
+  ],
+  "credit": "Statue of Zu Chongzhi, Tinglin Park, Kunshan. Photo: Gisling, CC BY-SA 3.0",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%E6%98%86%E5%B1%B1%E4%BA%AD%E6%9E%97%E5%85%AC%E5%9B%AD%E7%A5%96%E5%86%B2%E4%B9%8B%E5%83%8F.jpg"
+ },
+ {
+  "id": "aryabhata-statue",
+  "commons": "2064 aryabhata-crp.jpg",
+  "orig": [
+   951,
+   1361
+  ],
+  "credit": "Statue of Aryabhata, IUCAA, Pune. Wikimedia Commons, public domain",
+  "license": "Public domain (released by uploader Mukerjee); Indian FoP",
+  "source": "https://commons.wikimedia.org/wiki/File:2064_aryabhata-crp.jpg"
+ },
+ {
+  "id": "aryabhata-garden",
+  "commons": "Garden of IUCAA with statues.jpg",
+  "orig": [
+   4000,
+   3000
+  ],
+  "credit": "Garden of IUCAA, Pune, with statues of Aryabhata and Galileo. Photo: DesiBoy101, CC BY 4.0",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Garden_of_IUCAA_with_statues.jpg"
+ },
+ {
+  "id": "al-kashi-manuscript",
+  "commons": "Jamshid bin Mas'ud bin Mahmud al-Tabib al-Kashi, known as Ghiyath (d. 1429); Miftah al-Hisab signed ibn Muhammad Mu'min Taj al-Din al-Shirazi, Iran, dated 31 May 1656.jpg",
+  "orig": [
+   3200,
+   2481
+  ],
+  "credit": "Al-Kashi, Miftah al-Hisab (The Key to Arithmetic), manuscript copy dated 1656. Wikimedia Commons, public domain",
+  "license": "Public domain (PD-Art, PD-old-100; Commons notes a US tag is missing)",
+  "source": "https://commons.wikimedia.org/wiki/File:Jamshid_bin_Mas'ud_bin_Mahmud_al-Tabib_al-Kashi,_known_as_Ghiyath_(d._1429);_Miftah_al-Hisab_signed_ibn_Muhammad_Mu'min_Taj_al-Din_al-Shirazi,_Iran,_dated_31_May_1656.jpg"
+ },
+ {
+  "id": "registan-tiles",
+  "commons": "Registon majmuasi 07.jpg",
+  "orig": [
+   6000,
+   4000
+  ],
+  "credit": "Star-shaped girih inscription, Ulugh Beg Madrasa, Registan, Samarkand. Photo: Iaa2023, CC BY-SA 4.0",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Registon_majmuasi_07.jpg"
+ },
+ {
+  "id": "viete-portrait",
+  "commons": "Charles Meryon after Jean Rabel, François Viète, 1861, NGA 9116.jpg",
+  "orig": [
+   2258,
+   4000
+  ],
+  "credit": "Charles Meryon after Jean Rabel, François Viète, etching, 1861. National Gallery of Art, Washington, CC0",
+  "license": "CC0 1.0 (National Gallery of Art, Washington)",
+  "source": "https://commons.wikimedia.org/wiki/File:Charles_Meryon_after_Jean_Rabel,_Fran%C3%A7ois_Vi%C3%A8te,_1861,_NGA_9116.jpg"
+ },
+ {
+  "id": "ceulen-titlepage",
+  "commons": "Titelblad Ludolf van Ceulen, Vanden circkel (Delft 1596), met portret van Ludolf van Ceulen op 56-jarige leeftijd, RP-P-1906-876.jpg",
+  "orig": [
+   3820,
+   6264
+  ],
+  "credit": "Jacob de Gheyn II, title page of Ludolph van Ceulen, Vanden circkel (Delft 1596). Rijksmuseum, Amsterdam, CC0",
+  "license": "CC0 1.0 (Rijksmuseum)",
+  "source": "https://commons.wikimedia.org/wiki/File:Titelblad_Ludolf_van_Ceulen,_Vanden_circkel_(Delft_1596),_met_portret_van_Ludolf_van_Ceulen_op_56-jarige_leeftijd,_RP-P-1906-876.jpg"
+ },
+ {
+  "id": "ceulen-stone",
+  "commons": "Monument voor PI.jpg",
+  "orig": [
+   715,
+   1216
+  ],
+  "credit": "Replica of Ludolph van Ceulen's tombstone with π to 35 decimals, Pieterskerk, Leiden. Photo: A.L. Boon, CC BY-SA 3.0",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Monument_voor_PI.jpg"
+ },
+ {
+  "id": "pieterskerk",
+  "commons": "25446 Pieterskerk.jpg",
+  "orig": [
+   5082,
+   3695
+  ],
+  "credit": "Pieterskerk, Leiden, west front. Photo: Johan Bakker, CC BY-SA 3.0 NL",
+  "license": "CC BY-SA 3.0 NL",
+  "source": "https://commons.wikimedia.org/wiki/File:25446_Pieterskerk.jpg"
+ },
+ {
+  "id": "snell-portrait",
+  "commons": "Portret van Willebrordus Snellius, RP-P-OB-15.346.jpg",
+  "orig": [
+   4030,
+   6004
+  ],
+  "credit": "Portrait of Willebrord Snellius, engraving, 1625 (from Meursius, Athenae Batavae). Rijksmuseum, Amsterdam, CC0",
+  "license": "CC0 1.0 (Rijksmuseum)",
+  "source": "https://commons.wikimedia.org/wiki/File:Portret_van_Willebrordus_Snellius,_RP-P-OB-15.346.jpg"
+ },
+ {
+  "id": "huygens-portrait",
+  "commons": "Caspar Netscher - Christiaan Huygens, the astronomer, 1671.jpg",
+  "orig": [
+   1682,
+   2204
+  ],
+  "credit": "Caspar Netscher, Christiaan Huygens, 1671. Haags Historisch Museum / Kunstmuseum Den Haag. Wikimedia Commons, public domain",
+  "license": "Public domain (PD-Art, PD-old-100)",
+  "source": "https://commons.wikimedia.org/wiki/File:Caspar_Netscher_-_Christiaan_Huygens,_the_astronomer,_1671.jpg"
+ },
+ {
+  "id": "snell-cyclometricus",
+  "commons": "Snell - Cyclometricus, 1621 - 183410.jpg",
+  "orig": [
+   1768,
+   2351
+  ],
+  "credit": "Willebrord Snellius, Cyclometricus (Leiden 1621), title page. BEIC, Wikimedia Commons, public domain",
+  "license": "Public domain (PD-old-100; PD-1923 US)",
+  "source": "https://commons.wikimedia.org/wiki/File:Snell_-_Cyclometricus,_1621_-_183410.jpg"
+ },
+ {
+  "id": "aryabhata-relief",
+  "commons": "Bas-relief of Aryabhatta.jpg",
+  "orig": [
+   4208,
+   3120
+  ],
+  "credit": "Bas-relief of Aryabhata, Shaheedi Park, Delhi. Wikimedia Commons, CC0",
+  "license": "CC0 1.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bas-relief_of_Aryabhatta.jpg"
+ },
+ {
+  "id": "wallis-engraving",
+  "commons": "Portrait of John Wallis by D. Loggan; 1678 Wellcome M0011983.jpg",
+  "orig": [
+   2877,
+   3782
+  ],
+  "credit": "David Loggan, John Wallis, engraving, 1678. Wellcome Collection, CC BY 4.0",
+  "license": "CC BY 4.0 (Wellcome Collection)",
+  "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_John_Wallis_by_D._Loggan;_1678_Wellcome_M0011983.jpg"
+ },
+ {
+  "id": "gregory-portrait",
+  "commons": "James Gregory. Stipple engraving by E. Harding after Count H Wellcome V0002397.jpg",
+  "orig": [
+   2212,
+   3371
+  ],
+  "credit": "Edward Harding after the Earl of Buchan, James Gregory, stipple engraving. Wellcome Collection, CC BY 4.0",
+  "license": "CC BY 4.0 (Wellcome Collection)",
+  "source": "https://commons.wikimedia.org/wiki/File:James_Gregory._Stipple_engraving_by_E._Harding_after_Count_H_Wellcome_V0002397.jpg"
+ },
+ {
+  "id": "leibniz-portrait",
+  "commons": "Gottfried Wilhelm Leibniz, Bernhard Christoph Francke.jpg",
+  "orig": [
+   4486,
+   5538
+  ],
+  "credit": "Christoph Bernhard Francke, Gottfried Wilhelm Leibniz, c. 1695. Herzog Anton Ulrich-Museum, Braunschweig. Wikimedia Commons, public domain",
+  "license": "Public domain (PD-old-100; PD Mark; Commons notes a US tag is missing)",
+  "source": "https://commons.wikimedia.org/wiki/File:Gottfried_Wilhelm_Leibniz,_Bernhard_Christoph_Francke.jpg"
+ },
+ {
+  "id": "newton-portrait",
+  "commons": "Portrait of Sir Isaac Newton, 1689.jpg",
+  "orig": [
+   2218,
+   2671
+  ],
+  "credit": "Sir Godfrey Kneller, Isaac Newton, 1689. Wikimedia Commons, public domain",
+  "license": "Public domain (PD-Art; PD-1923 US)",
+  "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689.jpg"
+ },
+ {
+  "id": "jones-portrait",
+  "commons": "William Jones by William Hogarth.jpg",
+  "orig": [
+   2400,
+   3039
+  ],
+  "credit": "William Hogarth, William Jones, c. 1740. National Portrait Gallery, London (NPG 5734). Wikimedia Commons, public domain",
+  "license": "Public domain (PD-Art, PD-old-100). FLAG: third-party copyright claim (NPG)",
+  "source": "https://commons.wikimedia.org/wiki/File:William_Jones_by_William_Hogarth.jpg"
+ },
+ {
+  "id": "synopsis-pi",
+  "commons": "Synopsis Palmariorum Matheseos pi.jpg",
+  "orig": [
+   767,
+   443
+  ],
+  "credit": "William Jones, Synopsis Palmariorum Matheseos (London 1706), p. 263: the first use of π for the circle ratio. Wikimedia Commons, public domain",
+  "license": "Public domain (PD Mark; PD-1923 US)",
+  "source": "https://commons.wikimedia.org/wiki/File:Synopsis_Palmariorum_Matheseos_pi.jpg"
+ },
+ {
+  "id": "euler-portrait",
+  "commons": "Leonhard Euler.jpg",
+  "orig": [
+   4672,
+   6040
+  ],
+  "credit": "Jakob Emanuel Handmann, Leonhard Euler, pastel, 1753. Kunstmuseum Basel. Wikimedia Commons, public domain",
+  "license": "Public domain (PD-Art, PD-old-100; PD-1923 US)",
+  "source": "https://commons.wikimedia.org/wiki/File:Leonhard_Euler.jpg"
+ },
+ {
+  "id": "euler-introductio",
+  "commons": "Introductio in analysin infinitorum. T. 1 - Leonhard Euler, 1748 (title page).jpg",
+  "orig": [
+   2273,
+   3007
+  ],
+  "credit": "Leonhard Euler, Introductio in analysin infinitorum, vol. 1 (Lausanne 1748), title page. Wikimedia Commons, public domain",
+  "license": "Public domain (PD-old-100; PD-1923 US)",
+  "source": "https://commons.wikimedia.org/wiki/File:Introductio_in_analysin_infinitorum._T._1_-_Leonhard_Euler,_1748_(title_page).jpg"
+ },
+ {
+  "id": "lambert-portrait",
+  "commons": "Johann Heinrich Lambert 1829 Engelmann.png",
+  "orig": [
+   1151,
+   1164
+  ],
+  "credit": "Godefroy Engelmann, Johann Heinrich Lambert, lithograph, 1829. Wikimedia Commons, public domain",
+  "license": "Public domain by age (licence page not opened)",
+  "source": "https://commons.wikimedia.org/wiki/File:Johann_Heinrich_Lambert_1829_Engelmann.png"
+ },
+ {
+  "id": "legendre-caricature",
+  "commons": "Legendre and Fourier (1820).jpg",
+  "orig": [
+   691,
+   563
+  ],
+  "credit": "Julien-Léopold Boilly, caricatures of Adrien-Marie Legendre and Joseph Fourier, watercolour, 1820. Bibliothèque de l'Institut de France. Wikimedia Commons, public domain",
+  "license": "Public domain (PD-old; Commons notes a US tag is missing)",
+  "source": "https://commons.wikimedia.org/wiki/File:Legendre_and_Fourier_(1820).jpg"
+ },
+ {
+  "id": "gregory-vera",
+  "commons": "Gregory - Vera circuli et hyperbolae quadratura, in propria sua proportionis specie, inventa et demonstrata, 1667 - 878952.jpg",
+  "orig": [
+   1181,
+   1652
+  ],
+  "credit": "James Gregory, Vera circuli et hyperbolae quadratura (Padua 1667), title page. BEIC, Wikimedia Commons, public domain",
+  "license": "Public domain (PD-old-100; PD-1923 US)",
+  "source": "https://commons.wikimedia.org/wiki/File:Gregory_-_Vera_circuli_et_hyperbolae_quadratura,_in_propria_sua_proportionis_specie,_inventa_et_demonstrata,_1667_-_878952.jpg"
+ },
+ {
+  "id": "buffon-portrait",
+  "commons": "Buffon 1707-1788.jpg",
+  "orig": [
+   765,
+   1134
+  ],
+  "credit": "François-Hubert Drouais, Buffon, 1753. Musée Buffon, Montbard. Wikimedia Commons, public domain",
+  "license": "Public domain (PD-Art; PD-1923 US)",
+  "source": "https://commons.wikimedia.org/wiki/File:Buffon_1707-1788.jpg"
+ },
+ {
+  "id": "dase-lithograph",
+  "commons": "Johann Martin Zacharias Dase Eduard Kaiser.jpg",
+  "orig": [
+   1648,
+   2474
+  ],
+  "credit": "Eduard Kaiser, Zacharias Dase, lithograph, 1850. Österreichische Nationalbibliothek. Wikimedia Commons, public domain",
+  "license": "Public domain (PD-Art, PD-old-100; Commons notes a US tag is missing)",
+  "source": "https://commons.wikimedia.org/wiki/File:Johann_Martin_Zacharias_Dase_Eduard_Kaiser.jpg"
+ },
+ {
+  "id": "hermite-portrait",
+  "commons": "Charles Hermite.jpg",
+  "orig": [
+   1565,
+   2223
+  ],
+  "credit": "Charles Hermite, photograph by Eugène Pirou (heliogravure by Paul Dujardin, 1905). Wikimedia Commons, public domain",
+  "license": "Public domain (PD-old-70; PD-1923 US)",
+  "source": "https://commons.wikimedia.org/wiki/File:Charles_Hermite.jpg"
+ },
+ {
+  "id": "lindemann-portrait",
+  "commons": "Carl Louis Ferdinand von Lindemann.jpg",
+  "orig": [
+   280,
+   340
+  ],
+  "credit": "Ferdinand von Lindemann, photograph by an unknown photographer. Wikimedia Commons, public domain",
+  "license": "Public domain (Commons \"PD Old\", life + 70; Public Domain Mark). Photographer and date unknown; US tag missing on Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Carl_Louis_Ferdinand_von_Lindemann.jpg"
+ },
+ {
+  "id": "ramanujan-portrait",
+  "commons": "Srinivasa Ramanujan - OPC - 1.jpg",
+  "orig": [
+   960,
+   1315
+  ],
+  "credit": "Srinivasa Ramanujan, before 1920. Oberwolfach Photo Collection / Wikimedia Commons, public domain",
+  "license": "Public domain (PD-UK-unknown; PD-1923 US)",
+  "source": "https://commons.wikimedia.org/wiki/File:Srinivasa_Ramanujan_-_OPC_-_1.jpg"
+ },
+ {
+  "id": "ramanujan-cambridge",
+  "commons": "RamanujanCambridge.jpg",
+  "orig": [
+   1403,
+   904
+  ],
+  "credit": "Srinivasa Ramanujan (centre) and G. H. Hardy (far right) with colleagues, Cambridge, c. 1914–19. Wikimedia Commons, public domain",
+  "license": "Public domain (PD-old-70; PD Mark; Commons notes a US tag is missing)",
+  "source": "https://commons.wikimedia.org/wiki/File:RamanujanCambridge.jpg"
+ },
+ {
+  "id": "indiana-statehouse-1900",
+  "commons": "Indiana State House - DPLA - 7009868dee11b5c8ae1e048ec16a3103.jpg",
+  "orig": [
+   4626,
+   4073
+  ],
+  "credit": "Indiana State House, c. 1900. Benjamin Harrison Presidential Site, via DPLA. Public domain",
+  "license": "Public domain in the US ('No Copyright – United States', DPLA)",
+  "source": "https://commons.wikimedia.org/wiki/File:Indiana_State_House_-_DPLA_-_7009868dee11b5c8ae1e048ec16a3103.jpg"
+ },
+ {
+  "id": "indiana-statehouse",
+  "commons": "Indiana statehouse.jpg",
+  "orig": [
+   5038,
+   3360
+  ],
+  "credit": "Indiana Statehouse, Indianapolis. Photo: F McGady, CC BY-SA 4.0",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Indiana_statehouse.jpg"
+ },
+ {
+  "id": "trinity-photochrom",
+  "commons": "Cambridge, England- Trinity College LCCN2002715631.jpg",
+  "orig": [
+   1024,
+   749
+  ],
+  "credit": "Trinity College, Cambridge, Photochrom print, c. 1890–1900. Library of Congress, public domain",
+  "license": "Public domain (Photochrom, c. 1890–1900; PD-1923 US)",
+  "source": "https://commons.wikimedia.org/wiki/File:Cambridge,_England-_Trinity_College_LCCN2002715631.jpg"
+ }
 ]

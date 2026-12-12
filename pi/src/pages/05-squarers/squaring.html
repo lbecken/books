@@ -1,0 +1,92 @@
+<!-- Part 5.1 · Squaring the circle. Facts: research 01 §10.1–10.5, 2.x (lunes); maths 03 §G10–G11 (Kochański verified). -->
+<article class="page" id="squaring" data-spread-start data-toc="Squaring the circle">
+  <div class="live">
+    <div class="kicker">Athens to Paris · 450 BCE – 1882</div>
+    <h1>Squaring the circle</h1>
+    <p class="standfirst" style="max-width:165mm">Draw a circle. Now, using only a straight edge and a pair of compasses, draw a square with exactly the same area. <b>For more than two thousand years this was the most famous unsolved problem in mathematics, and thousands of people claimed to have solved it.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p5-square-problem.svg"/></figure>
+        <p class="cap" style="margin-top:1.4mm"><b>The challenge.</b> A circle of radius 1 has area π. A square with the same area needs sides of exactly √π. Can it be drawn with ruler and compasses alone?</p>
+      </div>
+      <div class="c6">
+        <h3>Why the Greeks cared</h3>
+        <p>Greek geometers could turn any shape with straight sides into a square of equal area, using nothing but a straight edge and compasses. Triangles, rectangles, even Hippocrates's curved lunes (Part 2) could be "squared". The circle refused. Solving it would have meant constructing π itself.</p>
+        <h3>An old joke</h3>
+        <p>By 414 BCE the problem was already a joke. In Aristophanes's comedy <i>The Birds</i>, the astronomer Meton struts on stage with his instruments and announces that he will square the circle.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2.4mm">The rules of the game</h3>
+      <figure class="fig-fill"><include src="@dg/p5-rules.svg"/></figure>
+      <p class="cap" style="margin-top:1.4mm">Only three moves are allowed, as often as you like. With them you can square any rectangle (right), and so any polygon. The circle is the odd one out.</p>
+    </div>
+
+    <div class="cols2" style="margin-top:5mm">
+      <h3>Anaxagoras in prison</h3>
+      <p>The first person known to have tried was the philosopher Anaxagoras, jailed in Athens in the 5th century BCE for teaching, among other things, that the Sun was not a god. According to Plutarch, writing about 500 years later, he "wrote on the squaring of the circle while in prison".</p>
+      <h3>A disease called circle-squaring</h3>
+      <p>Over the centuries amateurs flooded scholars with "solutions". The London mathematician Augustus De Morgan collected them in <i>A Budget of Paradoxes</i> (1872) and named the condition <i>morbus cyclometricus</i>. One of his correspondents, a Liverpool merchant called James Smith, insisted that π was exactly 25⁄8 = 3.125.</p>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="squaring-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c6">
+        <h2>So close, so wrong</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p5-kochanski.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Kochański's construction (1685).</b> The Polish Jesuit Adam Adamandy Kochański drew the tangent at the top of a circle of radius 1, marked a 30° angle, stepped three radii along the tangent and joined D to the bottom point B. The line BD is within 0.00006 of π.</p>
+      </div>
+      <div class="c6 stack">
+        <div class="box maths">
+          <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span></span></div>
+          <h3>How long is BD? <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+          <p>With O at (0, 0), AC = tan 30° = \(\frac{1}{\sqrt3}\), so D is at \(\left(3 - \frac{1}{\sqrt3},\ 1\right)\) and B is at (0, −1). By Pythagoras,</p>
+          \[ BD^2 = 2^2 + \left(3 - \tfrac{1}{\sqrt3}\right)^2 = \tfrac{40}{3} - 2\sqrt3, \]
+          <p style="margin:0">so BD = 3.14153… instead of 3.14159…, an error of about 1 part in 50,000.</p>
+        </div>
+        <div class="box try">
+          <div class="box-head">Try it: Kochański on paper</div>
+          <p style="margin:0">Draw his construction with a radius of 5&nbsp;cm (so every "1" becomes 5&nbsp;cm). BD should come out as 15.71&nbsp;cm, the length of half the circle's circumference. Wrap a piece of string around the circle to check.</p>
+        </div>
+      </div>
+
+      <div class="c7">
+        <h3 style="margin-bottom:2.4mm">Two thousand years in five steps</h3>
+        <div class="timeline">
+          <div class="ev"><div class="yr">c. 450 BCE</div><div class="tx"><b>Anaxagoras</b> works on it in prison.</div></div>
+          <div class="ev"><div class="yr">414 BCE</div><div class="tx"><b>Aristophanes</b> mocks circle-squarers.</div></div>
+          <div class="ev"><div class="yr">1655</div><div class="tx"><b>Hobbes</b> claims a solution; Wallis demolishes it (Part 4).</div></div>
+          <div class="ev"><div class="yr">1775</div><div class="tx">The <b>Paris Academy</b> stops reading "solutions".</div></div>
+          <div class="ev"><div class="yr">1882</div><div class="tx"><b>Lindemann</b> proves it impossible.</div></div>
+        </div>
+      </div>
+      <div class="c5 box myth">
+        <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict myth">Myth</span></div>
+        <p style="margin:0"><b>"You can't square the circle because π is irrational."</b> Not quite. √2 is irrational too, yet it is easy to draw: it is the diagonal of a square of side 1. The real reason is that π is <i>transcendental</i>, which is much stronger (next spread).</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:5mm">
+      <div class="c7 box" style="background:var(--cream)">
+        <h3>The Academy gives up</h3>
+        <p class="small" style="margin:0">By 1775 the Paris Academy of Sciences had received so many circle-squarings that it resolved to examine no more. The decision, printed in the Academy's records, was led by Jean d'Alembert. Other learned societies, including the Royal Society, later took a similar line. It did not stop the flood: circle-squarers kept writing to mathematicians, newspapers and even lawmakers (see the Indiana Pi Bill).</p>
+      </div>
+      <div class="c5 fact">"Squaring the circle" is still used in English, and in many other languages, for trying to do the impossible. It is one of the very few mathematical problems to become a figure of speech.</div>
+    </div>
+
+    <div class="box try" style="margin-top:5mm">
+      <div class="box-head">Try it: square a rectangle, the Greek way</div>
+      <ol class="cols2" style="margin:0">
+        <li>Draw a rectangle 8&nbsp;cm long and 2&nbsp;cm high on plain paper.</li>
+        <li>Extend its base by 2&nbsp;cm, its height, to make a line 10&nbsp;cm long.</li>
+        <li>Find the midpoint of that line and draw a semicircle on it with compasses.</li>
+        <li>Carry the rectangle's right-hand side straight up until it meets the semicircle. That height is the side of a square with the same area. Measure it: you should get 4&nbsp;cm, and 4 × 4 = 8 × 2.</li>
+      </ol>
+    </div>
+  </div>
+</article>

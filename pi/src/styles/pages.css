@@ -112,3 +112,17 @@
 .monogram { display: flex; align-items: center; justify-content: center; background: var(--tint-2) !important;
   font: 700 13pt/1 'IPAGothic', 'Noto Sans CJK SC', serif; color: var(--accent-deep); writing-mode: vertical-rl; letter-spacing: 0.1em; }
 .monogram.latin { writing-mode: horizontal-tb; font: 800 15pt/1 var(--serif); letter-spacing: 0; }
+
+/* Part 5 opener: a mounted period photograph and a legislative document */
+.mounted { box-shadow: 0 1.2mm 4mm rgba(40, 30, 10, .28); transform: rotate(-1.2deg); }
+.mounted img { display: block; width: 100%; height: auto; }
+.billdoc {
+  background: #FBF6E8; color: #2A2620; padding: 7mm 9mm 6mm;
+  box-shadow: 0 1mm 3.6mm rgba(40, 30, 10, .25); transform: rotate(0.8deg);
+  font: 400 9.6pt/1.5 var(--serif); border-top: 1.4mm solid var(--accent);
+}
+.billdoc .billno { font: 700 8pt/1 var(--sans-tight); letter-spacing: .16em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 3mm; }
+.billdoc .billtitle { font-style: italic; margin: 0 0 3mm; }
+.billdoc p { margin: 0; text-align: justify; hyphens: auto; }
+.billdoc .sec { font-variant: small-caps; letter-spacing: .04em; font-weight: 700; }
+.billdoc mark { background: linear-gradient(transparent 55%, color-mix(in srgb, var(--accent) 30%, transparent) 55%); color: inherit; font-weight: 700; }

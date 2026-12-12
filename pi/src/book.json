@@ -75,7 +75,14 @@
       "num": 5,
       "id": "squarers",
       "title": "Circle-Squarers and Human Computers",
-      "files": []
+      "files": [
+        "05-squarers/opener.html",
+        "05-squarers/squaring.html",
+        "05-squarers/lindemann.html",
+        "05-squarers/computers.html",
+        "05-squarers/indiana.html",
+        "05-squarers/ramanujan.html"
+      ]
     },
     {
       "num": 6,

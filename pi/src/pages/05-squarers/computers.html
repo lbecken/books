@@ -1,0 +1,101 @@
+<!-- Part 5.3 · Human computers: Dase, Rutherford, Clausen, Shanks, Ferguson. Facts: research 01 §9.18–9.20, §12 (Ferguson).
+     Numbers computed: Dase's product, Strassnitzky's and Loney's formulas checked, digit counts from data/pi-digits.txt. -->
+<article class="page" id="computers" data-spread-start data-toc="The human computers">
+  <div class="live">
+    <div class="grid" style="column-gap:6mm">
+      <div class="c4">
+        <figure class="photo" style="height:92mm;background:#fff"><img src="@img/dase-lithograph.jpg" alt="Zacharias Dase, lithograph by Eduard Kaiser" style="object-fit:contain"></figure>
+        <p class="cap" style="margin-top:1.6mm"><b>Zacharias Dase</b> (1824–1861), lithograph by Eduard Kaiser, 1850. Austrian National Library, Wikimedia Commons, public domain.</p>
+      </div>
+      <div class="c8">
+        <div class="kicker">Germany and England · 1841 – 1873</div>
+        <h1>The human computers</h1>
+        <p class="standfirst">Before electronic machines, a "computer" was a person who calculated. <b>In the 19th century a handful of them spent months, even years, on π, and with pen, paper and patience pushed it from 136 decimals to 707.</b></p>
+        <h3 style="margin-top:4mm">The man who calculated in his head</h3>
+        <p>Zacharias Dase toured Europe as a mental-arithmetic performer. He once multiplied 79,532,853 by 93,758,479 in his head in 54 seconds (the answer is 7,456,879,327,810,587). In 1844, urged on by the Viennese mathematician L. K. Schulz von Strassnitzky, he spent about two months working out π to 200 decimals, all of them correct, using the formula</p>
+        <div style="margin:2mm 0 0">\[ \frac{\pi}{4} = \arctan\frac12 + \arctan\frac15 + \arctan\frac18. \]</div>
+      </div>
+    </div>
+
+    <div class="cols2" style="margin-top:6mm">
+      <h3>A race in Britain</h3>
+      <p>In 1841 William Rutherford published 208 decimals, of which the first 152 were right. Thomas Clausen in Germany reached 248 in 1847. In 1853 Rutherford, working with a former pupil, confirmed 440. That former pupil was about to become the most famous human computer of all.</p>
+      <h3>William Shanks</h3>
+      <p>Shanks (1812–1882) was born in Northumberland and ran a small boarding school at Houghton-le-Spring, County Durham. In 1853 he printed π to 607 decimals in a book with a splendid title: <i>Contributions to Mathematics, Comprising Chiefly the Rectification of the Circle to 607 Places of Decimals</i>. Twenty years later he extended it to 707, using Machin's formula throughout.</p>
+      <h3>Hobby or obsession?</h3>
+      <p>In his preface Shanks explained that he was "anxious to fill up scanty intervals of leisure with the achievement of something original". He admitted that the work would add little to his fame as a mathematician, "though it might as a Computer".</p>
+      <h3>The slip</h3>
+      <p>In the spring of 1853 Shanks made a mistake in the 530th decimal of arctan ⅕, probably copying a long repeating decimal and leaving out a 0. From the 528th decimal onwards, every digit he published, in 1853 and again in 1873, was unreliable.</p>
+    </div>
+
+    <div class="grid" style="margin-top:5mm">
+      <div class="c12 box try">
+        <div class="box-head">Try it: be a human computer</div>
+        <div class="grid" style="column-gap:6mm">
+          <div class="c6">
+            <p class="small">Dase's formula needs \(\arctan\frac18 = \frac18 - \frac{1}{3\times8^3} + \frac{1}{5\times8^5} - \frac{1}{7\times8^7} + \cdots\) Work out each term as a decimal, then add and subtract them. Four terms already give eight correct decimals.</p>
+            <p class="small" style="margin:0">Now imagine doing this to 200 decimals, for three different series, with no calculator.</p>
+          </div>
+          <div class="c6">
+            <table class="data" style="font-size:8pt">
+              <tbody>
+                <tr><td>⅛</td><td class="num mono">+0.125 000 000 0</td></tr>
+                <tr><td>1 ÷ 1,536</td><td class="num mono">−0.000 651 041 7</td></tr>
+                <tr><td>1 ÷ 163,840</td><td class="num mono">+0.000 006 103 5</td></tr>
+                <tr><td>1 ÷ 14,680,064</td><td class="num mono">−0.000 000 068 1</td></tr>
+                <tr class="hl"><td>four terms</td><td class="num mono">0.124 354 993 7</td></tr>
+                <tr><td>true value</td><td class="num mono">0.124 354 994 5…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="computers-2">
+  <div class="live">
+    <h2>707 decimals, only 527 right</h2>
+    <figure class="fig-fill" style="margin-top:3mm"><include src="@dg/p5-shanks-digits.svg"/></figure>
+    <p class="cap" style="margin-top:1.4mm"><b>The true first 707 decimals of π.</b> Shanks had the first 527 right. From the 528th (shaded) his digits went wrong, and nobody noticed for more than ninety years.</p>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c7">
+        <h3 style="margin-bottom:2mm">Records by hand</h3>
+        <table class="data">
+          <thead><tr><th>Year</th><th>Who</th><th class="num">Decimals published</th><th class="num">Correct</th></tr></thead>
+          <tbody>
+            <tr><td>1841</td><td>William Rutherford</td><td class="num">208</td><td class="num">152</td></tr>
+            <tr><td>1844</td><td>Zacharias Dase</td><td class="num">200</td><td class="num">200</td></tr>
+            <tr><td>1847</td><td>Thomas Clausen</td><td class="num">248</td><td class="num">248</td></tr>
+            <tr><td>1853</td><td>William Rutherford</td><td class="num">440</td><td class="num">440</td></tr>
+            <tr><td>1853</td><td>William Shanks</td><td class="num">607</td><td class="num">527</td></tr>
+            <tr class="hl"><td>1873</td><td>William Shanks</td><td class="num">707</td><td class="num">527</td></tr>
+            <tr><td>1946</td><td>D. F. Ferguson, with a desk calculator</td><td class="num">620</td><td class="num">620</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="c5">
+        <h3 style="margin-bottom:2mm">Too few sevens?</h3>
+        <figure class="fig-fill"><include src="@dg/p5-digit-counts.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">Augustus De Morgan thought Shanks's digits had suspiciously few 7s. In the true first 707 decimals every digit appears between 65 and 77 times: no real shortage.</p>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span></span></div>
+        <h3>How one slip spreads <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>A tiny error can change many digits at once, because of carrying:</p>
+        \[ 0.199\,999\,9 + 0.000\,000\,1 = 0.200\,000\,0. \]
+        <p style="margin:0">A change of 1 in the 7th decimal has altered every decimal. In Machin's formula, arctan ⅕ is also multiplied by 16, which makes any error 16 times bigger. Shanks's slip in arctan ⅕ showed up in π two places earlier, at the 528th decimal.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="fact">Ferguson found the error in 1944–45 by checking Shanks against his own calculation with a different formula, π⁄4 = 3 arctan ¼ + arctan <sup>1</sup>⁄<sub>20</sub> + arctan <sup>1</sup>⁄<sub>1985</sub>. He published it in 1946, about 92 years after the slip.</div>
+        <div class="box" style="background:var(--cream)">
+          <h3>Check with a second formula</h3>
+          <p class="small" style="margin:0">Record-breakers still do what Ferguson did: compute π twice, by two different methods, and only believe the digits on which both agree.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
