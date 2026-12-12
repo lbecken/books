@@ -2,7 +2,7 @@
   {
     "id": "archimedes-fetti",
     "commons": "Domenico-Fetti Archimedes 1620.jpg",
-    "credit": "Domenico Fetti, Archimedes Thoughtful (1620), Gemäldegalerie Alte Meister, Dresden",
+    "credit": "Domenico Fetti, Archimedes (Portrait of a Scholar), c. 1620. Gemäldegalerie Alte Meister, Dresden",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg"
   },
@@ -21,5 +21,93 @@
     "credit": "Oliver Byrne, The First Six Books of the Elements of Euclid (London, 1847), Proposition I.47",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Byrne_1847_Satz_des_Pythagoras_Hochformat.jpg"
+  },
+  {
+    "id": "rhind-section",
+    "commons": "Egyptian A'h-mosè or Rhind Papyrus (1065x1330).png",
+    "credit": "Rhind Mathematical Papyrus, British Museum",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_A'h-mosè_or_Rhind_Papyrus_(1065x1330).png",
+    "width": 960
+  },
+  {
+    "id": "rhind-detail",
+    "commons": "Rhind Mathematical Papyrus.jpg",
+    "credit": "Rhind Mathematical Papyrus (detail), British Museum EA 10057",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Rhind_Mathematical_Papyrus.jpg",
+    "width": 500
+  },
+  {
+    "id": "moscow-papyrus",
+    "commons": "Papyrus moscow 4676-problem 14 part 1.jpg",
+    "credit": "Moscow Mathematical Papyrus, Problem 14. Pushkin State Museum of Fine Arts, Moscow",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Papyrus_moscow_4676-problem_14_part_1.jpg",
+    "width": 960
+  },
+  {
+    "id": "ybc7289",
+    "commons": "YBC-7289-OBV-REV.jpg",
+    "credit": "YBC 7289, Yale Babylonian Collection. Photo: A. Urcia, Yale Peabody Museum of Natural History",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:YBC-7289-OBV-REV.jpg",
+    "width": 1280
+  },
+  {
+    "id": "palimpsest-pseudo",
+    "commons": "001v pseudocolor (9737597558).jpg",
+    "credit": "Archimedes Palimpsest, fol. 1v, pseudocolour image. © The Owner of the Archimedes Palimpsest",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:001v_pseudocolor_(9737597558).jpg",
+    "width": 1920
+  },
+  {
+    "id": "archimedes-ribera",
+    "commons": "José de Ribera - Arquímedes.jpg",
+    "credit": "Jusepe de Ribera, Archimedes, 1630. Museo del Prado, Madrid",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:José_de_Ribera_-_Arquímedes.jpg",
+    "width": 1280
+  },
+  {
+    "id": "archimedes-mosaic",
+    "commons": "Archimedes before his death with the Roman soldier, Roman mosaic.jpg",
+    "credit": "Death of Archimedes, mosaic (18th century, formerly thought Roman). Liebieghaus, Frankfurt",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Archimedes_before_his_death_with_the_Roman_soldier,_Roman_mosaic.jpg",
+    "width": 1280
+  },
+  {
+    "id": "cicero-tomb-west",
+    "commons": "Cicero Discovering the Tomb of Archimedes by Benjamin West.jpeg",
+    "credit": "Benjamin West, Cicero Discovering the Tomb of Archimedes, 1804. Yale University Art Gallery",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Cicero_Discovering_the_Tomb_of_Archimedes_by_Benjamin_West.jpeg",
+    "width": 1920
+  },
+  {
+    "id": "archimedes-1615",
+    "commons": "Archimedous Panta Sozomena.tif",
+    "credit": "Archimedes, Opera quae extant (Paris, 1615), title page. BEIC",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Archimedous_Panta_Sozomena.tif",
+    "width": 1280
+  },
+  {
+    "id": "pantheon-dome",
+    "commons": "Dome of Pantheon (Rome) - interior.jpg",
+    "width": 1920,
+    "credit": "Dome and oculus of the Pantheon, Rome. Photo: Livioandronico2013",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dome_of_Pantheon_(Rome)_-_interior.jpg"
+  },
+  {
+    "id": "stonehenge",
+    "commons": "Stonehenge2007 07 30.jpg",
+    "width": 1920,
+    "credit": "Stonehenge, Wiltshire. Photo: garethwiscombe",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg"
   }
 ]

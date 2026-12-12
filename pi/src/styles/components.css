@@ -263,3 +263,10 @@ table.data tr.hl td { background: var(--tint-2); font-weight: 650; }
 /* Cross-references look like print, not like web links */
 a.ref, a.ref:visited { color: var(--accent-deep); text-decoration: none; font-weight: 600; white-space: nowrap; }
 .page.dark a.ref { color: #fff; }
+
+/* Cut-out pictures (transparent background) sit on the page with a soft shadow */
+.cutout img { object-fit: contain; filter: drop-shadow(0 1.6mm 2.2mm rgba(40, 30, 20, .28)); }
+.cutout { background: none !important; overflow: visible; }
+
+/* Keep subheads with the text that follows them, also inside multi-column text */
+h2, h3, .h2, .h3 { break-after: avoid; break-inside: avoid; }

@@ -1,0 +1,75 @@
+<!-- Part 2.3 · Greek geometry: Antiphon, Bryson, Hippocrates' lunes, Anaxagoras, Euclid XII.2.
+     Facts: research 01 §5.1–5.3, 10.1–10.2, 1.2. Numbers: diagrams/part2.py (inscribed/circumscribed areas). -->
+<article class="page" id="squeezing" data-spread-start data-toc="Squeezing the circle">
+  <div class="live">
+    <div class="kicker">Greece · 5th – 3rd century BCE</div>
+    <h1>Squeezing the circle</h1>
+    <p class="standfirst" style="max-width:165mm">Greek geometers wanted more than a rule of thumb: they wanted <i>proof</i>. Their problem was the curve. Straight-sided shapes are easy to measure; circles are not. <b>Their answer was to squeeze the circle between straight-sided shapes that crept ever closer to it.</b></p>
+
+    <figure class="fig-fill" style="margin:6mm 0 1mm"><include src="@dg/p2-antiphon.svg"/></figure>
+    <p class="cap" style="max-width:165mm"><b>Inside and outside.</b> Polygons drawn inside a circle of radius 1 (blue) and outside it (orange), doubling the sides each time. The circle's area, π, is always caught between them: by 32 sides, between 3.121 and 3.152.</p>
+
+    <div class="cols2" style="margin-top:5mm">
+      <h3>Antiphon's polygons</h3>
+      <p>Around 430 BCE, the Athenian Antiphon drew a square inside a circle, then an octagon, then a 16-sided shape, doubling the sides again and again. He believed the polygon would eventually become the circle. Aristotle was not impressed: it was "not the business of the geometer" to answer such arguments.</p>
+      <h3>Bryson's sandwich</h3>
+      <p>A generation later, Bryson added a second set of polygons <i>outside</i> the circle. He said the circle is bigger than every polygon inside it and smaller than every polygon outside. That simple idea, a sandwich, is the heart of every calculation of π for the next two thousand years.</p>
+      <h3>A curve squared at last</h3>
+      <p>Hippocrates of Chios (about 440 BCE) found something astonishing: some regions with curved edges have exactly the same area as a triangle. His crescent-shaped "lunes" were the first curved shapes ever measured exactly. He hoped the method might square the circle itself; it cannot.</p>
+      <h3>Euclid makes it rigorous</h3>
+      <p>Around 300 BCE, Euclid's <i>Elements</i> turned the squeeze into a watertight proof that the areas of circles are as the squares on their diameters (<a class="ref" href="#same-pi"></a>). The technique was later called the <b>method of exhaustion</b>: you "exhaust" the circle with polygons until no room is left for error.</p>
+    </div>
+
+    <div style="position:absolute;left:0;right:0;bottom:0">
+      <h3 style="margin-bottom:5mm">Greek geometers and the circle</h3>
+      <div class="timeline">
+        <div class="ev"><div class="yr">5th c.</div><div class="tx"><b>Anaxagoras</b> tries to square the circle in prison.</div></div>
+        <div class="ev"><div class="yr">c. 440</div><div class="tx"><b>Hippocrates</b> finds the areas of his lunes.</div></div>
+        <div class="ev"><div class="yr">c. 430</div><div class="tx"><b>Antiphon</b> fills the circle with polygons.</div></div>
+        <div class="ev"><div class="yr">414</div><div class="tx">Aristophanes jokes about circle-squaring in <i>The Birds</i>.</div></div>
+        <div class="ev"><div class="yr">c. 400</div><div class="tx"><b>Bryson</b> adds polygons outside.</div></div>
+        <div class="ev"><div class="yr">c. 300</div><div class="tx"><b>Euclid</b>'s <i>Elements</i>.</div></div>
+        <div class="ev"><div class="yr">c. 250</div><div class="tx"><b>Archimedes</b> traps π (<a class="ref" href="#archimedes-polygon"></a>).</div></div>
+      </div>
+      <p class="cap" style="margin-top:2mm">All dates BCE.</p>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="squeezing-2">
+  <div class="live">
+    <div class="grid" style="row-gap:6mm">
+      <div class="c7">
+        <h2>The lunes of Hippocrates</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p2-lunes.svg"/></figure>
+      </div>
+      <div class="c5">
+        <p class="cap" style="margin-top:9mm"><b>Crescents with straight-line areas.</b> Draw a right-angled isosceles triangle inside a semicircle. Now draw semicircles on its two shorter sides. The two orange crescents, the lunes, have exactly the same total area as the blue triangle. No π is needed to prove it: the curved parts cancel out.</p>
+        <div class="quote" style="margin-top:5mm">Anaxagoras, indeed, wrote on the squaring of the circle while in prison.<span class="who-said">Plutarch, <i>On Exile</i>, about 500 years later</span></div>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span></span></div>
+        <h3>Why the lunes equal the triangle <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>Let the two short sides be \(a\) and the long side \(c\), so \(c^2 = 2a^2\) by Pythagoras. A semicircle on a side of length \(s\) has area \(\tfrac{\pi}{8}s^2\), so</p>
+        \[ \text{two small semicircles} = 2 \times \tfrac{\pi}{8}a^2 = \tfrac{\pi}{8}c^2 = \text{big semicircle}. \]
+        <p>The two small semicircles and the big semicircle share the same two curved segments. Take those segments away from both sides: the lunes are left on one side and the triangle on the other, so they have equal areas.</p>
+        <h3 style="margin-top:2mm">Exhaustion, an early limit <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>An \(n\)-sided polygon inside a circle of radius 1 has area \(\tfrac{n}{2}\sin\tfrac{2\pi}{n}\): 2, 2.828, 3.061, 3.121, 3.137 for \(n = 4, 8, 16, 32, 64\). The gap to π shrinks to zero as \(n\) grows, which is a limit, 1,900 years before calculus.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box" style="background:var(--cream)">
+          <h3>The first circle-squarers</h3>
+          <p style="margin:0">To "square the circle" means to construct, with only a straight edge and compasses, a square with exactly the same area as a given circle. The philosopher Anaxagoras tried it in an Athenian prison. By 414 BCE it was already a joke: in Aristophanes' comedy <i>The Birds</i>, a pompous surveyor announces he will square the circle with a ruler. It was finally proved impossible in 1882 (Part 5).</p>
+        </div>
+        <div class="fact">The Greeks thought of π as a <b>ratio between lengths</b>, not as a number. They wrote "the circumference has to the diameter a ratio less than 22 to 7", never "π = 3.14".</div>
+      </div>
+    </div>
+
+    <div class="box" style="position:absolute;left:0;right:0;bottom:0;background:var(--cream)">
+      <h3>Three famous impossible problems</h3>
+      <p class="small" style="margin-bottom:2mm">Using only a straight edge and compasses, the Greeks tried to (1) draw a square with the same area as a circle, (2) draw a cube with exactly twice the volume of another, and (3) cut any angle into three equal parts. All three defeated everyone for more than 2,000 years. Pierre Wantzel proved the cube and the angle impossible in 1837; the circle held out until 1882 (Part 5).</p>
+      <figure class="fig-fill"><include src="@dg/p2-three-problems.svg"/></figure>
+    </div>
+  </div>
+</article>

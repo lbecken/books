@@ -17,6 +17,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 IMG = ROOT / "assets" / "images"
 UA = "PiBookPictureFetcher/1.0 (personal, non-commercial educational book)"
+# Wikimedia serves thumbnails only at these widths (mediawiki.org/wiki/Common_thumbnail_sizes);
+# other widths, and repeated requests for originals, are refused with HTTP 429.
+STEPS = [250, 330, 500, 960, 1280, 1920, 3840]
+
+
+def snap(width: int) -> int:
+    return next((w for w in STEPS if w >= width), STEPS[-1])
 
 
 def fetch(entry: dict) -> Path:
@@ -29,8 +36,7 @@ def fetch(entry: dict) -> Path:
         return out
     q = urllib.parse.quote(name.replace(" ", "_"))
     url = f"https://commons.wikimedia.org/wiki/Special:FilePath/{q}"
-    if entry.get("width"):
-        url += f"?width={entry['width']}"
+    url += f"?width={snap(int(entry.get('width', 1920)))}"
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     for attempt in range(4):
         try:
@@ -39,7 +45,7 @@ def fetch(entry: dict) -> Path:
             out.write_bytes(data)
             return out
         except Exception as e:  # noqa: BLE001
-            wait = 5 * (attempt + 1)
+            wait = 20 * (attempt + 1)
             print(f"  retry {entry['id']} in {wait}s ({e})")
             time.sleep(wait)
     raise RuntimeError(f"could not fetch {entry['id']}")
@@ -55,7 +61,7 @@ def main() -> None:
             continue
         p = fetch(e)
         print(f"ok {e['id']:<28} {p.name} {p.stat().st_size // 1024} KB")
-        time.sleep(2)
+        time.sleep(4)
 
 
 if __name__ == "__main__":

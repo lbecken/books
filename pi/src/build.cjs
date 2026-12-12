@@ -55,10 +55,13 @@ function expand(html, fileDir) {
     if (!fs.existsSync(p)) throw new Error(`include not found: ${src}`);
     return fs.readFileSync(p, 'utf8').replace(/<\?xml[^>]*\?>/, '');
   });
-  html = html.replace(/@img\//g, rel(path.join(ROOT, 'assets', 'images')) + '/');
+  html = html.replace(/@img\//g, 'img/');
   html = html.replace(/@dg\//g, rel(path.join(ROOT, 'assets', 'diagrams')) + '/');
   return html;
 }
+
+// ---------- print copies of the pictures (build/img) ----------
+execFileSync('python3', [path.join(SRC, 'scripts', 'optimise_images.py')], { stdio: 'inherit' });
 
 // ---------- assemble ----------
 const only = args.only ? new Set(String(args.only).split(',')) : null;

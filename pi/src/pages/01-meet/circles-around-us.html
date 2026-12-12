@@ -1,0 +1,70 @@
+<!-- Part 1.1 · Circles all around us; constant width (50p, 20p, Reuleaux). Coin widths: Royal Mint (27.30 mm, 21.40 mm).
+     Wheel: research 01 §1.1. Edge lengths and areas computed in diagrams/part1.py. -->
+<article class="page" id="circles-around-us" data-spread-start data-toc="Circles all around us">
+  <div class="live">
+    <div class="kicker">The perfect shape</div>
+    <h1>Circles all around us</h1>
+    <p class="standfirst" style="max-width:165mm">Wheels and coins, clocks and plates, domes and ripples: circles are everywhere. People have built with them for more than five thousand years. <b>But not everything that rolls is a circle, and the difference turns out to involve π.</b></p>
+
+    <figure class="photo" style="height:86mm;margin-top:5mm"><img src="@img/pantheon-dome.jpg" alt="The dome of the Pantheon in Rome" style="object-position:50% 40%"></figure>
+    <p class="cap" style="margin-top:1.6mm"><b>The Pantheon, Rome</b>, finished around 125 CE. Its concrete dome is 43.3 metres across, and the floor is 43.3 metres below the round opening at the top, the oculus, so a giant ball would fit exactly inside. It is still the largest dome ever built of unreinforced concrete. Photo: Livioandronico2013, CC BY-SA 4.0.</p>
+
+    <div class="cols2" style="margin-top:4mm">
+      <h3>The oldest wheel</h3>
+      <p>The oldest wheel yet found was dug out of the Ljubljana Marshes in Slovenia. It is a solid wooden disc about 70&nbsp;cm across, with a 1.2-metre oak axle, and radiocarbon dating puts it at more than 5,100 years old. Whoever made it needed a round wheel, but did not need to know anything about π.</p>
+      <h3>Drawing a perfect circle</h3>
+      <p>A circle is all the points at the same distance from a centre, so you can draw one with a peg and a taut string, or with a pair of compasses. Greek geometers allowed themselves only two tools, a straight edge and compasses, and built their whole geometry from lines and circles.</p>
+      <h3>Why build in circles?</h3>
+      <p>A circle is the same width in every direction, so a wheel rolls smoothly and a lid fits any way round. It wraps the most area inside the shortest boundary, which saves material in tanks and pipes, and a round dome or tunnel has no corners where stresses can gather.</p>
+    </div>
+
+    <div style="position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:70mm 1fr;column-gap:6mm;align-items:end">
+      <figure class="photo" style="height:40mm"><img src="@img/stonehenge.jpg" alt="Stonehenge" style="object-position:50% 55%"></figure>
+      <p class="cap"><b>Stonehenge, Wiltshire.</b> Its ring of great sarsen stones, about 33 metres across, was raised around 2500 BCE. Laying out a large circle needs nothing more than a rope and a stake at the centre. Photo: garethwiscombe, CC BY-SA 2.0.</p>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="circles-around-us-2">
+  <div class="live">
+    <div class="grid" style="row-gap:6mm">
+      <div class="c12">
+        <h2>Round, but not a circle</h2>
+        <p style="max-width:172mm">Look closely at a 20p or a 50p. They have seven slightly curved sides, yet they roll through coin slots as smoothly as round coins. The secret is that they are <b>curves of constant width</b>: measured between two parallel rulers, a 50p is 27.30&nbsp;mm across whichever way you turn it.</p>
+        <figure class="fig-fill" style="margin:3mm auto 0;width:128mm"><include src="@dg/p1-constant-width.svg"/></figure>
+      </div>
+      <div class="c7">
+        <h3>π hides in the 50p</h3>
+        <p>In 1860 the French mathematician Joseph-Émile Barbier proved a surprising theorem: <b>every curve of constant width has a perimeter of exactly π × its width</b>, just like a circle. So the edge of a 50p is π × 27.30 ≈ 85.8&nbsp;mm long, and the edge of a 20p (21.40&nbsp;mm wide) is π × 21.40 ≈ 67.2&nbsp;mm.</p>
+        <h3>The Reuleaux triangle</h3>
+        <p>The simplest constant-width shape after the circle has three sides. Draw an equilateral triangle and, from each corner, draw the arc joining the other two corners. Named after the German engineer Franz Reuleaux, it turns up in the rotor of the Wankel car engine and in drill bits that cut almost-square holes.</p>
+      </div>
+      <div class="c5">
+        <figure class="fig-fill" style="width:52mm;margin:0 auto"><include src="@dg/p1-reuleaux.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>A Reuleaux triangle of width w.</b> Each curved side is part of a circle centred on the opposite corner.</p>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>The perimeter of a Reuleaux triangle <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>Each side is an arc of radius \(w\) with an angle of 60° at its centre, so its length is \(\tfrac{60}{360} \times 2\pi w = \tfrac{\pi w}{3}\). Three sides make</p>
+        \[ 3 \times \frac{\pi w}{3} = \pi w, \]
+        <p>exactly the circumference of a circle of diameter \(w\).</p>
+        <h3 style="margin-top:2mm">Less area, same width <span class="lvl uni" style="transform:scale(.85)">Beyond</span></h3>
+        <p>Its area is \(\tfrac12(\pi - \sqrt3)\,w^2 \approx 0.705\,w^2\), against \(0.785\,w^2\) for the circle: about 90%. No constant-width shape has a smaller area (the Blaschke–Lebesgue theorem); the circle has the largest.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box try">
+          <div class="box-head">Try it: a shape that isn't round</div>
+          <p style="margin:0">Draw an equilateral triangle with 6&nbsp;cm sides on card. Set your compasses to 6&nbsp;cm and, from each corner, draw the arc between the other two. Cut it out and measure its width between two books in every direction: always 6&nbsp;cm.</p>
+        </div>
+        <div class="box myth">
+          <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict half">Half true</span></div>
+          <p style="margin:0"><b>"Only circles roll smoothly."</b> As rollers under a plank, any constant-width shape works. As a wheel on an axle, only a circle does: the centre of a Reuleaux wheel would bob up and down.</p>
+        </div>
+      </div>
+    </div>
+    <div class="fact" style="position:absolute;left:0;right:0;bottom:0">Why are most manhole covers round? A circular cover cannot fall down its own hole, however you tip it, because it is the same width in every direction. A square cover could slip through diagonally. A cover in the shape of a Reuleaux triangle would be safe too.</div>
+
+  </div>
+</article>

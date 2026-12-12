@@ -1,0 +1,75 @@
+<!-- Part 2.1 · Babylon and Egypt. Facts: research 01 §2.1–2.4. Numbers: diagrams/part2.py and session checks. -->
+<article class="page" id="clay-papyrus" data-spread-start data-toc="Clay and papyrus">
+  <div class="live">
+    <div class="kicker">Babylon and Egypt · c. 1900–1550 BCE</div>
+    <h1>Clay and papyrus</h1>
+    <p class="standfirst" style="max-width:165mm">The oldest calculations with circles were not made by philosophers but by scribes, working out the areas of fields and the volumes of grain stores. <b>On clay tablets from Mesopotamia and a papyrus roll from Egypt we can watch the first values of π take shape.</b></p>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c5">
+        <figure class="photo" style="height:80mm;margin-top:3mm;background:none"><!-- shadow baked into the picture --><img src="@img/ybc7289-obverse.jpg" alt="Babylonian clay tablet YBC 7289" style="object-fit:contain"></figure>
+        <p class="cap" style="margin-top:1.6mm"><b>A school tablet</b> from Babylonia, about 1800–1600 BCE, no bigger than the palm of a hand (YBC 7289, Yale). It shows a square and its diagonals. The numbers, written in base 60 with a reed pressed into wet clay, give √2 correct to five decimal places. The same scribes calculated with circles.</p>
+        <div class="fact" style="margin-top:4mm">Babylonian writing is called <b>cuneiform</b>, from the Latin <i>cuneus</i>, "wedge": every mark is the wedge-shaped dent of a cut reed.</div>
+      </div>
+      <div class="c7">
+        <h3>Working from the circumference</h3>
+        <p>Babylonian scribes did not start from the radius as we do. They measured round a circle and used a rule from their tables of constants: <b>area = circumference² × 0;5</b>. In base 60, 0;5 means 5⁄60, or 1⁄12. The rule is exactly right if π = 3, and that was the value in everyday use.</p>
+        <h3>A better value from Susa</h3>
+        <p>In 1933 French archaeologists dug up a set of tablets at Susa, in what is now Iran. One of them, now in the Louvre, lists constants for geometry. It says that a hexagon drawn inside a circle has a perimeter of <b>0;57,36</b> times the circle's circumference. That is 24⁄25. Since the hexagon's perimeter is exactly three diameters, the circumference must be 3⅛ diameters: <b>π = 3.125</b>.</p>
+        <h3>Ahmes and the square of 8</h3>
+        <p>In Egypt, the scribe Ahmes copied a book of maths problems around 1550 BCE. To find the area of a round field, he took away a ninth of the diameter and squared what was left. For a field 9 units across, that gives 8 × 8 = 64. It is the same as using <b>π = 256⁄81 ≈ 3.1605</b>, less than 1% too big.</p>
+        <h3>Granaries and baskets</h3>
+        <p>The same rule fills the papyrus's problems about cylindrical granaries. A second papyrus, now in Moscow, asks for the surface of a curved "basket". Some scholars read it as a hemisphere, which would make it the oldest known curved surface area, but others disagree.</p>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:112mm 1fr;column-gap:6mm;align-items:end">
+      <figure class="fig-fill"><include src="@dg/p2-susa.svg"/></figure>
+      <p class="cap"><b>The Susa ratio.</b> A hexagon inside a circle has a perimeter of exactly three diameters. The Susa tablet says it is 24⁄25 of the circumference, so the circumference is 3 ÷ 24⁄25 = 3⅛ diameters. The true value is 3.1416…: the Babylonians were only 0.5% short.</p>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="clay-papyrus-2">
+  <div class="live">
+    <div class="grid" style="row-gap:6mm">
+      <div class="c7">
+        <h2>Problem 48: a square or a circle?</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p2-rhind-octagon.svg"/></figure>
+        <p class="cap" style="margin-top:1.6mm"><b>One possible origin of Ahmes' rule.</b> Problem 48 shows a figure inside a 9 × 9 square. Cut off its corners and you get an octagon of area 63, very close to both the circle (63.6) and to 8 × 8 = 64. This is a modern reconstruction: the papyrus itself never explains the rule.</p>
+      </div>
+      <div class="c5">
+        <figure class="photo" style="height:42mm"><img src="@img/rhind-detail.jpg" alt="Detail of the Rhind Papyrus"></figure>
+        <p class="cap" style="margin-top:1.4mm"><b>Over five metres long.</b> The papyrus was a roll about 32&nbsp;cm high. It is now in two pieces in the British Museum; fragments of the missing middle are in the Brooklyn Museum in New York.</p>
+        <figure class="photo" style="height:36mm;margin-top:4mm"><img src="@img/moscow-papyrus.jpg" alt="The Moscow Mathematical Papyrus"></figure>
+        <p class="cap" style="margin-top:1.4mm"><b>The Moscow Papyrus</b>, about 1850 BCE, is in the Pushkin Museum. This photograph shows its famous Problem 14, the volume of a cut-off pyramid.</p>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl ks3">KS3</span><span class="lvl gcse">GCSE</span></span></div>
+        <h3>Ahmes' rule as a value of π <span class="lvl ks3" style="transform:scale(.85)">KS3</span></h3>
+        <p>For a circle of diameter \(d\), the rule gives area \(\left(\tfrac89 d\right)^2 = \tfrac{64}{81}d^2\). The true area is \(\pi\left(\tfrac d2\right)^2 = \tfrac{\pi}{4}d^2\). Setting them equal:</p>
+        \[ \frac{\pi}{4} = \frac{64}{81} \quad\Rightarrow\quad \pi = \frac{256}{81} = 3.1605\ldots \]
+        <p>That is 0.6% too big. For Ahmes' field, the true area is \(\pi \times 4.5^2 \approx 63.6\), against his 64.</p>
+        <h3 style="margin-top:2mm">Counting in sixties <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>In base 60, the digits after the semicolon are sixtieths, then 3600ths:</p>
+        \[ 0;57,36 = \frac{57}{60} + \frac{36}{3600} = 0.96 = \frac{24}{25}. \]
+        <p>We still count in sixties every day: 60 seconds, 60 minutes, 360 degrees.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="who" style="grid-template-columns:19mm 1fr">
+          <div class="portrait" style="width:19mm;height:19mm"><img src="@img/rhind-detail.jpg" alt="" style="object-position:30% 50%"></div>
+          <div>
+            <div class="name">Ahmes</div>
+            <div class="dates">Fl. c. 1550 BCE · Thebes, Egypt</div>
+          </div>
+          <div style="grid-column:1 / -1;margin-top:2mm">The scribe who copied the Rhind Papyrus, and one of the first people in the history of mathematics whose name we know. He says he copied it from a book written in the reign of King Amenemhat III, about 300 years earlier.</div>
+        </div>
+        <div class="box try">
+          <div class="box-head">Try it: an Egyptian circle</div>
+          <p style="margin:0">On 1&nbsp;cm squared paper, draw a circle 9&nbsp;cm across and, beside it, a square 8&nbsp;cm wide. Count the squares inside the circle (count part-squares that are more than half inside). Is Ahmes right that the two areas are about the same?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

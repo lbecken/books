@@ -21,6 +21,7 @@
       "title": "Meet π",
       "files": [
         "01-meet/opener.html",
+        "01-meet/circles-around-us.html",
         "01-meet/what-is-pi.html",
         "01-meet/same-pi.html",
         "01-meet/circle-area.html",
@@ -32,7 +33,13 @@
       "id": "ancient",
       "title": "The Ancient Hunt",
       "files": [
-        "02-ancient/archimedes-polygon.html"
+        "02-ancient/opener.html",
+        "02-ancient/clay-papyrus.html",
+        "02-ancient/thirty-cubits.html",
+        "02-ancient/squeezing.html",
+        "02-ancient/archimedes-man.html",
+        "02-ancient/archimedes-polygon.html",
+        "02-ancient/sphere-tomb.html"
       ]
     },
     {

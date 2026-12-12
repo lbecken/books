@@ -112,7 +112,7 @@ Each entry gives the story, the pictures and diagrams, the maths boxes with thei
 
 *Opener art:* a photograph-style grid of everyday circles (wheel, coin, clock, pizza, Moon), drawn as clean vector silhouettes, each labelled with its measured C ÷ d.
 
-**1.1 Circles all around us.** Why circles matter: the 5,150-year-old Ljubljana wheel (the oldest known), compasses, the Pantheon's oculus, Stonehenge (a ring, not a true circle), the London Eye. Then a twist: *round is not the same as circular*. The 20p and 50p are curves of constant width, and by Barbier's theorem their edge is exactly π × width, like a circle's; manhole covers and the Reuleaux triangle.
+**1.1 Circles all around us.** (built) Why circles matter: the 5,150-year-old Ljubljana wheel (the oldest known), compasses, the Pantheon's oculus, Stonehenge (a ring, not a true circle), the London Eye. Then a twist: *round is not the same as circular*. The 20p and 50p are curves of constant width, and by Barbier's theorem their edge is exactly π × width, like a circle's; manhole covers and the Reuleaux triangle.
 - *Visuals:* photos (Pantheon, Stonehenge, compasses); the Reuleaux triangle construction (drawn); the 50p's edge computed (width to be checked with the Royal Mint).
 - *Maths* [GCSE] constructing a Reuleaux triangle; [Beyond] Barbier's theorem.
 - *Boxes:* Try it: roll a book on three 50p coins. Myth or fact: "only circles roll smoothly".
@@ -141,27 +141,27 @@ Each entry gives the story, the pictures and diagrams, the maths boxes with thei
 
 *Opener art:* the Rhind Mathematical Papyrus (free 750 px scan, used at modest size on a papyrus-tinted page), with a translation of Problem 50 set beside it.
 
-**2.1 Clay and papyrus.** The first values of π: Old Babylonian scribes used π = 3 (area = C²/12, "0;5"); the Susa tablet TMS 3 (Louvre Sb 13089) gives 3⅛ via a hexagon; Ahmes' Rhind Papyrus (copied c. 1550 BCE from a text of c. 1850 BCE; British Museum EA 10057–8) squares a circle as (8/9 d)², giving 256/81 ≈ 3.1605. Problem 48's octagon is a modern reconstruction (flagged).
+**2.1 Clay and papyrus.** (built) The first values of π: Old Babylonian scribes used π = 3 (area = C²/12, "0;5"); the Susa tablet TMS 3 (Louvre Sb 13089) gives 3⅛ via a hexagon; Ahmes' Rhind Papyrus (copied c. 1550 BCE from a text of c. 1850 BCE; British Museum EA 10057–8) squares a circle as (8/9 d)², giving 256/81 ≈ 3.1605. Problem 48's octagon is a modern reconstruction (flagged).
 - *Visuals:* Rhind papyrus scan; the 9 × 9 square with the octagon (drawn); a hexagon-in-circle drawing for the Susa ratio 24/25 (no free photo of the tablet); YBC 7289 photo (CC0) to show what a tablet looks like.
 - *Maths* [KS3] (8/9 × 9)² = 64 vs π × 4.5²; [GCSE] percentage errors; [GCSE] sexagesimal 0;57,36 = 24/25.
 - *Boxes:* Who was Ahmes. Try it: Egyptian method for a circle of diameter 9. Sources: 01 §2.
 
-**2.2 "Thirty cubits round".** π = 3 in practice: Babylon, early China (*Nine Chapters*) and 1 Kings 7:23 / 2 Chronicles 4:2 (the molten sea). Maimonides (c. 1168): the true ratio "cannot be known precisely". The qav/qaveh 111/106 "code" is first documented only in 1962 (Munk).
+**2.2 "Thirty cubits round".** (built) π = 3 in practice: Babylon, early China (*Nine Chapters*) and 1 Kings 7:23 / 2 Chronicles 4:2 (the molten sea). Maimonides (c. 1168): the true ratio "cannot be known precisely". The qav/qaveh 111/106 "code" is first documented only in 1962 (Munk).
 - *Visuals:* reconstruction drawing of the bronze basin with inner and outer diameters; quotation panel (KJV).
 - *Maths* [KS3] what diameter is consistent with C = 30 at π = 3.14159 (9.55 cubits); [GCSE] thickness argument.
 - *Boxes:* Myth or fact: "The Bible says π = 3" (half true: round numbers, not a definition). Myth: the gematria secret code. Sources: 01 §3.
 
-**2.3 The Greeks and the method of exhaustion.** Antiphon and Bryson squeezing the circle with polygons; Hippocrates of Chios squares his lunes (c. 440 BCE), the first curved area found exactly; Anaxagoras squaring the circle in prison (Plutarch); Euclid XII.2.
+**2.3 The Greeks and the method of exhaustion.** (built) Antiphon and Bryson squeezing the circle with polygons; Hippocrates of Chios squares his lunes (c. 440 BCE), the first curved area found exactly; Anaxagoras squaring the circle in prison (Plutarch); Euclid XII.2.
 - *Visuals:* the lunes of Hippocrates (drawn, with equal shaded areas); polygons doubling inside a circle; Byrne's colour Euclid page.
 - *Maths* [GCSE] the lune proof with Pythagoras; [A level] exhaustion as an early limit. Sources: 01 §5.1–5.3.
 
-**2.4 Archimedes of Syracuse.** The man: Syracuse, levers and the Archimedes screw, war machines, the bath story (legend, label it), the Roman siege of 212 BCE; "Do not disturb my circles" is a later invention (oldest form: Valerius Maximus); the Archimedes Palimpsest (Walters Art Museum, CC BY scans).
+**2.4 Archimedes of Syracuse.** (built) The man: Syracuse, levers and the Archimedes screw, war machines, the bath story (legend, label it), the Roman siege of 212 BCE; "Do not disturb my circles" is a later invention (oldest form: Valerius Maximus); the Archimedes Palimpsest (Walters Art Museum, CC BY scans).
 - *Visuals:* Fetti portrait; Palimpsest page; drawing of an Archimedes screw; map of Syracuse.
 - *Boxes:* Myth or fact: his last words; Eureka. Sources: 01 §5.4–5.7.
 
-**2.5 Trapping π: the 96-sided polygon** (built). 
+**2.5 Trapping π: the 96-sided polygon.** (built)
 
-**2.6 The sphere, the cylinder and the lost tomb.** *On the Sphere and Cylinder*: sphere = ⅔ of its cylinder in both volume and surface; the tomb with sphere and cylinder found overgrown by Cicero in 75 BCE (*Tusculan Disputations*); then Heron and Ptolemy (377/120 = 3;8,30 = 3.14167).
+**2.6 The sphere, the cylinder and the lost tomb.** (built) *On the Sphere and Cylinder*: sphere = ⅔ of its cylinder in both volume and surface; the tomb with sphere and cylinder found overgrown by Cicero in 75 BCE (*Tusculan Disputations*); then Heron and Ptolemy (377/120 = 3;8,30 = 3.14167).
 - *Visuals:* sphere in cylinder (drawn, 3-D); Benjamin West's or Barbotti's "Cicero discovering the tomb of Archimedes" (PD); the 3 : 2 ratios as stacked bars.
 - *Maths* [GCSE] V and A of sphere vs cylinder, ratio 2 : 3; [A level] the hat-box idea (full treatment in 7.3). Sources: 01 §5.5, 5.8–5.9.
 
@@ -502,7 +502,7 @@ The four research files (about 400 KB, every claim tagged and sourced) overturne
 | Phase | Content | Pages |
 |---|---|---|
 | 0 ✔ | Pipeline, design system, sample spreads | 13 |
-| 1 (in progress) | Front matter, Part 1 (4 of 5 spreads done), Part 2 | ~35 |
+| 1 ✔ | Front matter, Part 1, Part 2 | 37 |
 | 2 | Parts 3–4 | ~35 |
 | 3 | Parts 5–6 | ~25 |
 | 4 | Part 7 | ~38 |

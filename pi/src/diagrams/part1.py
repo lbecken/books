@@ -383,3 +383,65 @@ def same_perimeter() -> SVG:
 
 if __name__ == "__main__":
     same_perimeter().save("p1-same-perimeter.svg")
+
+
+# ------------------------------------------------------------------ curves of constant width
+def reuleaux_points(n: int, w: float, cx: float, cy: float, rot: float = -math.pi / 2, steps: int = 24):
+    """Reuleaux polygon with n (odd) vertices and width w: each side is an arc centred on the opposite vertex."""
+    R = w / (2 * math.cos(math.pi / (2 * n)))          # circumradius of the underlying regular n-gon
+    V = [(cx + R * math.cos(rot + 2 * math.pi * k / n), cy + R * math.sin(rot + 2 * math.pi * k / n)) for k in range(n)]
+    pts = []
+    for k in range(n):
+        a, b = V[k], V[(k + 1) % n]
+        o = V[(k + (n + 1) // 2) % n]                    # opposite vertex
+        a0 = math.atan2(a[1] - o[1], a[0] - o[0])
+        a1 = math.atan2(b[1] - o[1], b[0] - o[0])
+        d = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+        for i in range(steps):
+            t = a0 + d * i / steps
+            pts.append((o[0] + w * math.cos(t), o[1] + w * math.sin(t)))
+    return pts, V
+
+
+def reuleaux_triangle() -> SVG:
+    W, H = 60, 56
+    s = SVG(W, H)
+    w = 40
+    pts, V = reuleaux_points(3, w, 30, 30)
+    s.poly(pts, fill=TINT2, stroke=ACCENT, sw=0.6)
+    s.poly(V, fill="none", stroke=INK, sw=0.3, stroke_dasharray="0.9 0.7")
+    for v in V:
+        s.dot(*v, 0.8, fill=INK)
+    # show one arc's centre and radius
+    s.line(*V[0], *V[1], stroke=NAVY, sw=0.35)
+    s.text((V[0][0] + V[1][0]) / 2 + 2.4, (V[0][1] + V[1][1]) / 2 - 1, "w", size=8, family="serif", italic=True, weight=600, fill=NAVY)
+    return s
+
+
+def constant_width() -> SVG:
+    """A Reuleaux heptagon (the shape of a 50p) between two parallel lines, in three positions."""
+    W, H = 120, 40
+    s = SVG(W, H)
+    w = 28
+    top, bot = 5, 5 + w
+    s.line(0, top, W, top, stroke=INK, sw=0.45)
+    s.line(0, bot, W, bot, stroke=INK, sw=0.45)
+    for i, rot in enumerate([-math.pi / 2, -math.pi / 2 + 0.18, -math.pi / 2 + 0.36]):
+        cx = 20 + i * 40
+        pts, _ = reuleaux_points(7, w, cx, (top + bot) / 2, rot)
+        ys = [p[1] for p in pts]
+        dy = top - min(ys)
+        pts = [(x, y + dy) for x, y in pts]
+        s.poly(pts, fill=TINT2, stroke=ACCENT, sw=0.55)
+    s.text(W - 1, bot + 4.4, "the gap is always the same: 27.3 mm for a 50p", size=6, anchor="end", fill=INK2)
+    return s
+
+
+if __name__ == "__main__":
+    reuleaux_triangle().save("p1-reuleaux.svg")
+    constant_width().save("p1-constant-width.svg")
+    for name, w in [("50p", 27.30), ("20p", 21.40)]:
+        print(f"{name}: width {w} mm, edge = pi x width = {math.pi * w:.2f} mm")
+    s3 = 1.0
+    print("Reuleaux triangle area / circle area (same width):", ((math.pi - math.sqrt(3)) / 2) / (math.pi / 4))
+    print("Reuleaux triangle area (w=1):", (math.pi - math.sqrt(3)) / 2, " circle:", math.pi / 4)

@@ -1,0 +1,57 @@
+<!-- Part 2.6 · On the Sphere and Cylinder; Cicero finds the tomb; Heron and Ptolemy.
+     Facts: research 01 §5.5, 5.8, 5.9; maths 03 §G6. -->
+<article class="page" id="sphere-tomb" data-spread-start data-toc="The sphere, the cylinder and the lost tomb">
+  <div class="live">
+    <div class="kicker">Archimedes' proudest discovery</div>
+    <h1>The sphere, the cylinder and the lost tomb</h1>
+    <p class="standfirst" style="max-width:165mm">Of all his discoveries, Archimedes was proudest of this: <b>a sphere that just fits inside a cylinder has exactly two-thirds of its volume and two-thirds of its surface.</b> He asked for the shape to be carved on his tomb, and 137 years after his death that carving helped a famous Roman to find it.</p>
+
+    <figure class="photo" style="height:104mm;margin-top:5mm"><img src="@img/cicero-tomb-west.jpg" alt="Painting: Cicero discovering the tomb of Archimedes" style="object-position:50% 45%"></figure>
+    <p class="cap" style="margin-top:1.6mm"><b>Cicero Discovering the Tomb of Archimedes</b>, by Benjamin West, 1804 (Yale University Art Gallery). Workers clear the brambles from a small column topped by a sphere and a cylinder.</p>
+
+    <div class="cols2" style="margin-top:4mm">
+      <h3>Two-thirds, twice</h3>
+      <p>In <i>On the Sphere and Cylinder</i>, Archimedes proved that a sphere's surface is exactly four times the area of its widest circle: 4π<i>r</i>². He also showed that the sphere's volume, and its whole surface, are both exactly ⅔ of those of the cylinder that wraps around it.</p>
+      <h3>Cicero finds the tomb</h3>
+      <p>In 75 BCE the Roman orator Cicero was an official in Sicily. The people of Syracuse told him there was no tomb of Archimedes. Cicero remembered some verses saying a sphere and a cylinder were carved on top, and near one of the city gates he spotted a small column, half hidden in brambles, with exactly that shape. Workers with sickles cleared it, and he could read half of each line of the worn inscription.</p>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="sphere-tomb-2">
+  <div class="live">
+    <div class="grid" style="row-gap:6mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p2-sphere-cylinder.svg"/></figure>
+      </div>
+      <div class="c6">
+        <h2>Peeling the sphere</h2>
+        <p>Here is the beautiful idea behind 4π<i>r</i>². Slice a sphere and its cylinder with two flat cuts. The band cut from the sphere has <b>exactly the same area</b> as the band cut from the cylinder. Near the poles the sphere's band is smaller round, but it is more steeply tilted, so it is wider, and the two effects cancel exactly.</p>
+        <p>So the whole sphere has the same area as the curved side of the cylinder: 2π<i>r</i> × 2<i>r</i> = 4π<i>r</i>². Map-makers still use this fact: an equal-area world map can be made by projecting the globe sideways onto a cylinder.</p>
+        <figure class="fig-fill" style="margin-top:3mm"><include src="@dg/p2-ratios.svg"/></figure>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span></span></div>
+        <h3>Two-thirds <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>The cylinder around a sphere of radius \(r\) has radius \(r\) and height \(2r\):</p>
+        \[ \frac{V_{\text{sphere}}}{V_{\text{cyl}}} = \frac{\tfrac43\pi r^3}{2\pi r^3} = \frac23, \qquad \frac{A_{\text{sphere}}}{A_{\text{cyl}}} = \frac{4\pi r^2}{2\pi r\cdot 2r + 2\pi r^2} = \frac23. \]
+        <h3 style="margin-top:2mm">Equal slices <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>Cut a hemisphere, and a cylinder with a cone removed, at the same height \(z\). The hemisphere's slice is a disc of area \(\pi(r^2 - z^2)\); the other slice is a ring of area \(\pi r^2 - \pi z^2\), exactly the same. Equal slices at every height mean equal volumes, so the hemisphere is \(\pi r^3 - \tfrac13\pi r^3 = \tfrac23\pi r^3\).</p>
+        <figure class="fig-fill" style="width:70mm;margin:1mm auto 0"><include src="@dg/p2-cavalieri.svg"/></figure>
+      </div>
+      <div class="c5 stack">
+        <div class="box try">
+          <div class="box-head">Try it: a ball in a tin</div>
+          <p style="margin:0">Find a ball and a tin or tube it just fits, with the lid touching the ball. Fill the tin with water, push the ball in, then lift it out. About a third of the water is left: the ball pushed out two-thirds, just as Archimedes said.</p>
+        </div>
+        <div class="fact">After Archimedes, the astronomer <b>Ptolemy</b> (about 150 CE) used 3;8,30 in base 60, which is 377⁄120 = 3.14167, correct to three decimal places. <b>Heron</b> quoted even closer bounds from a lost book by Archimedes, but the numbers in the surviving copies are garbled.</div>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:0;right:0;bottom:0">
+      <h3 style="margin-bottom:2mm">The ancient values at a glance</h3>
+      <figure class="fig-fill"><include src="@dg/p2-ancient-values.svg"/></figure>
+    </div>
+  </div>
+</article>
