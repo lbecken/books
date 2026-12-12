@@ -1,0 +1,94 @@
+<!-- Part 7.5 · Calculus meets the circle. Maths 03 §A1, G2; sums computed in diagrams/part7b.py. -->
+<article class="page" id="calculus-circle" data-spread-start data-toc="Calculus meets the circle">
+  <div class="live">
+    <div class="kicker">Integration</div>
+    <h1>Calculus meets the circle</h1>
+    <p class="standfirst" style="max-width:165mm">Archimedes trapped π between polygons. Calculus traps it between rectangles, then lets the rectangles become infinitely thin. <b>The area under a curve is an integral, and some of the simplest integrals in mathematics turn out to equal π.</b></p>
+
+    <div style="margin-top:6mm">
+      <figure class="fig-fill"><include src="@dg/p7-riemann.svg"/></figure>
+      <p class="cap" style="margin-top:1mm"><b>Squeezing π with strips.</b> The quarter circle of radius 1 has area π⁄4. Strips that stay inside it (dark) give too little; strips that poke out (pale) give too much. Four times their areas pin π between two numbers that close in as the strips get thinner.</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <h3>Area as a limit</h3>
+        <p>This is the idea behind the integral. With 1,000 strips the two totals are 3.1396 and 3.1436; with a million they agree to five decimals. In the limit they meet, and the shared value is written</p>
+        <div style="margin:1mm 0">\[ \int_0^1 \sqrt{1 - x^2}\,\mathrm{d}x = \frac{\pi}{4}. \]</div>
+        <p>Newton and Leibniz showed that such limits can often be found exactly, without any strips at all, by undoing differentiation.</p>
+      </div>
+      <div class="c6">
+        <h3>A curve with no circle in sight</h3>
+        <p>The curve <i>y</i> = 1⁄(1 + <i>x</i>²) has no circle in it, yet the area under it from 0 to 1 is also exactly π⁄4, and the area under the whole curve, from −∞ to +∞, is π. The reason is the function arctan, which turns slopes back into angles.</p>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p7-arctan.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">arctan <i>x</i> climbs for ever but never reaches π⁄2: a right angle.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="calculus-circle-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span><span class="lvl further">Further</span></span></div>
+        <h3>The quarter circle by substitution <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>Put \(x = \sin\theta\), so \(\mathrm{d}x = \cos\theta\,\mathrm{d}\theta\) and \(\sqrt{1 - x^2} = \cos\theta\). As \(x\) goes from 0 to 1, \(\theta\) goes from 0 to \(\frac{\pi}{2}\):</p>
+        \[ \int_0^1\sqrt{1-x^2}\,\mathrm{d}x = \int_0^{\pi/2}\cos^2\theta\,\mathrm{d}\theta = \int_0^{\pi/2}\frac{1+\cos2\theta}{2}\,\mathrm{d}\theta = \frac{\pi}{4}. \]
+        <h3 style="margin-top:2mm">Inverse tangent <span class="lvl further" style="transform:scale(.85)">Further</span></h3>
+        <p>Since \(\frac{\mathrm{d}}{\mathrm{d}x}\arctan x = \frac{1}{1+x^2}\),</p>
+        \[ \int_0^1\frac{\mathrm{d}x}{1+x^2} = \arctan 1 = \frac{\pi}{4}, \qquad \int_{-\infty}^{\infty}\frac{\mathrm{d}x}{1+x^2} = \pi. \]
+        <p style="margin:0">Expanding \(\frac{1}{1+x^2}\) as a series and integrating term by term gives \(1 - \frac13 + \frac15 - \cdots\), Mādhava's series (Part 3).</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box" style="background:var(--cream)">
+          <h3>The length of a curve</h3>
+          <p class="small" style="margin:0">Calculus can measure lengths too. The arc of the circle \(y = \sqrt{1-x^2}\) from \(x = 0\) to 1 has length \(\int_0^1 \frac{\mathrm{d}x}{\sqrt{1-x^2}} = \arcsin 1 = \frac{\pi}{2}\): a quarter of the circumference, exactly as it should be.</p>
+        </div>
+        <div class="who" style="grid-template-columns:22mm 1fr">
+          <div class="portrait" style="width:22mm;height:22mm"><img src="@img/newton-portrait.jpg" alt="" style="object-position:50% 25%"></div>
+          <div><div class="name">Isaac Newton</div><div class="dates">1642–1727 · England</div></div>
+          <div style="grid-column:1 / -1;margin-top:1.6mm">One of the two inventors of calculus, who used it to compute π from the area of a slice of circle (<a class="ref" href="#calculus"></a>).</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">Integrals that equal π</h3>
+      <div class="bookcards gallery" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div><b>Half a disc</b>\[ \int_{-1}^{1} 2\sqrt{1-x^2}\,\mathrm{d}x = \pi \]</div>
+        <div><b>The witch of Agnesi</b>\[ \int_{-\infty}^{\infty}\frac{\mathrm{d}x}{1+x^2} = \pi \]</div>
+        <div><b>A half arc</b>\[ \int_{-1}^{1}\frac{\mathrm{d}x}{\sqrt{1-x^2}} = \pi \]</div>
+        <div><b>The bell curve, squared</b>\[ \left(\int_{-\infty}^{\infty} e^{-x^2}\,\mathrm{d}x\right)^{2} = \pi \]</div>
+        <div><b>Sine squared</b>\[ \int_{0}^{\pi}\!\! 2\sin^2 x\,\mathrm{d}x = \pi \]</div>
+        <div class="long"><b>A famous trick question</b>\[ \int_{0}^{1}\frac{x^4(1-x)^4}{1+x^2}\,\mathrm{d}x = \frac{22}{7} - \pi \]</div>
+      </div>
+      <p class="cap" style="margin-top:1.6mm">The last integral is positive, because everything inside it is positive. So 22⁄7 is bigger than π: a one-line proof that the famous fraction is too big. The curve 1⁄(1 + <i>x</i>²) is called the "witch of Agnesi" after Maria Gaetana Agnesi, whose 1748 textbook described it.</p>
+    </div>
+
+    <div style="margin-top:6mm">
+      <table class="data">
+        <thead><tr><th class="num">Strips</th><th class="num">Strips inside (too small)</th><th class="num">Strips poking out (too big)</th><th class="num">Gap</th></tr></thead>
+        <tbody>
+          <tr><td class="num">4</td><td class="num mono">2.4957</td><td class="num mono">3.4957</td><td class="num">1</td></tr>
+          <tr><td class="num">16</td><td class="num mono">2.9983</td><td class="num mono">3.2483</td><td class="num">0.25</td></tr>
+          <tr><td class="num">64</td><td class="num mono">3.1080</td><td class="num mono">3.1705</td><td class="num">0.0625</td></tr>
+          <tr><td class="num">1,000</td><td class="num mono">3.1396</td><td class="num mono">3.1436</td><td class="num">0.004</td></tr>
+          <tr class="hl"><td class="num">1,000,000</td><td class="num mono">3.1415907</td><td class="num mono">3.1415947</td><td class="num">0.000004</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">Four times the total area of the strips. The gap between the two totals is exactly 4 divided by the number of strips.</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6 box try">
+        <div class="box-head">Try it: strips in a spreadsheet</div>
+        <p style="margin:0">Put 0, 0.01, 0.02, …, 1 in column A, <span class="mono">=SQRT(1-A1^2)</span> in column B, and add up column B times 0.01. Multiply by 4. How close to π do you get? Try 0.001.</p>
+      </div>
+      <div class="c6 box myth">
+        <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict fact">Fact</span></div>
+        <p style="margin:0"><b>"22⁄7 − π can be written as an integral."</b> It equals the integral of <i>x</i>⁴(1 − <i>x</i>)⁴⁄(1 + <i>x</i>²) from 0 to 1, which is about 0.00126.</p>
+      </div>
+    </div>
+  </div>
+</article>

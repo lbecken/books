@@ -1,0 +1,78 @@
+<!-- Part 7.6 · The great series race. Maths 03 §A1–A4, A11–A12; correct decimals computed digit by digit (diagrams/part7b.py). -->
+<article class="page" id="series-race" data-spread-start data-toc="The great series race">
+  <div class="live">
+    <div class="kicker">Infinite series</div>
+    <h1>The great series race</h1>
+    <p class="standfirst" style="max-width:165mm">Over six hundred years, mathematicians found dozens of ways to add up π. <b>Some crawl, some sprint. Put them side by side and the whole history of the hunt for digits becomes one picture.</b></p>
+
+    <div style="margin-top:6mm">
+      <figure class="fig-fill"><include src="@dg/p7-race.svg"/></figure>
+      <p class="cap" style="margin-top:1mm"><b>Correct decimals after 1 to 10 terms</b> (computed for this book). Mādhava–Leibniz has not even settled on 3.1 after ten terms. Machin gains about 1.4 decimals a term, Ramanujan 8 and Chudnovsky 14. The AGM is in a different league: it doubles its decimals at every step, reaching 83 after five.</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <h3>Crawling: about 10<sup><i>k</i></sup> terms for <i>k</i> decimals</h3>
+        <p>The Mādhava–Leibniz series and Wallis's product improve by only one decimal for every tenfold increase in work. Mathematicians call this <b>sublinear</b> convergence. They are beautiful, but useless for calculating.</p>
+      </div>
+      <div class="c6">
+        <h3>Running and flying</h3>
+        <p>Arctangent formulas like Machin's, and the series of Ramanujan and the Chudnovskys, gain the same number of decimals with every term: <b>linear</b> convergence. The AGM's error is squared at each step: <b>quadratic</b> convergence. That difference matters more than the speed of any computer.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;grid-template-columns:repeat(4,1fr);column-gap:5mm" data-keep-gap>
+      <div class="stat"><div class="num">×10</div><div class="txt">more terms for each new decimal: Mādhava–Leibniz and Wallis</div></div>
+      <div class="stat"><div class="num">+1.4</div><div class="txt">decimals a term: Machin's formula</div></div>
+      <div class="stat"><div class="num">+14</div><div class="txt">decimals a term: the Chudnovsky series</div></div>
+      <div class="stat"><div class="num">×2</div><div class="txt">decimals at every step: the AGM</div></div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="series-race-2">
+  <div class="live">
+    <h2>The runners</h2>
+    <div class="bookcards gallery" style="margin-top:3mm;grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div><b>Mādhava–Leibniz, c. 1400</b>\[ \tfrac{\pi}{4} = 1 - \tfrac13 + \tfrac15 - \cdots \]<span class="small">0 decimals after 10 terms (<a class="ref" href="#madhava"></a>)</span></div>
+      <div><b>Nīlakaṇṭha, c. 1500</b>\[ \pi = 3 + \tfrac{4}{2\cdot3\cdot4} - \tfrac{4}{4\cdot5\cdot6} + \cdots \]<span class="small">3 decimals after 10 terms (<a class="ref" href="#madhava"></a>)</span></div>
+      <div><b>Wallis, 1655</b>\[ \tfrac{\pi}{2} = \tfrac21\cdot\tfrac23\cdot\tfrac43\cdot\tfrac45\cdots \]<span class="small">2 decimals after 2,000 factors (<a class="ref" href="#wallis"></a>)</span></div>
+      <div><b>Machin, 1706</b>\[ \tfrac{\pi}{4} = 4\arctan\tfrac15 - \arctan\tfrac{1}{239} \]<span class="small">14 decimals after 10 terms (<a class="ref" href="#machin-jones"></a>)</span></div>
+      <div class="long"><b>Ramanujan, 1914</b>\[ \tfrac{1}{\pi} = \tfrac{2\sqrt2}{9801}\sum\tfrac{(4k)!\,(1103+26390k)}{(k!)^4\,396^{4k}} \]<span class="small">77 decimals after 10 terms (<a class="ref" href="#ramanujan"></a>)</span></div>
+      <div class="long xl"><b>Chudnovsky, 1988</b>\[ \tfrac{1}{\pi} = 12\sum\tfrac{(-1)^k(6k)!\,(13591409+545140134k)}{(3k)!\,(k!)^3\,640320^{3k+3/2}} \]<span class="small">141 decimals after 10 terms (<a class="ref" href="#chudnovsky"></a>)</span></div>
+    </div>
+    <p class="cap" style="margin-top:1.6mm">Six runners in the race. The AGM (<a class="ref" href="#agm"></a>) and BBP (<a class="ref" href="#bbp"></a>) formulas are not series of this kind; see Part 6.</p>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">What it takes to reach 100 decimals</h3>
+      <table class="data">
+        <thead><tr><th>Method</th><th class="num">Terms or steps for 100 correct decimals</th></tr></thead>
+        <tbody>
+          <tr><td>Mādhava–Leibniz</td><td class="num">about 10<sup>100</sup> (more than the number of atoms in the observable universe)</td></tr>
+          <tr><td>Machin</td><td class="num">71</td></tr>
+          <tr><td>Ramanujan</td><td class="num">13</td></tr>
+          <tr><td>Chudnovsky</td><td class="num">8</td></tr>
+          <tr class="hl"><td>AGM (Gauss–Legendre)</td><td class="num">6 steps</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">Computed for this book, counting digits that agree with π exactly.</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span><span class="lvl further">Further</span></span></div>
+        <h3>How big is the error? <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>In an <b>alternating</b> series whose terms shrink steadily to 0, the error after stopping is smaller than the first term left out. After \(n\) terms of Mādhava–Leibniz that term is \(\frac{4}{2n+1}\), and the actual error is about half of it, \(\frac1n\). So 10 decimals need about \(10^{10}\) terms.</p>
+        <h3 style="margin-top:2mm">Why Machin is fast <span class="lvl further" style="transform:scale(.85)">Further</span></h3>
+        <p style="margin:0">The \(k\)th term of \(\arctan\frac15\) is \(\frac{1}{(2k+1)\,5^{2k+1}}\). Each term is about \(5^2 = 25\) times smaller than the one before, so each adds \(\log_{10}25 \approx 1.4\) decimals. The \(\frac{1}{239}\) series shrinks 57,121 times a term and hardly matters after the first.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box try">
+          <div class="box-head">Try it: race two series</div>
+          <p style="margin:0">On a calculator, add up the first five terms of Mādhava–Leibniz and multiply by 4. Then add the first five terms of Nīlakaṇṭha's series. Which is closer to π? (You should get 3.3397 and 3.1427.)</p>
+        </div>
+        <div class="fact">Mādhava himself knew how to rescue his slow series: adding a small correction at the end gives 12 decimals from just 50 terms (<a class="ref" href="#madhava"></a>).</div>
+      </div>
+    </div>
+  </div>
+</article>

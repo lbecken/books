@@ -1,0 +1,92 @@
+<!-- Part 7.7 · The bell curve. Maths 03 §A7, N9. Galton board simulated (1,000 balls, 12 rows, fixed seed). -->
+<article class="page" id="bell-curve" data-spread-start data-toc="The bell curve">
+  <div class="live">
+    <div class="kicker">Probability and statistics</div>
+    <h1>The bell curve</h1>
+    <p class="standfirst" style="max-width:165mm">Measure the heights of a thousand people, the errors in a thousand measurements or the marks in a big exam, and the results pile up into the same shape: a bell. <b>Its formula has a π in it, even though the curve has no circle anywhere in sight.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p7-galton.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>A Galton board</b>, simulated for this book. 1,000 balls fall through 12 rows of pins, bouncing left or right at random. They pile up in a bell shape that matches the curve (blue) almost exactly. Francis Galton built the first boards in the 1870s.</p>
+      </div>
+      <div class="c6">
+        <h3>Why bells?</h3>
+        <p>Each ball's final position is the sum of twelve small random bounces. Whenever something is the sum of many small, independent random effects, the results form a bell. Your height depends on hundreds of genes and on your food; a measurement's error is the sum of many tiny disturbances. This idea is called the <b>central limit theorem</b>.</p>
+        <h3>De Moivre and Gauss</h3>
+        <p>In 1733 Abraham de Moivre found the bell curve while working out the chances of getting a given number of heads in many coin tosses. In 1809 Carl Friedrich Gauss used it to describe errors in astronomical measurements, and it is still often called the <b>Gaussian</b> or <b>normal</b> distribution.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6 box try">
+        <div class="box-head">Try it: ten coins</div>
+        <p style="margin:0">Toss ten coins and count the heads. Do it 50 times and draw a bar chart of the results. Most throws give 4, 5 or 6 heads; 0 or 10 are very rare. Combine your results with your class's and watch the bell appear.</p>
+      </div>
+      <div class="c6 fact">The chance of exactly 50 heads in 100 tosses is 7.96%. The bell-curve formula, which has π in it, gives 1⁄√(50π) = 7.98%.</div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">How far out?</h3>
+      <table class="data">
+        <thead><tr><th>Within</th><th class="num">Share of a normal population</th><th class="num">Outside, about</th></tr></thead>
+        <tbody>
+          <tr><td>1 standard deviation</td><td class="num">68.27%</td><td class="num">1 in 3</td></tr>
+          <tr><td>2 standard deviations</td><td class="num">95.45%</td><td class="num">1 in 22</td></tr>
+          <tr><td>3 standard deviations</td><td class="num">99.73%</td><td class="num">1 in 370</td></tr>
+          <tr class="hl"><td>5 standard deviations</td><td class="num">99.99994%</td><td class="num">1 in 1.7 million</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">Particle physicists announce a discovery only when a signal is "five sigma" away from what chance would give, as for the Higgs boson in 2012.</p>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="bell-curve-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c6">
+        <h2>π at the peak</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p7-bell.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>The standard normal curve</b>, <i>y</i> = <span style="white-space:nowrap">1⁄√(2π)</span> × e<sup>−<i>x</i>²⁄2</sup>. About 68% of the area lies within one standard deviation σ of the middle, 95% within two and 99.7% within three. The π makes the total area exactly 1.</p>
+      </div>
+      <div class="c6">
+        <h2>Where the π comes from</h2>
+        <figure class="fig-fill" style="margin-top:2mm"><include src="@dg/p7-bell-rings.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">Spin the bell round to make a hill, <i>z</i> = e<sup>−(<i>x</i>² + <i>y</i>²)</sup>. Its contour lines are circles, so the hill can be sliced into rings, and every ring brings a 2π.</p>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>The normal distribution <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>For a normal distribution with mean \(\mu\) and standard deviation \(\sigma\), \(X \sim N(\mu, \sigma^2)\), the curve is</p>
+        \[ f(x) = \frac{1}{\sigma\sqrt{2\pi}}\,e^{-(x-\mu)^2/2\sigma^2}. \]
+        <h3 style="margin-top:2mm">The polar-coordinates trick <span class="lvl uni" style="transform:scale(.85)">Beyond</span></h3>
+        <p>Let \(I = \int_{-\infty}^{\infty}e^{-x^2}\mathrm{d}x\). Multiply two copies and switch to polar coordinates, where the ring at radius \(r\) has length \(2\pi r\):</p>
+        \[ I^2 = \iint e^{-(x^2+y^2)}\,\mathrm{d}x\,\mathrm{d}y = \int_0^{2\pi}\!\!\int_0^{\infty} e^{-r^2}\,r\,\mathrm{d}r\,\mathrm{d}\theta = 2\pi \times \tfrac12 = \pi. \]
+        <p style="margin:0">So \(I = \sqrt{\pi}\), and rescaling gives the \(\sqrt{2\pi}\) in the bell curve.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box myth">
+          <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict myth">Myth</span></div>
+          <p style="margin:0"><b>"π is in the bell curve because the curve is round."</b> The curve itself is not round at all. π comes from the two-dimensional hill, which is.</p>
+        </div>
+        <div class="box" style="background:var(--cream)">
+          <h3>An exact answer with no formula</h3>
+          <p class="small" style="margin:0">The function e<sup>−<i>x</i>²</sup> has no antiderivative that can be written with ordinary functions. Yet the area under the whole curve is known exactly: √π = 1.7724538509… Definite integrals can be exact even when there is no formula for the indefinite one.</p>
+        </div>
+        <div class="stat"><div class="num">0.3989</div><div class="txt">The height of the peak of the standard bell curve: 1⁄√(2π).</div></div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p7-bell-sigmas.svg"/></figure>
+      </div>
+      <div class="c6">
+        <h3>Wide and narrow bells</h3>
+        <p>A bigger standard deviation σ spreads the bell out and makes it lower, because the total area must always be 1. Its peak height is 1⁄(σ√(2π)): halve σ and the peak doubles. Whatever the bell's width, π is always in its height.</p>
+      </div>
+    </div>
+  </div>
+</article>

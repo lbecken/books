@@ -303,3 +303,6 @@ h2, h3, .h2, .h3 { break-after: avoid; break-inside: avoid; }
 .grid[data-keep-gap] > .stat .num { font-size: 21pt; }
 /* variables in capitalised headers stay as written */
 th i, .box-head i, .kicker i { text-transform: none; }
+/* cross-references inside coloured fact panels stay readable */
+.fact a.ref, .fact a.ref * { color: #fff !important; text-decoration: underline; }
+.bookcards.gallery > div.long.xl .katex-display { font-size: 8.4pt; }

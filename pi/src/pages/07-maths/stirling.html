@@ -1,0 +1,99 @@
+<!-- Part 7.8 · Stirling's formula. Maths 03 §A8; values computed with mpmath; coin-toss figures computed exactly. -->
+<article class="page" id="stirling" data-spread-start data-toc="π in factorials">
+  <div class="live">
+    <div class="kicker">Counting</div>
+    <h1>π in factorials</h1>
+    <p class="standfirst" style="max-width:165mm">How many ways can you shuffle a pack of cards? The answer, 52 × 51 × 50 × … × 1, is a 68-digit number. <b>Numbers like this are called factorials, and the best way to estimate them, found in 1730, has π inside it.</b></p>
+
+    <div class="grid" style="margin-top:6mm;column-gap:7mm">
+      <div class="c6">
+        <h3>Factorials</h3>
+        <p>The factorial of <i>n</i>, written <i>n</i>!, is 1 × 2 × 3 × … × <i>n</i>. It counts the ways of putting <i>n</i> different things in order. Factorials grow astonishingly fast: 10! is 3,628,800, and 52! is about 8.07 × 10<sup>67</sup>, so any well-shuffled pack of cards is almost certainly in an order that has never existed before.</p>
+        <h3>De Moivre and Stirling</h3>
+        <p>In 1730 Abraham de Moivre showed that <i>n</i>! is close to a constant times √<i>n</i> × (<i>n</i>⁄<i>e</i>)<sup><i>n</i></sup>. In the same year James Stirling, a Scottish mathematician, found the constant: √(2π). The result is known as <b>Stirling's formula</b>.</p>
+        <div style="font-size:12pt;margin:3mm 0">\[ n! \approx \sqrt{2\pi n}\left(\frac{n}{e}\right)^{n} \]</div>
+      </div>
+      <div class="c6">
+        <figure class="fig-fill"><include src="@dg/p7-stirling.svg"/></figure>
+        <p class="cap" style="margin-top:1mm"><b>Factorials as a staircase.</b> The logarithm of 10! is ln 2 + ln 3 + … + ln 10: the area of the steps. It is close to the area under the curve <i>y</i> = ln <i>x</i>, and that is where the (<i>n</i>⁄<i>e</i>)<sup><i>n</i></sup> comes from.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <h3 style="margin-bottom:2mm">How good is it?</h3>
+      <table class="data">
+        <thead><tr><th class="num"><i>n</i></th><th class="num"><i>n</i>!</th><th class="num">Stirling's formula</th><th class="num">Error</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td class="num">1</td><td class="num">0.922</td><td class="num">7.8%</td></tr>
+          <tr><td class="num">5</td><td class="num">120</td><td class="num">118.02</td><td class="num">1.7%</td></tr>
+          <tr><td class="num">10</td><td class="num">3,628,800</td><td class="num">3,598,696</td><td class="num">0.83%</td></tr>
+          <tr><td class="num">20</td><td class="num">2.4329 × 10<sup>18</sup></td><td class="num">2.4228 × 10<sup>18</sup></td><td class="num">0.42%</td></tr>
+          <tr class="hl"><td class="num">100</td><td class="num">9.3326 × 10<sup>157</sup></td><td class="num">9.3248 × 10<sup>157</sup></td><td class="num">0.083%</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:1.4mm">The error shrinks roughly like 1⁄(12<i>n</i>): 100! has 158 digits, and Stirling's formula gets it within 0.08%.</p>
+    </div>
+
+    <div class="grid" style="margin-top:6mm;grid-template-columns:repeat(4,1fr);column-gap:5mm" data-keep-gap>
+      <div class="stat"><div class="num">6</div><div class="txt">= 3!, the ways to order three people in a queue</div></div>
+      <div class="stat"><div class="num">120</div><div class="txt">= 5!, the ways to arrange five books on a shelf</div></div>
+      <div class="stat"><div class="num">6 weeks</div><div class="txt">is exactly 10! seconds: 3,628,800 of them</div></div>
+      <div class="stat"><div class="num">10<sup>67</sup></div><div class="txt">roughly 52!, the orders of a pack of cards</div></div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="stirling-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span><span class="lvl uni">Beyond</span></span></div>
+        <h3>Logs turn products into sums <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>\(\ln n! = \ln 1 + \ln 2 + \cdots + \ln n\), which is roughly the area under \(y = \ln x\):</p>
+        \[ \int_1^n \ln x\,\mathrm{d}x = n\ln n - n + 1. \]
+        <p>So \(n!\) is roughly \(e \times (n/e)^n\). Comparing the steps with the curve more carefully adds the factor \(\sqrt n\).</p>
+        <h3 style="margin-top:2mm">Where the π comes from <span class="lvl uni" style="transform:scale(.85)">Beyond</span></h3>
+        <p style="margin:0">The constant can be found from Wallis's product (<a class="ref" href="#wallis"></a>), or from the Gaussian integral: \(n! = \int_0^\infty x^n e^{-x}\,\mathrm{d}x\), and near its peak at \(x = n\) the curve \(x^n e^{-x}\) is almost exactly a bell curve, whose area brings in \(\sqrt{2\pi n}\).</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box" style="background:var(--cream)">
+          <h3>Heads and tails</h3>
+          <p class="small" style="margin:0">Stirling's formula shows that the chance of exactly <i>n</i> heads in 2<i>n</i> tosses of a fair coin is about 1⁄√(π<i>n</i>). For 10 tosses (<i>n</i> = 5) the formula gives 25.2%; the exact answer is 252⁄1024 = 24.6%. For 100 tosses: 7.98% against 7.96%.</p>
+        </div>
+        <div class="stat"><div class="num">68 digits</div><div class="txt">in 52!, the number of ways to shuffle a pack: about 8.07 × 10<sup>67</sup>.</div></div>
+        <div class="box try">
+          <div class="box-head">Try it: the factorial key</div>
+          <p style="margin:0">Use the <span class="mono">x!</span> key on a calculator to find 10!, 20! and 69!. What happens at 70!? (Most calculators cannot show numbers of 10<sup>100</sup> or more.)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">Factorials of fractions</h3>
+        <figure class="fig-fill"><include src="@dg/p7-gamma.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">Euler found a smooth curve through 0!, 1!, 2!, 3!, … (today called the gamma function). Halfway between 0! and 1! it passes through √π⁄2.</p>
+      </div>
+      <div class="c6">
+        <h3 style="margin-bottom:2mm">Heads and tails, checked</h3>
+        <table class="data">
+          <thead><tr><th class="num">Tosses</th><th class="num">Chance of exactly half heads</th><th class="num">1⁄√(π<i>n</i>)</th></tr></thead>
+          <tbody>
+            <tr><td class="num">10</td><td class="num">24.61%</td><td class="num">25.23%</td></tr>
+            <tr><td class="num">100</td><td class="num">7.959%</td><td class="num">7.979%</td></tr>
+            <tr class="hl"><td class="num">1,000</td><td class="num">2.523%</td><td class="num">2.523%</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.4mm"><i>n</i> is half the number of tosses. The more tosses, the better the π formula.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c6 box myth">
+        <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict fact">Fact</span></div>
+        <p style="margin:0"><b>"Stirling's formula is never exact."</b> For every <i>n</i> ≥ 1 it gives slightly too little, but the percentage error keeps shrinking, so for big <i>n</i> it is wonderfully accurate.</p>
+      </div>
+      <div class="c6 fact">Factorials can even be extended to fractions. Euler found that (½)! = √π⁄2 = 0.886…, so π turns up again in a "half factorial" (<a class="ref" href="#euler"></a>).</div>
+    </div>
+  </div>
+</article>
