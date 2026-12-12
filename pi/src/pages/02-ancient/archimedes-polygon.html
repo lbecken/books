@@ -1,0 +1,119 @@
+<!-- Part 2 · Spread: Archimedes and the 96-sided polygon.
+     Numbers: diagrams/archimedes.py (computed). History: research/01-history-timeline.md -->
+<article class="page" id="archimedes-polygon" data-spread-start data-toc="Trapping π: the 96-sided polygon">
+  <div class="live">
+    <div class="kicker">Archimedes · c. 250 BCE</div>
+    <h1>Trapping π: the 96&#8209;sided polygon</h1>
+    <p class="standfirst" style="max-width:162mm">About 2,250 years ago, Archimedes of Syracuse found a way to pin π down as tightly as he liked. He could not measure a curve exactly, but he could work out straight lines. So <b>he trapped the circle between two polygons, one inside and one outside, and kept doubling their sides.</b></p>
+
+    <figure style="margin:5mm 0 1mm">
+      <include src="@dg/archimedes-polygons.svg"/>
+    </figure>
+    <p class="cap" style="max-width:150mm"><b>Closing the trap.</b> The circle (black) is always longer than the inside polygon (blue) and shorter than the outside one (orange). Each time the sides double, the two polygons squeeze closer to the circle. By 96 sides they are almost impossible to tell apart.</p>
+
+    <div class="grid" style="margin-top:4mm">
+      <div class="c8 cols2" style="column-gap:var(--gut)">
+        <h3>Caught in a cage</h3>
+        <p>Draw a regular hexagon inside a circle with its corners touching the curve, and another outside with its sides touching it. The circle's circumference must be longer than the inner perimeter and shorter than the outer one. The inner hexagon's perimeter is exactly <b>three diameters</b>, which already proves that π is more than 3. The outer one is about 3.46 diameters. So π lies between 3 and 3.46. The cage is wide, but the answer is certain.</p>
+        <h3>Double, double</h3>
+        <p>Archimedes then cut every side in two, turning the hexagons into 12&#8209;sided polygons that hug the circle more tightly. He did it again (24 sides), again (48) and once more, ending with two 96&#8209;sided polygons. Every step meant long calculations with square roots, worked out by hand using whole numbers and fractions, because decimals had not been invented. Each doubling made the gap about <b>four times smaller</b>.</p>
+        <h3>3<sup>10</sup>⁄<sub>71</sub> and 3<sup>1</sup>⁄<sub>7</sub></h3>
+        <p>His answer, in a short work called <i>Measurement of a Circle</i>, was that the circumference is less than 3<sup>1</sup>⁄<sub>7</sub> and more than 3<sup>10</sup>⁄<sub>71</sub> times the diameter. In decimals that is between 3.1408 and 3.1429, so π begins 3.14. He rounded every step in the safe direction, so his limits are a little wider than the true 96&#8209;sided polygons, but they are never wrong.</p>
+      </div>
+      <div class="c4 stack">
+        <div class="who" style="grid-template-columns:19mm 1fr">
+          <div class="portrait" style="width:19mm;height:19mm"><img src="@img/archimedes-fetti.jpg" alt="Painting of Archimedes" style="object-position:50% 22%"></div>
+          <div>
+            <div class="name">Archimedes</div>
+            <div class="dates">c. 287–212 BCE · Syracuse, Sicily</div>
+          </div>
+          <div style="grid-column:1 / -1;margin-top:2mm">Greek mathematician, engineer and inventor. He found the area of a circle and the volume of a sphere, explained levers and floating, and built machines to defend his city. He was killed when the Romans captured Syracuse.</div>
+        </div>
+        <p class="cap"><b>A face from imagination.</b> Nobody knows what Archimedes looked like. Domenico Fetti painted this portrait in 1620, about 1,800 years after his death.</p>
+        <div class="box" style="background:var(--cream)">
+          <h3>No π, no decimals</h3>
+          <p style="margin:0">The symbol π was first used in 1706. Archimedes wrote his answer in words and fractions, even for square roots: <span class="lining">265⁄153 &lt; √3 &lt; 1351⁄780</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:0;right:0;bottom:0">
+      <h3 style="margin-bottom:5mm">The polygon marathon: Archimedes' method was used for almost 1,900 years</h3>
+      <div class="timeline">
+        <div class="ev"><div class="yr">c. 250 BCE</div><div class="tx"><b>Archimedes</b>, Syracuse: 96 sides, π to 2 decimals.</div></div>
+        <div class="ev"><div class="yr">263 CE</div><div class="tx"><b>Liu Hui</b>, China: 3,072 sides, π ≈ 3.1416.</div></div>
+        <div class="ev"><div class="yr">c. 480</div><div class="tx"><b>Zu Chongzhi</b>, China: 7 decimals, a record for almost 1,000 years.</div></div>
+        <div class="ev"><div class="yr">1424</div><div class="tx"><b>al-Kashi</b>, Samarkand: 805,306,368 sides, 16 decimals.</div></div>
+        <div class="ev"><div class="yr">1610</div><div class="tx"><b>Ludolph van Ceulen</b>, Leiden: 35 decimals, later carved on his gravestone.</div></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="archimedes-polygon-2">
+  <div class="live">
+    <div class="grid" style="row-gap:6mm">
+      <div class="c7">
+        <h2>The great squeeze</h2>
+        <table class="data">
+          <thead><tr><th class="num">Sides</th><th class="num">Inside polygon</th><th class="num">Outside polygon</th><th class="num">Width of the trap</th></tr></thead>
+          <tbody>
+            <tr><td class="num">6</td><td class="num mono">3.000000</td><td class="num mono">3.464102</td><td class="num mono">0.464102</td></tr>
+            <tr><td class="num">12</td><td class="num mono">3.105829</td><td class="num mono">3.215390</td><td class="num mono">0.109562</td></tr>
+            <tr><td class="num">24</td><td class="num mono">3.132629</td><td class="num mono">3.159660</td><td class="num mono">0.027031</td></tr>
+            <tr><td class="num">48</td><td class="num mono">3.139350</td><td class="num mono">3.146086</td><td class="num mono">0.006736</td></tr>
+            <tr class="hl"><td class="num">96</td><td class="num mono">3.141032</td><td class="num mono">3.142715</td><td class="num mono">0.001683</td></tr>
+            <tr style="color:var(--ink-3)"><td class="num">3,072</td><td class="num mono">3.141592</td><td class="num mono">3.141594</td><td class="num mono">0.000002</td></tr>
+          </tbody>
+        </table>
+        <p class="cap" style="margin-top:1.6mm"><b>Perimeters for a circle 1 unit across.</b> Each line halves the side length and divides the trap's width by about four. The last line, with 3,072 sides, is how far Liu Hui went in China in 263 CE (see Part 3).</p>
+      </div>
+      <div class="c5">
+        <h3 style="margin-top:1mm">Zooming in on 3.14</h3>
+        <figure><include src="@dg/archimedes-numberline.svg"/></figure>
+        <p class="cap" style="margin-top:1mm">Archimedes' fractions (pale band) sit just outside the true 96&#8209;gon values (dark band). π is inside both.</p>
+        <div class="stat" style="margin-top:4mm">
+          <div class="num">½ mm</div>
+          <div class="txt">On a circle as wide as a door, Archimedes' two 96&#8209;sided polygons would be less than half a millimetre apart.</div>
+        </div>
+      </div>
+
+      <div class="c7 box maths">
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span></span></div>
+        <div style="display:grid;grid-template-columns:1fr 44mm;column-gap:3mm">
+          <div>
+            <h3>Starting with hexagons <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+            <p>The inside hexagon is made of six equilateral triangles, so each side equals the radius \(r\). Its perimeter is \(6r = 3d\), and the circle is longer, so \(\pi d > 3d\), giving \(\pi > 3\).</p>
+            <p>For the outside hexagon, the right-angled triangle in the picture has an angle of 30°, so half a side is \(r\tan 30^\circ = r/\sqrt3\). The perimeter is \(12r/\sqrt3 = 2\sqrt3\,d\), so \(\pi < 2\sqrt3 \approx 3.464\).</p>
+          </div>
+          <figure><include src="@dg/archimedes-hexagon.svg"/></figure>
+        </div>
+        <h3 style="margin-top:1.5mm">Doubling the sides <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p>For a circle of diameter 1, let \(a_n = n\tan\frac{\pi}{n}\) and \(b_n = n\sin\frac{\pi}{n}\) be the outside and inside perimeters, so \(b_n < \pi < a_n\). The half-angle formulae give</p>
+        \[ a_{2n} = \frac{2\,a_n b_n}{a_n + b_n}, \qquad b_{2n} = \sqrt{a_{2n}\,b_n}. \]
+        <p>The first is a harmonic mean and the second a geometric mean. Start from \(a_6 = 2\sqrt3\), \(b_6 = 3\), and four steps reach 96 sides.</p>
+      </div>
+      <div class="c5 stack">
+        <div class="box try">
+          <div class="box-head">Try it: be Archimedes</div>
+          <p>Archimedes took months. A spreadsheet takes a minute.</p>
+          <ol>
+            <li>Type <span class="mono">6</span> in A1, <span class="mono">=2*SQRT(3)</span> in B1 and <span class="mono">3</span> in C1.</li>
+            <li>In row 2 type <span class="mono">=2*A1</span>, <span class="mono">=2*B1*C1/(B1+C1)</span> and <span class="mono">=SQRT(B2*C1)</span>.</li>
+            <li>Copy row 2 down to row 10. Column B falls and column C rises towards 3.14159…</li>
+          </ol>
+          <p style="margin:0">Row 5 is Archimedes' 96&#8209;gon; row 10 has 3,072 sides.</p>
+        </div>
+        <div class="fact">In Britain the date 22 July is written <b>22/7</b>, which is Archimedes' upper limit for π. That is why 22 July is celebrated as <b>Pi Approximation Day</b>.</div>
+      </div>
+    </div>
+
+    <div class="box" style="position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 104mm;column-gap:5mm;align-items:center;background:var(--cream)">
+      <div>
+        <h3>Archimedes' other circle discovery</h3>
+        <p>The same short book proves a second great result. A circle has exactly the same area as a right-angled triangle whose height is the radius and whose base is the circumference. Picture the circle as thin rings, like the layers of an onion, and straighten each ring into a strip. The strips stack into a triangle with area ½ × 2π<i>r</i> × <i>r</i> = π<i>r</i>².</p>
+      </div>
+      <figure><include src="@dg/archimedes-rings.svg"/></figure>
+    </div>
+  </div>
+</article>

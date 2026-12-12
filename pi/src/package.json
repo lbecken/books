@@ -1,0 +1,23 @@
+{
+  "name": "pi-book",
+  "version": "1.0.0",
+  "description": "Build scripts for the book π: The Endless Number",
+  "scripts": {
+    "build": "node build.cjs",
+    "preview": "node build.cjs --png=1-12",
+    "digits": "python3 scripts/digits.py 30000",
+    "diagrams": "cd diagrams && for f in archimedes otherworlds cover walk; do python3 $f.py; done",
+    "images": "python3 scripts/fetch_images.py"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource-variable/literata": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "katex": "^0.19.1",
+    "linkedom": "^0.18.15"
+  },
+  "private": true
+}

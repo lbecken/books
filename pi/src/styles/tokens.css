@@ -1,0 +1,67 @@
+/* ------------------------------------------------------------------
+   Design tokens: page geometry, type scale, colours.
+   One accent colour per part; everything else is shared.
+   ------------------------------------------------------------------ */
+:root {
+  /* A4 page and margins */
+  --pw: 210mm;
+  --ph: 297mm;
+  --mt: 14mm;          /* top */
+  --mb: 21mm;          /* bottom: leaves room for folio and digit ribbon */
+  --mi: 17mm;          /* inner (spine side) */
+  --mo: 14mm;          /* outer */
+  --gut: 4.5mm;        /* column gutter */
+
+  /* Neutrals */
+  --paper: #FFFDF9;
+  --ink: #1C2130;
+  --ink-2: #4A5163;
+  --ink-3: #7A8091;
+  --rule: #DCD6CA;
+  --cream: #F5F0E6;
+  --navy: #18233D;     /* maths boxes, covers */
+  --navy-2: #243354;
+
+  /* Level badges (English school system), each also has a symbol */
+  --lvl-ks3: #2E8B57;
+  --lvl-gcse: #2C6DB5;
+  --lvl-alevel: #7A49B0;
+  --lvl-further: #C8641E;
+  --lvl-uni: #B0304A;
+
+  /* Type */
+  --serif: 'Literata', Georgia, serif;
+  --sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --sans-tight: 'Inter Tight', 'Inter', Arial, sans-serif;
+  --mono: 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
+
+  --fs-body: 9.4pt;
+  --lh-body: 13.4pt;
+  --fs-cap: 7.3pt;
+  --lh-cap: 9.9pt;
+
+  /* default accent (overridden per part) */
+  --accent: #C8323F;
+}
+
+/* Part colours. --accent fills panels and tabs (white text on it is legible);
+   --accent-deep is for coloured text on paper; --tint is a pale panel. */
+[data-part="0"]  { --accent: #18233D; }               /* front matter */
+[data-part="1"]  { --accent: #C8323F; }               /* Meet pi: crimson */
+[data-part="2"]  { --accent: #A35F17; }               /* Ancient hunt: ochre / papyrus */
+[data-part="3"]  { --accent: #16806F; }               /* East and West: jade */
+[data-part="4"]  { --accent: #2D58A6; }               /* Infinite revolution: royal blue */
+[data-part="5"]  { --accent: #7B3E97; }               /* Circle-squarers: plum */
+[data-part="6"]  { --accent: #2E7A3C; }               /* Digit hunters: circuit green */
+[data-part="7"]  { --accent: #C4501A; }               /* Mathematics: vermilion */
+[data-part="8"]  { --accent: #0B6A8A; }               /* Physical world: ocean */
+[data-part="9"]  { --accent: #B02E77; }               /* People: magenta */
+[data-part="10"] { --accent: #8A6A00; }               /* Toolkit: mustard */
+[data-part="11"] { --accent: #3B4459; }               /* Reference: slate */
+
+[data-part] {
+  --accent-deep: color-mix(in srgb, var(--accent) 82%, black);
+  --tint: color-mix(in srgb, var(--accent) 9%, var(--paper));
+  --tint-2: color-mix(in srgb, var(--accent) 18%, var(--paper));
+  --accent-soft: color-mix(in srgb, var(--accent) 55%, white);
+}

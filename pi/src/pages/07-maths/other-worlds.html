@@ -1,0 +1,85 @@
+<!-- Part 7 · Spread: pi in other geometries (sphere, hyperbolic plane, taxicab, p-norms).
+     Numbers: diagrams/otherworlds.py (computed). -->
+<article class="page" id="other-worlds" data-spread-start data-toc="Is π always 3.14159…?">
+  <div class="live">
+    <div class="kicker">Geometry beyond the flat page</div>
+    <h1>Is π always 3.14159…?</h1>
+    <p class="standfirst" style="max-width:165mm">Every circle shares the same π, but only on a flat page. Draw circles on a ball, on a saddle or in a city of square blocks, and the ratio of circumference to diameter changes. <b>Measure that ratio and you discover what kind of space you are living in.</b></p>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="c7">
+        <figure><include src="@dg/otherworlds-ratio.svg"/></figure>
+        <p class="cap" style="margin-top:1.5mm"><b>Three worlds, three πs.</b> On a flat surface the ratio is π for circles of every size. On a sphere it falls as circles grow. On a saddle-shaped (hyperbolic) surface it rises without limit.</p>
+      </div>
+      <div class="c5">
+        <figure style="margin-top:-2mm"><include src="@dg/otherworlds-sphere.svg"/></figure>
+        <p class="cap" style="margin-top:0"><b>A circle on a ball.</b> Its centre is the North Pole and its radius <i>r</i> is measured along the surface.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:5mm">
+      <div class="c12 cols3">
+        <h3>Circles on a ball</h3>
+        <p>On a sphere, a circle is still the set of points at the same distance from a centre, but the distance is measured along the curved surface. Stand at the North Pole and walk 10,002&nbsp;km south in every direction, and you trace out the equator. Its circumference is 40,075&nbsp;km. Its diameter, measured over the surface through the pole, is 20,004&nbsp;km. Circumference ÷ diameter is <b>2.003</b>, and on a perfect sphere it would be exactly 2.</p>
+        <h3>Less room, more room</h3>
+        <p>A sphere curves back on itself, so circles on it have <i>less</i> circumference than flat circles of the same radius. On a surface curved like a saddle or a crinkly lettuce leaf, the opposite happens: there is more room than expected. Circles have extra circumference, and the bigger they are, the more extra they get. On the hyperbolic plane, a circle of radius 2 (in its natural units) has circumference ÷ diameter of about <b>5.70</b>.</p>
+        <h3>Space tells you its shape</h3>
+        <p>An ant that never leaves its surface cannot see the surface bending, but it can measure circles. If the ratio is smaller than π, the surface curves like a ball; if larger, like a saddle. The German mathematician Carl Friedrich Gauss showed in 1827 that this kind of curvature can be measured from the inside. Einstein later used the same idea to describe curved space-time (Part 8).</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:6mm">
+      <div class="box myth c6">
+        <div class="box-head" style="justify-content:flex-start">Myth or fact? <span class="verdict half">Half true</span></div>
+        <p><b>“In curved space, π changes.”</b> The <i>number</i> π never changes. It is fixed by flat circles, or by formulas like \(4(1 - \tfrac13 + \tfrac15 - \cdots)\). What changes is how real circles drawn in curved space compare with it. Even there, π still appears in the formulas.</p>
+      </div>
+      <div class="c6 fact">Is our universe flat? Measurements of the oldest light in the universe, the cosmic microwave background, show that on the largest scales space is very close to flat. As far as we can tell, giant circles in space still obey the π of the flat page.</div>
+    </div>
+  </div>
+</article>
+
+<article class="page" id="other-worlds-2">
+  <div class="live">
+    <div class="grid">
+      <div class="c7">
+        <figure style="margin-left:-1mm"><include src="@dg/otherworlds-hyperbolic.svg"/></figure>
+      </div>
+      <div class="c5 stack">
+        <h2 style="margin-top:2mm">A whole infinite world in a disc</h2>
+        <p class="cap"><b>The Poincaré disc.</b> This picture squeezes the entire infinite hyperbolic plane into a disc. Every triangle is exactly the same size and shape. They only look smaller near the rim because the picture is compressed there, and the rim itself is infinitely far away.</p>
+        <p class="cap"><b>Three equal circles.</b> The dark circles A (centre), B and C are all the same size in this world. Near the edge, a circle that looks tiny is just as big as the one in the middle.</p>
+        <p class="cap"><b>From maths to art.</b> The Dutch artist M.&nbsp;C. Escher saw a picture like this in a paper by the geometer H.&nbsp;S.&nbsp;M. Coxeter. In 1958–60 he made four <i>Circle Limit</i> prints from it, filled with fish, angels and devils that shrink towards the edge of an infinite world.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:5mm">
+      <div class="c4">
+        <h3>In a taxicab city</h3>
+        <figure style="margin:1mm 0 2mm"><include src="@dg/otherworlds-taxicab.svg"/></figure>
+        <p class="small">In a city of square blocks, a taxi must drive along the streets, so distance is blocks east–west plus blocks north–south. The corners exactly 3 blocks from the centre form a <b>diamond</b>. Its circumference is 24 blocks and its diameter 6, so taxicab π is <b>exactly 4</b>.</p>
+      </div>
+      <div class="c8">
+        <h3>The smallest π of all</h3>
+        <div style="display:grid;grid-template-columns:1fr 26mm;column-gap:2mm;align-items:start">
+          <figure><include src="@dg/otherworlds-pnorm.svg"/></figure>
+          <figure style="margin-top:3mm"><include src="@dg/otherworlds-pshapes.svg"/></figure>
+        </div>
+        <p class="small" style="margin-top:1mm">Between the diamond and the square lies a whole family of “circles”, \(|x|^p + |y|^p = 1\) (inset: \(p = 1\), 2, 4 and ∞). Measure each one with its own rule for distance and you get a different π. The diamond (\(p = 1\)) and the square (\(p = \infty\)) both give 4. The smallest value of all, 3.14159…, belongs to the ordinary circle, \(p = 2\).</p>
+      </div>
+    </div>
+
+    <div class="box maths" style="margin-top:5mm">
+      <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span><span class="lvl further">Further</span><span class="lvl uni">Beyond</span></span></div>
+      <div class="cols2">
+        <p><b>A circle on a sphere</b> <span class="lvl alevel" style="transform:scale(.85)">A level</span>. On a sphere of radius \(R\), a circle whose radius along the surface is \(r\) makes an angle \(r/R\) (in radians) at the centre of the sphere. So its ordinary radius is \(R\sin(r/R)\), and</p>
+        \[ C = 2\pi R \sin\frac{r}{R}. \]
+        <p>At the equator, \(r = \tfrac{\pi}{2}R\), so \(C = 2\pi R\) and \(d = 2r = \pi R\), giving \(C/d = 2\).</p>
+        <p><b>Measuring curvature from inside</b> <span class="lvl further" style="transform:scale(.85)">Further</span>. The Maclaurin series of sine gives</p>
+        \[ C = 2\pi r - \frac{\pi r^3}{3R^2} + \cdots \]
+        <p>The circle falls short of \(2\pi r\) by an amount that reveals the curvature \(K = 1/R^2\) <span class="lvl uni" style="transform:scale(.85)">Beyond</span>:</p>
+        \[ K = \lim_{r \to 0} \frac{3}{\pi}\cdot\frac{2\pi r - C}{r^3}. \]
+        <p>On the hyperbolic plane \(C = 2\pi\sinh r\), and the same formula gives \(K = -1\).</p>
+      </div>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,294 @@
+#!/usr/bin/env node
+/*
+ * Builds the book:  node build.cjs [--png=1-4,10] [--only=partId,...] [--no-pdf]
+ *
+ *  1. reads book.json (the ordered list of parts and page files)
+ *  2. expands @img/ @dg/ paths and <include src="..."> diagrams
+ *  3. typesets maths with KaTeX:  \( inline \)  and  \[ display \]
+ *  4. numbers the pages, adds folio, thumb tab and the running digits of pi
+ *  5. fills the contents page and "see page N" references
+ *  6. checks every page for overflowing text and missing pictures
+ *  7. prints dist/pi.pdf with Chromium, then sets PDF metadata and two-page view
+ */
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+const katex = require('katex');
+const { parseHTML } = require('linkedom');
+
+const SRC = __dirname;
+const ROOT = path.resolve(SRC, '..');
+const BUILD = path.join(SRC, 'build');
+const DIST = path.join(ROOT, 'dist');
+const args = Object.fromEntries(process.argv.slice(2).map(a => {
+  const [k, v] = a.replace(/^--/, '').split('=');
+  return [k, v === undefined ? true : v];
+}));
+
+const book = JSON.parse(fs.readFileSync(path.join(SRC, 'book.json'), 'utf8'));
+const digits = fs.readFileSync(path.join(SRC, 'data', 'pi-digits.txt'), 'utf8').trim();
+const DIGITS_PER_PAGE = 150;          // 15 groups of 10
+
+// ---------- KaTeX ----------
+const macros = {
+  '\\dd': '\\mathrm{d}',
+  '\\N': '\\mathbb{N}', '\\Z': '\\mathbb{Z}', '\\Q': '\\mathbb{Q}', '\\R': '\\mathbb{R}', '\\C': '\\mathbb{C}',
+};
+function tex(src, displayMode, where) {
+  try {
+    return katex.renderToString(src, { displayMode, throwOnError: true, strict: 'ignore', macros, output: 'html' });
+  } catch (e) {
+    throw new Error(`KaTeX error in ${where}: ${e.message}\n  in: ${src}`);
+  }
+}
+function renderMaths(html, where) {
+  html = html.replace(/\\\[([\s\S]+?)\\\]/g, (_, t) => tex(t.trim(), true, where));
+  html = html.replace(/\\\(([\s\S]+?)\\\)/g, (_, t) => tex(t.trim(), false, where));
+  return html;
+}
+
+// ---------- includes and paths ----------
+const rel = p => path.relative(BUILD, p).split(path.sep).join('/');
+function expand(html, fileDir) {
+  html = html.replace(/<include\s+src="([^"]+)"\s*(?:\/>|><\/include>)/g, (_, src) => {
+    const p = src.startsWith('@dg/') ? path.join(ROOT, 'assets', 'diagrams', src.slice(4)) : path.resolve(fileDir, src);
+    if (!fs.existsSync(p)) throw new Error(`include not found: ${src}`);
+    return fs.readFileSync(p, 'utf8').replace(/<\?xml[^>]*\?>/, '');
+  });
+  html = html.replace(/@img\//g, rel(path.join(ROOT, 'assets', 'images')) + '/');
+  html = html.replace(/@dg\//g, rel(path.join(ROOT, 'assets', 'diagrams')) + '/');
+  return html;
+}
+
+// ---------- assemble ----------
+const only = args.only ? new Set(String(args.only).split(',')) : null;
+const pagesHtml = [];
+for (const part of book.parts) {
+  if (only && !only.has(part.id)) continue;
+  for (const f of part.files) {
+    const fp = path.join(SRC, 'pages', f);
+    let html = fs.readFileSync(fp, 'utf8');
+    html = expand(html, path.dirname(fp));
+    html = renderMaths(html, f);
+    pagesHtml.push({ part, file: f, html });
+  }
+}
+
+const shell = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+<title>${book.title}</title>
+<link rel="stylesheet" href="${rel(path.join(SRC, 'node_modules/katex/dist/katex.min.css'))}">
+<link rel="stylesheet" href="../styles/fonts.css">
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/pages.css">
+</head><body></body></html>`;
+const { document } = parseHTML(shell);
+const body = document.querySelector('body');
+
+for (const { part, file, html } of pagesHtml) {
+  const tpl = document.createElement('div');
+  tpl.innerHTML = html;
+  const articles = [...tpl.querySelectorAll('article.page')];
+  if (!articles.length) throw new Error(`${file}: no <article class="page">`);
+  for (const a of articles) {
+    a.setAttribute('data-part', a.getAttribute('data-part') || String(part.num));
+    a.setAttribute('data-src', file);
+    a.dataset.partTitle = part.title || '';
+    body.appendChild(a);
+  }
+}
+
+// ---------- number pages, add folio / thumb / ribbon ----------
+const pages = [...document.querySelectorAll('article.page')];
+const idToPage = {};
+let digitOffset = 0;
+pages.forEach((pg, i) => {
+  const n = i + 1;
+  pg.classList.add(n % 2 ? 'right' : 'left');
+  pg.setAttribute('data-n', String(n));
+  pg.id = pg.id || `page-${n}`;
+  idToPage[pg.id] = n;
+  pg.querySelectorAll('[id]').forEach(el => { idToPage[el.id] = n; });
+  const partn = Number(pg.getAttribute('data-part'));
+  pg.setAttribute('style', `${pg.getAttribute('style') || ''};--partn:${partn}`);
+  const chrome = (pg.getAttribute('data-chrome') || 'folio thumb ribbon').split(/\s+/);
+  if (chrome.includes('folio')) {
+    const f = document.createElement('div');
+    f.className = 'folio';
+    const pt = pg.dataset.partTitle;
+    f.innerHTML = `<span class="num">${n}</span>` +
+      (pt && partn >= 1 && partn <= 10 ? `<span class="run"><span class="p">Part ${partn}</span> · ${pt}</span>` :
+       pt ? `<span class="run">${pt}</span>` : '');
+    pg.appendChild(f);
+  }
+  if (chrome.includes('thumb') && partn >= 1 && partn <= 11) {
+    const t = document.createElement('div');
+    t.className = 'thumb';
+    t.textContent = partn <= 10 ? String(partn) : 'R';
+    pg.appendChild(t);
+  }
+  if (chrome.includes('ribbon')) {
+    const r = document.createElement('div');
+    r.className = 'ribbon';
+    const chunk = digits.slice(digitOffset, digitOffset + DIGITS_PER_PAGE);
+    const groups = chunk.match(/.{1,10}/g) || [];
+    r.innerHTML = groups.map((g, k) => k === 0
+      ? `<span><span class="from">${(digitOffset + 1).toLocaleString('en-GB')}</span> ${g}</span>`
+      : `<span>${g}</span>`).join('');
+    pg.appendChild(r);
+    digitOffset += DIGITS_PER_PAGE;
+  }
+});
+
+// ---------- verified digits wherever a page asks for them: data-digits="N" or "from-to" ----------
+document.querySelectorAll('[data-digits]').forEach(el => {
+  const spec = el.getAttribute('data-digits');
+  const m = spec.match(/^(\d+)(?:-(\d+))?$/);
+  if (!m) throw new Error(`bad data-digits="${spec}"`);
+  const group = Number(el.getAttribute('data-group') || 0);
+  let s = m[2] ? digits.slice(Number(m[1]) - 1, Number(m[2])) : digits.slice(0, Number(m[1]));
+  if (group) s = s.match(new RegExp(`.{1,${group}}`, 'g')).join(' ');
+  el.textContent = m[2] ? s : '3.' + s;
+});
+
+// ---------- warn if a two-page spread does not start on a left-hand page ----------
+pages.forEach(pg => {
+  if (pg.hasAttribute('data-spread-start') && pg.classList.contains('right'))
+    console.warn(`! spread "${pg.getAttribute('data-toc') || pg.id}" starts on right-hand page ${pg.getAttribute('data-n')}`);
+});
+
+// ---------- contents and references ----------
+document.querySelectorAll('[data-toc-auto]').forEach(nav => {
+  const items = [];
+  for (const pg of pages) {
+    const t = pg.getAttribute('data-toc');
+    if (!t) continue;
+    items.push({ n: Number(pg.getAttribute('data-n')), t, part: pg.getAttribute('data-part'),
+                 lvl: pg.getAttribute('data-toc-level') || '2', id: pg.id });
+  }
+  nav.innerHTML = items.map(it =>
+    `<a class="toc-row l${it.lvl}" data-part="${it.part}" href="#${it.id}"><span class="t">${it.t}</span><span class="dots"></span><span class="n">${it.n}</span></a>`).join('');
+});
+document.querySelectorAll('a.ref').forEach(a => {
+  const id = (a.getAttribute('href') || '').replace(/^#/, '');
+  const n = idToPage[id];
+  if (!n) { console.warn(`! reference to unknown id #${id}`); a.textContent = 'p. ?'; return; }
+  if (!a.textContent.trim()) a.textContent = `page ${n}`;
+});
+
+document.querySelectorAll('[data-pageof]').forEach(el => {
+  const n = idToPage[el.getAttribute('data-pageof')];
+  if (!n) console.warn(`! data-pageof unknown id ${el.getAttribute('data-pageof')}`);
+  el.textContent = n ? String(n) : '';
+});
+
+fs.mkdirSync(BUILD, { recursive: true });
+const outHtml = path.join(BUILD, 'book.html');
+fs.writeFileSync(outHtml, '<!doctype html>\n' + document.documentElement.outerHTML);
+console.log(`HTML: ${pages.length} pages, ${digitOffset.toLocaleString('en-GB')} digits in the ribbon -> ${path.relative(ROOT, outHtml)}`);
+
+// ---------- render: checks, PDF, previews ----------
+(async () => {
+  const { chromium } = require('playwright');
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1000, height: 1400 } });
+  await page.goto('file://' + outHtml, { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+
+  const problems = await page.evaluate(() => {
+    const out = [];
+    const px = mm => mm * 96 / 25.4;
+    for (const pg of document.querySelectorAll('article.page')) {
+      const n = pg.dataset.n;
+      for (const img of pg.querySelectorAll('img')) {
+        if (!img.complete || img.naturalWidth === 0) out.push(`p${n}: missing image ${img.getAttribute('src')}`);
+      }
+      // text that overflows its own box
+      for (const el of pg.querySelectorAll('.box, .fit, .col, .who, .fact, .cap, figcaption, .live > *, .grid > *')) {
+        if (el.scrollHeight > el.clientHeight + 2 && getComputedStyle(el).overflow !== 'visible' ||
+            el.classList.contains('fit') && el.scrollHeight > el.clientHeight + 2) {
+          out.push(`p${n}: overflow in .${[...el.classList].join('.')} (${el.scrollHeight - el.clientHeight}px)`);
+        }
+      }
+      // absolutely positioned blocks must not sit on top of other content
+      const live0 = pg.querySelector('.live');
+      if (live0) {
+        const kids = [...live0.children];
+        const abs = kids.filter(k => getComputedStyle(k).position === 'absolute');
+        const flow = [...live0.querySelectorAll('p, h1, h2, h3, li, figure, .box, table, .who, .stat, .quote, .fact')]
+          .filter(el => !abs.some(a => a.contains(el)));
+        for (const a of abs) {
+          const A = a.getBoundingClientRect();
+          for (const el of flow) {
+            const r = el.getBoundingClientRect();
+            if (r.height === 0 || r.width === 0) continue;
+            const ix = Math.min(A.right, r.right) - Math.max(A.left, r.left);
+            const iy = Math.min(A.bottom, r.bottom) - Math.max(A.top, r.top);
+            if (ix > 2 && iy > 2) out.push(`p${n}: positioned block overlaps "${(el.textContent || '').trim().slice(0, 30).replace(/\s+/g, ' ')}" by ${Math.round(iy)}px`);
+          }
+        }
+      }
+      // content that runs out of the live area (unless marked as allowed)
+      const live = pg.querySelector('.live');
+      if (live) {
+        const L = live.getBoundingClientRect();
+        for (const el of live.querySelectorAll('p, h1, h2, h3, li, figure, .box, table, .who, .stat, .timeline, .quote, .fact')) {
+          if (el.closest('.may-bleed')) continue;
+          const r = el.getBoundingClientRect();
+          if (r.height === 0) continue;
+          if (r.bottom > L.bottom + px(0.6) || r.right > L.right + px(0.6) || r.left < L.left - px(0.6) || r.top < L.top - px(0.6)) {
+            const txt = (el.textContent || '').trim().slice(0, 40).replace(/\s+/g, ' ');
+            out.push(`p${n}: <${el.tagName.toLowerCase()}> outside live area by ${Math.round(Math.max(r.bottom - L.bottom, r.right - L.right, L.left - r.left, L.top - r.top))}px: "${txt}"`);
+          }
+        }
+      }
+    }
+    return out;
+  });
+  const uniq = [...new Set(problems)];
+  if (uniq.length) { console.log(`\nLayout warnings (${uniq.length}):`); uniq.slice(0, 80).forEach(p => console.log('  ' + p)); }
+  else console.log('Layout check: no overflow, no missing images.');
+
+  if (!args['no-pdf']) {
+    fs.mkdirSync(DIST, { recursive: true });
+    const pdfPath = path.join(DIST, book.output || 'pi.pdf');
+    await page.pdf({ path: pdfPath, width: '210mm', height: '297mm', printBackground: true,
+                     preferCSSPageSize: true, outline: true, tagged: true });
+    try {
+      execFileSync('python3', [path.join(SRC, 'scripts', 'pdfmeta.py'), pdfPath, book.title, book.author || '', book.subject || ''], { stdio: 'inherit' });
+    } catch (e) { console.warn('! could not set PDF metadata:', e.message); }
+    console.log(`PDF: ${path.relative(ROOT, pdfPath)} (${(fs.statSync(pdfPath).size / 1e6).toFixed(1)} MB)`);
+  }
+
+  if (args.png) {
+    const want = new Set();
+    for (const r of String(args.png).split(',')) {
+      const [a, b] = r.split('-').map(Number);
+      for (let k = a; k <= (b || a); k++) want.add(k);
+    }
+    const dir = path.join(BUILD, 'png');
+    fs.mkdirSync(dir, { recursive: true });
+    const scale = Number(args.scale || 1);
+    const p2 = await browser.newPage({ viewport: { width: 900, height: 1300 }, deviceScaleFactor: scale });
+    await p2.goto('file://' + outHtml, { waitUntil: 'load' });
+    await p2.evaluate(() => document.fonts.ready);
+    await p2.addStyleTag({ content: '.page{margin:0!important;box-shadow:none!important}' });
+    for (const k of [...want].sort((x, y) => x - y)) {
+      const el = await p2.$(`article.page[data-n="${k}"]`);
+      if (!el) continue;
+      await el.screenshot({ path: path.join(dir, `p${String(k).padStart(3, '0')}.png`) });
+    }
+    // pair facing pages into spreads for review (left = even, right = odd)
+    const made = [];
+    for (const k of [...want].sort((x, y) => x - y)) {
+      if (k % 2 === 0 && want.has(k + 1)) {
+        const a = path.join(dir, `p${String(k).padStart(3, '0')}.png`), b = path.join(dir, `p${String(k + 1).padStart(3, '0')}.png`);
+        const out = path.join(dir, `spread-${String(k).padStart(3, '0')}-${String(k + 1).padStart(3, '0')}.png`);
+        try { execFileSync('convert', [a, b, '+append', out]); made.push(path.basename(out)); } catch (e) {}
+      }
+    }
+    console.log(`PNG previews in ${path.relative(ROOT, dir)}${made.length ? ' (spreads: ' + made.join(', ') + ')' : ''}`);
+  }
+  await browser.close();
+})().catch(e => { console.error(e); process.exit(1); });
