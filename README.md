@@ -9,6 +9,7 @@ Each book lives in its own folder and is developed on its own branch, then merge
 | Folder | Book | Branch |
 |---|---|---|
 | `pi/` | *π*: the story of the world's most famous number | `pi-book` |
+| `wine-book/` | *Reserva*: a portrait of Portugal in twelve great red wines | `wine-book` |
 
 Inside a book folder:
 
