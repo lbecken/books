@@ -1,7 +1,7 @@
 {
-  "title": "Reserva: A Portrait of Portugal in Twelve Great Red Wines (Sample Chapter)",
+  "title": "Reserva: A Portrait of Portugal in Twelve Great Red Wines (Sample Chapter V2)",
   "author": "A Bespoke Gift Edition",
-  "subject": "Sample Chapter 3.2 — Quinta do Crasto Reserva Vinhas Velhas (DOC Douro)",
+  "subject": "Sample Chapter 3.2 (V2 Template) — Quinta do Crasto Reserva Vinhas Velhas (DOC Douro)",
   "output": "sample-chapter-quinta-do-crasto.pdf",
   "parts": [
     {
@@ -23,7 +23,7 @@
     {
       "num": 7,
       "id": "colophon",
-      "title": "Sample Edition Notes & Credits",
+      "title": "Reference & Edition Notes",
       "files": [
         "00-front/colophon.html"
       ]

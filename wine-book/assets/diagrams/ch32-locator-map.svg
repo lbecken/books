@@ -1,171 +1,149 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 285" width="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 264" width="100%">
   <defs>
     <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#35617D"/>
-      <stop offset="100%" stop-color="#4D7E9D"/>
+      <stop offset="0%" stop-color="#305A75"/>
+      <stop offset="100%" stop-color="#4A7A99"/>
     </linearGradient>
     <linearGradient id="schistSlope" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#E9DFCF"/>
-      <stop offset="100%" stop-color="#D4C5AF"/>
+      <stop offset="0%" stop-color="#EAE0D0"/>
+      <stop offset="100%" stop-color="#D4C5AE"/>
     </linearGradient>
     <clipPath id="mapBox">
-      <rect x="192" y="10" width="478" height="168" rx="4"/>
+      <rect x="180" y="0" width="500" height="168"/>
     </clipPath>
   </defs>
 
-  <!-- Background container -->
-  <rect x="0" y="0" width="680" height="285" fill="#FBF8F2" rx="4"/>
+  <!-- LEFT PANEL: Portugal Overview Map (flush to left edge, sharp print borders) -->
+  <rect x="0" y="0" width="170" height="264" fill="#F4EFE4"/>
+  <rect x="0" y="0" width="170" height="3" fill="#7E1F2E"/>
+  <text x="12" y="21" font-family="Inter Tight, Inter, sans-serif" font-size="9.2" font-weight="800" letter-spacing="0.9" fill="#5E1420">PORTUGAL · 3 CORE TERROIRS</text>
 
-  <!-- LEFT PANEL: Portugal Overview Map -->
-  <rect x="10" y="10" width="170" height="265" fill="#F2ECE1" stroke="#D9CFC0" stroke-width="1" rx="4"/>
-  <text x="22" y="29" font-family="Inter Tight, Inter, sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.9" fill="#5E1420">PORTUGAL · 3 CORE TERROIRS</text>
-
-  <!-- Stylized mainland Portugal silhouette (accurate north-south proportions) -->
-  <g transform="translate(36, 40) scale(1.02)">
-    <!-- Atlantic hint -->
-    <text x="-8" y="110" font-family="Inter, sans-serif" font-size="7.5" font-style="italic" fill="#3E6B89" opacity="0.7" transform="rotate(-82 -8 110)">ATLANTIC OCEAN</text>
-    <!-- Portugal landmass -->
+  <!-- Mainland Portugal silhouette -->
+  <g transform="translate(34, 30) scale(1.03)">
+    <text x="-8" y="110" font-family="Inter, sans-serif" font-size="7.4" font-style="italic" fill="#35617D" opacity="0.72" transform="rotate(-82 -8 110)">ATLANTIC OCEAN</text>
     <path d="M 38,6 L 58,4 L 78,12 L 96,10 L 106,20 L 100,44 L 90,56 L 94,76 L 86,98 L 92,118 L 86,144 L 92,166 L 80,192 L 82,208 L 62,212 L 32,214 L 22,206 L 26,188 L 32,168 L 28,150 L 18,142 L 26,128 L 16,122 L 24,104 L 20,86 L 28,62 L 32,36 Z"
-          fill="#FBF8F2" stroke="#8C7E70" stroke-width="1.4" stroke-linejoin="round"/>
-
-    <!-- Alentejo region highlight -->
-    <path d="M 30,136 L 88,126 L 86,144 L 92,166 L 80,192 L 32,188 L 32,168 L 28,150 Z"
-          fill="#B89B5E" opacity="0.34"/>
+          fill="#FFFDF8" stroke="#8C7E70" stroke-width="1.35" stroke-linejoin="round"/>
+    <path d="M 30,136 L 88,126 L 86,144 L 92,166 L 80,192 L 32,188 L 32,168 L 28,150 Z" fill="#B89B5E" opacity="0.34"/>
     <text x="58" y="164" font-family="Inter Tight, sans-serif" font-size="7.5" font-weight="700" fill="#6B5218" text-anchor="middle">Alentejo</text>
-
-    <!-- Península de Setúbal highlight -->
     <path d="M 22,127 L 37,128 L 35,142 L 20,141 Z" fill="#4A8889" opacity="0.48"/>
     <text x="50" y="138" font-family="Inter Tight, sans-serif" font-size="6.8" font-weight="700" fill="#175456">Setúbal</text>
-
-    <!-- Douro DOC highlight -->
-    <path d="M 48,30 L 97,27 L 94,45 L 48,46 Z" fill="#7E1F2E" opacity="0.82"/>
-    <!-- Douro river across north -->
-    <path d="M 30,42 C 45,40 62,36 78,37 C 88,37 97,33 102,30" fill="none" stroke="#3E6B89" stroke-width="1.6"/>
-    <!-- Zoom box indicator -->
+    <path d="M 48,30 L 97,27 L 94,45 L 48,46 Z" fill="#7E1F2E" opacity="0.84"/>
+    <path d="M 30,42 C 45,40 62,36 78,37 C 88,37 97,33 102,30" fill="none" stroke="#35617D" stroke-width="1.6"/>
     <rect x="44" y="24" width="58" height="26" fill="none" stroke="#5E1420" stroke-width="1.3" stroke-dasharray="2.5 2"/>
-    <circle cx="67" cy="37" r="3.2" fill="#B5893D" stroke="#FBF8F2" stroke-width="1"/>
-
-    <!-- Cities -->
-    <circle cx="26" cy="43" r="2.2" fill="#1E191B"/>
-    <text x="22" y="45" font-family="Inter, sans-serif" font-size="7.2" font-weight="600" fill="#1E191B" text-anchor="end">Porto</text>
-    <circle cx="22" cy="126" r="2.2" fill="#1E191B"/>
-    <text x="18" y="128" font-family="Inter, sans-serif" font-size="7.2" font-weight="600" fill="#1E191B" text-anchor="end">Lisbon</text>
+    <circle cx="67" cy="37" r="3.2" fill="#A97C2E" stroke="#FFFDF8" stroke-width="1"/>
+    <circle cx="26" cy="43" r="2.2" fill="#1C191C"/>
+    <text x="22" y="45" font-family="Inter, sans-serif" font-size="7.2" font-weight="600" fill="#1C191C" text-anchor="end">Porto</text>
+    <circle cx="22" cy="126" r="2.2" fill="#1C191C"/>
+    <text x="18" y="128" font-family="Inter, sans-serif" font-size="7.2" font-weight="600" fill="#1C191C" text-anchor="end">Lisbon</text>
     <text x="73" y="20" font-family="Inter Tight, sans-serif" font-size="8" font-weight="800" fill="#5E1420" text-anchor="middle">DOURO</text>
   </g>
-  <line x1="142" y1="68" x2="192" y2="52" stroke="#7E1F2E" stroke-width="0.9" stroke-dasharray="3 2.5"/>
-  <line x1="142" y1="90" x2="192" y2="145" stroke="#7E1F2E" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+  <line x1="140" y1="58" x2="180" y2="42" stroke="#7E1F2E" stroke-width="0.95" stroke-dasharray="3 2.5"/>
+  <line x1="140" y1="82" x2="180" y2="140" stroke="#7E1F2E" stroke-width="0.95" stroke-dasharray="3 2.5"/>
 
   <!-- TOP RIGHT PANEL: Zoomed Douro Sub-Regions & Cima Corgo -->
-  <rect x="192" y="10" width="478" height="168" fill="#F6F1E7" stroke="#D9CFC0" stroke-width="1" rx="4"/>
+  <rect x="180" y="0" width="500" height="168" fill="#F6F1E7"/>
   <g clip-path="url(#mapBox)">
-    <!-- Sub-region subtle vertical bands -->
-    <rect x="192" y="10" width="122" height="168" fill="#EAE2D4" opacity="0.55"/>
-    <rect x="314" y="10" width="206" height="168" fill="#F5ECEE" opacity="0.9"/>
-    <rect x="520" y="10" width="150" height="168" fill="#EFE8D9" opacity="0.6"/>
+    <rect x="180" y="0" width="128" height="168" fill="#EBE3D5" opacity="0.58"/>
+    <rect x="308" y="0" width="214" height="168" fill="#F5ECEE" opacity="0.92"/>
+    <rect x="522" y="0" width="158" height="168" fill="#EFE8D9" opacity="0.62"/>
+    <rect x="180" y="0" width="500" height="3" fill="#7E1F2E"/>
 
-    <!-- Sub-region dividers -->
-    <line x1="314" y1="10" x2="314" y2="178" stroke="#B8606E" stroke-width="0.9" stroke-dasharray="4 3"/>
-    <line x1="520" y1="10" x2="520" y2="178" stroke="#B8606E" stroke-width="0.9" stroke-dasharray="4 3"/>
+    <line x1="308" y1="3" x2="308" y2="168" stroke="#B8606E" stroke-width="0.9" stroke-dasharray="4 3"/>
+    <line x1="522" y1="3" x2="522" y2="168" stroke="#B8606E" stroke-width="0.9" stroke-dasharray="4 3"/>
 
-    <!-- Subtle topographic contour rings -->
-    <path d="M 330,45 Q 395,28 455,55 Q 480,68 430,82 Q 360,84 330,45 Z" fill="none" stroke="#D7C8BA" stroke-width="0.8"/>
-    <path d="M 350,52 Q 398,38 436,57 Q 452,66 420,74 Q 372,76 350,52 Z" fill="none" stroke="#D7C8BA" stroke-width="0.8"/>
-    <path d="M 220,122 Q 280,104 345,126" fill="none" stroke="#D7C8BA" stroke-width="0.8"/>
-    <path d="M 535,128 Q 595,112 652,135" fill="none" stroke="#D7C8BA" stroke-width="0.8"/>
+    <!-- Topographic contours -->
+    <path d="M 326,40 Q 395,22 458,50 Q 484,63 432,78 Q 358,80 326,40 Z" fill="none" stroke="#D7C8BA" stroke-width="0.8"/>
+    <path d="M 348,47 Q 398,33 438,52 Q 454,61 422,70 Q 370,72 348,47 Z" fill="none" stroke="#D7C8BA" stroke-width="0.8"/>
+    <path d="M 212,118 Q 275,98 340,122" fill="none" stroke="#D7C8BA" stroke-width="0.8"/>
+    <path d="M 538,124 Q 600,108 660,132" fill="none" stroke="#D7C8BA" stroke-width="0.8"/>
 
-    <!-- Tributary rivers: Corgo, Pinhão, Tua, Côa -->
-    <path d="M 294,10 C 296,45 302,75 308,108" fill="none" stroke="#3E6B89" stroke-width="1.3" opacity="0.65"/>
-    <path d="M 455,10 C 452,42 448,72 445,98" fill="none" stroke="#3E6B89" stroke-width="1.3" opacity="0.65"/>
-    <path d="M 520,10 C 522,48 518,76 518,105" fill="none" stroke="#3E6B89" stroke-width="1.5" opacity="0.7"/>
-    <path d="M 622,178 C 618,150 615,126 618,102" fill="none" stroke="#3E6B89" stroke-width="1.4" opacity="0.65"/>
+    <!-- Tributaries -->
+    <path d="M 288,3 C 290,40 296,70 302,104" fill="none" stroke="#35617D" stroke-width="1.3" opacity="0.65"/>
+    <path d="M 456,3 C 453,38 449,68 446,94" fill="none" stroke="#35617D" stroke-width="1.3" opacity="0.65"/>
+    <path d="M 522,3 C 524,42 520,72 520,101" fill="none" stroke="#35617D" stroke-width="1.5" opacity="0.7"/>
+    <path d="M 628,168 C 624,142 621,120 624,96" fill="none" stroke="#35617D" stroke-width="1.4" opacity="0.65"/>
 
-    <!-- Main Douro River winding west-to-east -->
-    <path d="M 190,118 C 235,124 275,114 310,108 C 350,101 368,118 400,110 C 425,104 438,96 462,99 C 488,103 505,112 528,105 C 558,95 590,104 622,100 C 645,97 662,88 674,84"
-          fill="none" stroke="#C9DCE8" stroke-width="10" stroke-linecap="round"/>
-    <path d="M 190,118 C 235,124 275,114 310,108 C 350,101 368,118 400,110 C 425,104 438,96 462,99 C 488,103 505,112 528,105 C 558,95 590,104 622,100 C 645,97 662,88 674,84"
+    <!-- Main Douro River -->
+    <path d="M 178,114 C 225,120 268,110 304,104 C 346,97 366,114 398,106 C 424,100 438,92 464,95 C 490,99 508,108 532,101 C 562,91 596,100 628,96 C 652,93 668,84 682,80"
+          fill="none" stroke="#C6DAE7" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 178,114 C 225,120 268,110 304,104 C 346,97 366,114 398,106 C 424,100 438,92 464,95 C 490,99 508,108 532,101 C 562,91 596,100 628,96 C 652,93 668,84 682,80"
           fill="none" stroke="url(#riverGrad)" stroke-width="4.2" stroke-linecap="round"/>
 
     <!-- Sub-region headers -->
-    <text x="252" y="27" font-family="Inter Tight, sans-serif" font-size="8.5" font-weight="800" letter-spacing="0.8" fill="#4E464A" text-anchor="middle">BAIXO CORGO</text>
-    <text x="252" y="38" font-family="Inter, sans-serif" font-size="7.2" fill="#7E7579" text-anchor="middle">Cooler · ~900 mm rain/yr</text>
+    <text x="244" y="21" font-family="Inter Tight, sans-serif" font-size="8.6" font-weight="800" letter-spacing="0.8" fill="#4A4448" text-anchor="middle">BAIXO CORGO</text>
+    <text x="244" y="32" font-family="Inter, sans-serif" font-size="7.2" fill="#7A7276" text-anchor="middle">Cooler · ~900 mm rain/yr</text>
 
-    <text x="417" y="27" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="800" letter-spacing="1" fill="#5E1420" text-anchor="middle">CIMA CORGO</text>
-    <text x="417" y="38" font-family="Inter, sans-serif" font-size="7.3" font-weight="600" fill="#7E1F2E" text-anchor="middle">Heart of the Douro · ~630 mm/yr</text>
+    <text x="415" y="21" font-family="Inter Tight, sans-serif" font-size="9.6" font-weight="800" letter-spacing="1" fill="#5E1420" text-anchor="middle">CIMA CORGO</text>
+    <text x="415" y="32" font-family="Inter, sans-serif" font-size="7.3" font-weight="600" fill="#7E1F2E" text-anchor="middle">Heart of the Douro · ~630 mm/yr</text>
 
-    <text x="595" y="27" font-family="Inter Tight, sans-serif" font-size="8.5" font-weight="800" letter-spacing="0.8" fill="#4E464A" text-anchor="middle">DOURO SUPERIOR</text>
-    <text x="595" y="38" font-family="Inter, sans-serif" font-size="7.2" fill="#7E7579" text-anchor="middle">Wild &amp; dry · &lt;450 mm/yr</text>
+    <text x="601" y="21" font-family="Inter Tight, sans-serif" font-size="8.6" font-weight="800" letter-spacing="0.8" fill="#4A4448" text-anchor="middle">DOURO SUPERIOR</text>
+    <text x="601" y="32" font-family="Inter, sans-serif" font-size="7.2" fill="#7A7276" text-anchor="middle">Wild &amp; dry · &lt;450 mm/yr</text>
 
-    <!-- River label -->
-    <text x="234" y="133" font-family="Inter, sans-serif" font-size="7.5" font-style="italic" font-weight="600" fill="#3E6B89">Douro River</text>
-    <text x="526" y="70" font-family="Inter, sans-serif" font-size="6.8" font-style="italic" fill="#3E6B89">Tua R.</text>
-    <text x="625" y="148" font-family="Inter, sans-serif" font-size="6.8" font-style="italic" fill="#3E6B89">Côa R.</text>
+    <!-- River labels -->
+    <text x="226" y="130" font-family="Inter, sans-serif" font-size="7.5" font-style="italic" font-weight="600" fill="#35617D">Douro River</text>
+    <text x="528" y="65" font-family="Inter, sans-serif" font-size="6.8" font-style="italic" fill="#35617D">Tua R.</text>
+    <text x="631" y="142" font-family="Inter, sans-serif" font-size="6.8" font-style="italic" fill="#35617D">Côa R.</text>
 
     <!-- Towns & companion estates -->
-    <circle cx="308" cy="108" r="3.4" fill="#1C1A24"/>
-    <text x="304" y="124" font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#1E191B" text-anchor="end">Peso da Régua</text>
+    <circle cx="302" cy="104" r="3.4" fill="#1A1822"/>
+    <text x="298" y="120" font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#1C191C" text-anchor="end">Peso da Régua</text>
 
-    <circle cx="445" cy="98" r="3.4" fill="#1C1A24"/>
-    <text x="453" y="95" font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#1E191B">Pinhão</text>
+    <circle cx="446" cy="94" r="3.4" fill="#1A1822"/>
+    <text x="454" y="91" font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#1C191C">Pinhão</text>
 
-    <!-- Sibling Douro estates faintly plotted for context -->
-    <circle cx="511" cy="117" r="2.6" fill="#7E7579"/>
-    <text x="511" y="130" font-family="Inter, sans-serif" font-size="7" fill="#4E464A" text-anchor="middle">Aciprestes (Ch 3.1)</text>
+    <circle cx="513" cy="113" r="2.6" fill="#7A7276"/>
+    <text x="513" y="126" font-family="Inter, sans-serif" font-size="7" fill="#4A4448" text-anchor="middle">Aciprestes (Ch 3.1)</text>
 
-    <circle cx="622" cy="118" r="2.6" fill="#7E7579"/>
-    <text x="622" y="131" font-family="Inter, sans-serif" font-size="7" fill="#4E464A" text-anchor="middle">Ervamoira · CARM</text>
+    <circle cx="628" cy="114" r="2.6" fill="#7A7276"/>
+    <text x="628" y="127" font-family="Inter, sans-serif" font-size="7" fill="#4A4448" text-anchor="middle">Ervamoira · CARM</text>
 
-    <circle cx="648" cy="96" r="2.6" fill="#7E7579"/>
-    <text x="646" y="83" font-family="Inter, sans-serif" font-size="7" fill="#4E464A" text-anchor="end">Quinta da Leda (Barca Velha)</text>
+    <circle cx="654" cy="92" r="2.6" fill="#7A7276"/>
+    <text x="652" y="79" font-family="Inter, sans-serif" font-size="7" fill="#4A4448" text-anchor="end">Quinta da Leda (Barca Velha)</text>
 
-    <!-- STAR MARKER: QUINTA DO CRASTO (Right / North Bank between Régua and Pinhão) -->
-    <circle cx="385" cy="94" r="11" fill="#7E1F2E" opacity="0.18"/>
-    <circle cx="385" cy="94" r="6" fill="#7E1F2E" stroke="#FBF8F2" stroke-width="1.8"/>
-    <circle cx="385" cy="94" r="2" fill="#B5893D"/>
-    <!-- Callout box -->
-    <line x1="385" y1="88" x2="385" y2="71" stroke="#5E1420" stroke-width="1.2"/>
-    <rect x="319" y="51" width="132" height="23" rx="3" fill="#1C1A24"/>
-    <text x="385" y="61" font-family="Inter Tight, sans-serif" font-size="8.2" font-weight="800" fill="#FBF8F2" text-anchor="middle">QUINTA DO CRASTO</text>
-    <text x="385" y="70" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#E6C98F" text-anchor="middle">Gouvinhas · 41°10'N 7°38'W</text>
+    <!-- STAR MARKER: QUINTA DO CRASTO -->
+    <circle cx="384" cy="90" r="11" fill="#7E1F2E" opacity="0.18"/>
+    <circle cx="384" cy="90" r="6" fill="#7E1F2E" stroke="#FFFDF8" stroke-width="1.8"/>
+    <circle cx="384" cy="90" r="2" fill="#A97C2E"/>
+    <line x1="384" y1="84" x2="384" y2="66" stroke="#5E1420" stroke-width="1.2"/>
+    <rect x="316" y="45" width="136" height="23" fill="#1A1822"/>
+    <text x="384" y="55.5" font-family="Inter Tight, sans-serif" font-size="8.3" font-weight="800" fill="#FFFDF8" text-anchor="middle">QUINTA DO CRASTO</text>
+    <text x="384" y="64.5" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#E5C787" text-anchor="middle">Gouvinhas · 41°10'N 7°38'W</text>
 
     <!-- Scale bar & North arrow -->
-    <g transform="translate(204, 160)">
-      <line x1="0" y1="0" x2="54" y2="0" stroke="#4E464A" stroke-width="1.4"/>
-      <line x1="0" y1="-3" x2="0" y2="3" stroke="#4E464A" stroke-width="1.2"/>
-      <line x1="54" y1="-3" x2="54" y2="3" stroke="#4E464A" stroke-width="1.2"/>
-      <text x="27" y="-4" font-family="Inter Tight, sans-serif" font-size="7" font-weight="700" fill="#4E464A" text-anchor="middle">~20 km</text>
+    <g transform="translate(194, 154)">
+      <line x1="0" y1="0" x2="54" y2="0" stroke="#4A4448" stroke-width="1.4"/>
+      <line x1="0" y1="-3" x2="0" y2="3" stroke="#4A4448" stroke-width="1.2"/>
+      <line x1="54" y1="-3" x2="54" y2="3" stroke="#4A4448" stroke-width="1.2"/>
+      <text x="27" y="-4" font-family="Inter Tight, sans-serif" font-size="7" font-weight="700" fill="#4A4448" text-anchor="middle">~20 km</text>
     </g>
-    <g transform="translate(652, 160)">
-      <polygon points="0,-11 -4,-1 0,-3 4,-1" fill="#1E191B"/>
-      <text x="0" y="8" font-family="Inter Tight, sans-serif" font-size="7.5" font-weight="800" fill="#1E191B" text-anchor="middle">N</text>
+    <g transform="translate(662, 152)">
+      <polygon points="0,-11 -4,-1 0,-3 4,-1" fill="#1C191C"/>
+      <text x="0" y="8" font-family="Inter Tight, sans-serif" font-size="7.5" font-weight="800" fill="#1C191C" text-anchor="middle">N</text>
     </g>
   </g>
 
-  <!-- BOTTOM RIGHT PANEL: South-Facing Amphitheatre Elevation Transect -->
-  <rect x="192" y="186" width="478" height="89" fill="#F2ECE1" stroke="#D9CFC0" stroke-width="1" rx="4"/>
-  <text x="204" y="199" font-family="Inter Tight, sans-serif" font-size="8.2" font-weight="800" letter-spacing="0.8" fill="#5E1420">ESTATE ELEVATION TRANSECT · RIGHT (SOUTH-FACING) BANK</text>
+  <!-- BOTTOM RIGHT PANEL: South-Facing Elevation Transect -->
+  <rect x="180" y="176" width="500" height="88" fill="#F4EFE4"/>
+  <text x="192" y="190" font-family="Inter Tight, sans-serif" font-size="8.2" font-weight="800" letter-spacing="0.8" fill="#5E1420">ESTATE ELEVATION TRANSECT · RIGHT (SOUTH-FACING) BANK</text>
 
-  <!-- River & terraced schist profile -->
-  <path d="M 204,262 L 256,262 L 266,255 L 284,255 L 292,248 L 314,248 L 324,240 L 352,240 L 364,232 L 396,232 L 410,224 L 444,224 L 462,218 L 502,218 L 522,212 L 568,212 L 605,208 L 658,208 L 658,262 Z"
+  <path d="M 192,251 L 246,251 L 256,244 L 276,244 L 284,237 L 308,237 L 318,229 L 348,229 L 360,221 L 394,221 L 408,213 L 444,213 L 464,207 L 506,207 L 528,201 L 576,201 L 614,197 L 668,197 L 668,251 Z"
         fill="url(#schistSlope)" stroke="#8E7E6C" stroke-width="1"/>
-  <!-- River basin -->
-  <rect x="204" y="253" width="52" height="9" fill="#3E6B89" opacity="0.85"/>
-  <text x="230" y="249" font-family="Inter Tight, sans-serif" font-size="7" font-weight="700" fill="#3E6B89" text-anchor="middle">Douro River</text>
-  <text x="230" y="271" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#7E7579" text-anchor="middle">~100 m</text>
+  <rect x="192" y="242" width="54" height="9" fill="#35617D" opacity="0.88"/>
+  <text x="219" y="238" font-family="Inter Tight, sans-serif" font-size="7" font-weight="700" fill="#35617D" text-anchor="middle">Douro River</text>
+  <text x="219" y="260" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#7A7276" text-anchor="middle">~100 m</text>
 
-  <!-- Old Vines band (120-450m) -->
-  <path d="M 268,253 L 284,253 L 292,246 L 314,246 L 324,238 L 352,238 L 364,230 L 396,230 L 410,222 L 444,222 L 462,216 L 500,216"
+  <path d="M 258,242 L 276,242 L 284,235 L 308,235 L 318,227 L 348,227 L 360,219 L 394,219 L 408,211 L 444,211 L 464,205 L 504,205"
         fill="none" stroke="#7E1F2E" stroke-width="3.2" stroke-linecap="round"/>
-  <line x1="276" y1="265" x2="494" y2="265" stroke="#7E1F2E" stroke-width="1.1"/>
-  <line x1="276" y1="262.5" x2="276" y2="267.5" stroke="#7E1F2E" stroke-width="1.1"/>
-  <line x1="494" y1="262.5" x2="494" y2="267.5" stroke="#7E1F2E" stroke-width="1.1"/>
-  <text x="385" y="272" font-family="Inter Tight, sans-serif" font-size="7.1" font-weight="800" fill="#5E1420" text-anchor="middle">VINHAS VELHAS · 40 ha · 42 LOTS · 120–450 m</text>
+  <line x1="266" y1="254" x2="498" y2="254" stroke="#7E1F2E" stroke-width="1.1"/>
+  <line x1="266" y1="251.5" x2="266" y2="256.5" stroke="#7E1F2E" stroke-width="1.1"/>
+  <line x1="498" y1="251.5" x2="498" y2="256.5" stroke="#7E1F2E" stroke-width="1.1"/>
+  <text x="382" y="261.5" font-family="Inter Tight, sans-serif" font-size="7.2" font-weight="800" fill="#5E1420" text-anchor="middle">VINHAS VELHAS · 40 ha · 42 LOTS · 120–450 m</text>
 
-  <!-- Estate house & high ridge -->
-  <rect x="424" y="216" width="11" height="7" fill="#FBF8F2" stroke="#1E191B" stroke-width="0.9"/>
-  <polygon points="423,216 429.5,211 436,216" fill="#7E1F2E"/>
-  <text x="429.5" y="208.5" font-family="Inter, sans-serif" font-size="6.7" font-weight="700" fill="#1E191B" text-anchor="middle">Quinta House</text>
+  <rect x="424" y="205" width="11" height="7" fill="#FFFDF8" stroke="#1C191C" stroke-width="0.9"/>
+  <polygon points="423,205 429.5,200 436,205" fill="#7E1F2E"/>
+  <text x="429.5" y="197.5" font-family="Inter, sans-serif" font-size="6.7" font-weight="700" fill="#1C191C" text-anchor="middle">Quinta House</text>
 
-  <text x="584" y="226" font-family="Inter Tight, sans-serif" font-size="7.4" font-weight="700" fill="#4E464A" text-anchor="middle">Upper Cool Blocks</text>
-  <text x="584" y="236" font-family="JetBrains Mono, monospace" font-size="7" fill="#7E7579" text-anchor="middle">up to ~600 m</text>
-  <text x="584" y="247" font-family="Inter, sans-serif" font-size="6.8" fill="#7E7579" text-anchor="middle">Grade A Schist (Xisto)</text>
+  <text x="592" y="216" font-family="Inter Tight, sans-serif" font-size="7.5" font-weight="700" fill="#4A4448" text-anchor="middle">Upper Cool Blocks</text>
+  <text x="592" y="226" font-family="JetBrains Mono, monospace" font-size="7" fill="#7A7276" text-anchor="middle">up to ~600 m</text>
+  <text x="592" y="237" font-family="Inter, sans-serif" font-size="6.8" fill="#7A7276" text-anchor="middle">Grade A Schist (Xisto)</text>
 </svg>

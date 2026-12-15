@@ -1,61 +1,63 @@
 /* ------------------------------------------------------------------
-   Design tokens: page geometry, type scale, neutrals, 7 part accents.
+   Design tokens (V2 Professional Template):
+   A4 facing-spread geometry, warm limestone paper, cellar neutrals,
+   SIL OFL typography, and seven regional/part accent identities.
    ------------------------------------------------------------------ */
 :root {
-  /* A4 portrait geometry */
+  /* A4 portrait geometry (210 x 297 mm; live area = 180 x 262 mm) */
   --pw: 210mm;
   --ph: 297mm;
   --mt: 14mm;          /* top margin */
-  --mb: 19mm;          /* bottom margin (folio + metadata bar) */
+  --mb: 21mm;          /* bottom margin: room for folio + castas ribbon */
   --mi: 16mm;          /* inner (spine) margin */
-  --mo: 14mm;          /* outer margin (leaves space for part thumb tab) */
+  --mo: 14mm;          /* outer margin (accommodates part thumb tab) */
   --gut: 4.5mm;        /* 12-column gutter */
 
-  /* Warm parchment & cellar neutrals */
-  --paper: #FBF8F2;
-  --cream: #F2ECE1;
-  --cream-2: #E8DFD0;
-  --ink: #1E191B;
-  --ink-2: #4E464A;
-  --ink-3: #7E7579;
-  --rule: #D9CFC0;
-  --cellar: #1C1A24;
-  --cellar-2: #2A2635;
-  --gold: #B5893D;
-  --gold-soft: #E6C98F;
-  --gold-tint: #F7F1E2;
-  --forest: #2E5D45;
-  --forest-tint: #E8F1EC;
+  /* Warm limestone paper & cellar ink neutrals */
+  --paper: #FFFDF8;
+  --cream: #F4EFE4;
+  --cream-2: #EAE1D2;
+  --ink: #1C191C;
+  --ink-2: #4A4448;
+  --ink-3: #7A7276;
+  --rule: #DAD1C3;
+  --cellar: #1A1822;
+  --cellar-2: #292534;
+  --gold: #A97C2E;
+  --gold-soft: #E5C787;
+  --gold-tint: #F8F2E4;
+  --forest: #265940;
+  --forest-tint: #E9F2ED;
 
-  /* Typography */
+  /* Typography (all SIL Open Font License, self-hosted) */
   --display: 'Fraunces', 'Literata', Georgia, serif;
   --serif: 'Literata', Georgia, serif;
   --sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
   --sans-tight: 'Inter Tight', 'Inter', Arial, sans-serif;
   --mono: 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
 
-  --fs-body: 9.1pt;
-  --lh-body: 13.2pt;
-  --fs-cap: 7.3pt;
-  --lh-cap: 10.1pt;
+  --fs-body: 9.2pt;
+  --lh-body: 13.1pt;
+  --fs-cap: 7.2pt;
+  --lh-cap: 9.8pt;
 
   /* Default accent (overridden per part) */
   --accent: #7E1F2E;
 }
 
 /* Seven part accent palettes */
-[data-part="0"] { --accent: #1C1A24; }  /* Front matter */
+[data-part="0"] { --accent: #1A1822; }  /* Front matter */
 [data-part="1"] { --accent: #1D4B7A; }  /* Part 1: Portugal — Azulejo Cobalt */
 [data-part="2"] { --accent: #9E4A24; }  /* Part 2: Craft — Schist Terracotta */
 [data-part="3"] { --accent: #7E1F2E; }  /* Part 3: Douro — Douro Garnet */
 [data-part="4"] { --accent: #8A651A; }  /* Part 4: Alentejo — Olive-Gold */
 [data-part="5"] { --accent: #1A6466; }  /* Part 5: Setúbal — Atlantic Pine-Teal */
-[data-part="6"] { --accent: #5B2E52; }  /* Part 6: Beyond the Twelve — Cellar Plum */
+[data-part="6"] { --accent: #5B2E52; }  /* Part 6: Next Eight — Cellar Plum */
 [data-part="7"] { --accent: #323B48; }  /* Part 7: Reference — Archive Slate */
 
 [data-part] {
-  --accent-deep: color-mix(in srgb, var(--accent) 80%, black);
+  --accent-deep: color-mix(in srgb, var(--accent) 82%, black);
   --accent-soft: color-mix(in srgb, var(--accent) 52%, white);
-  --tint: color-mix(in srgb, var(--accent) 7.5%, var(--paper));
+  --tint: color-mix(in srgb, var(--accent) 8%, var(--paper));
   --tint-2: color-mix(in srgb, var(--accent) 16%, var(--paper));
 }

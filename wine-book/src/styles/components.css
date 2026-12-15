@@ -1,250 +1,347 @@
 /* ------------------------------------------------------------------
-   DK Wine Monograph Components: Dossiers, Cutaway Pins, Timelines,
-   Analytical Strips, White Sibling Callouts, Pairings & Cover.
+   V2 Editorial DK Components: Sharp Print Boxes, Cellar Lab Panels,
+   Myth-or-Fact, Try This Pour, Portrait Medallions, Cutaway Pins,
+   Big Stats, Horizontal Timelines, Running Folio & Castas Ribbon.
    ------------------------------------------------------------------ */
 
-/* Pronunciation & Identity Ribbon */
-.id-ribbon {
+/* ---------- Pronunciation Sub-Header Bar ---------- */
+.phon-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2.5mm;
-  background: var(--cream);
-  border: 0.3mm solid var(--rule);
-  border-left: 1.1mm solid var(--accent);
-  padding: 2mm 3mm;
-  border-radius: 1mm;
-  margin-bottom: 3.2mm;
-}
-.id-ribbon .pt-name {
-  font: 700 10.2pt/1.15 var(--display);
-  color: var(--ink);
-}
-.id-ribbon .pt-phon {
-  font: 500 7.4pt/1.2 var(--mono);
+  gap: 3mm;
+  padding: 1.3mm 0 1.8mm;
+  border-bottom: 0.35mm solid var(--rule);
+  margin-bottom: 2.4mm;
+  font-family: var(--mono);
+  font-size: 7.2pt;
   color: var(--accent-deep);
-  margin-top: 0.5mm;
 }
-.id-ribbon .pt-app {
-  text-align: right;
-  font: 700 7pt/1.3 var(--sans-tight);
+.phon-bar .loc {
+  font: 700 6.8pt/1 var(--sans-tight);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--ink-2);
 }
-.id-ribbon .pt-app b { color: var(--accent-deep); display: block; font-size: 7.8pt; }
+.phon-bar .loc b { color: var(--accent-deep); }
 
-/* Dark "Wine Dossier" At-a-Glance Card */
-.dossier {
-  background: var(--cellar);
-  color: var(--paper);
-  border-radius: 1.6mm;
-  padding: 3.2mm 3.8mm 3.4mm;
-  border-top: 1mm solid var(--gold);
+/* ---------- Generic Editorial Box (sharp print corners, zero web border) ---------- */
+.box {
+  position: relative;
+  padding: 2.8mm 3.4mm 3mm;
+  background: var(--tint);
+  font: 400 8.1pt/11.5pt var(--sans);
+  color: var(--ink);
+  font-variant-numeric: lining-nums;
 }
-.dossier-head {
+.box.cream { background: var(--cream); }
+.box p { margin-bottom: 0.45em; }
+.box p:last-child { margin-bottom: 0; }
+.box-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 2mm;
-  margin-bottom: 2.2mm;
-  border-bottom: 0.25mm solid rgba(251, 248, 242, 0.16);
-}
-.dossier-head .title {
-  font: 800 7.8pt/1 var(--sans-tight);
-  letter-spacing: 0.12em;
+  gap: 2mm;
+  font: 760 7pt/1 var(--sans-tight);
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: var(--gold-soft);
+  color: var(--accent-deep);
+  margin: 0 0 1.8mm;
 }
-.badge-nomerlot {
-  font: 800 6.5pt/1 var(--sans-tight);
+.box h3 { font-size: 9pt; margin-bottom: 1mm; }
+
+/* ---------- CELLAR LAB / TECHNICAL BOX (modeled on pi-book .box.maths) ---------- */
+.box.lab {
+  background-color: #FAF8F3;
+  background-image:
+    linear-gradient(to right, rgba(126, 31, 46, 0.055) 0.2mm, transparent 0.2mm),
+    linear-gradient(to bottom, rgba(126, 31, 46, 0.055) 0.2mm, transparent 0.2mm);
+  background-size: 4mm 4mm;
+  padding-top: 0;
+  border-bottom: 0.55mm solid var(--cellar);
+  font: 400 8.3pt/11.8pt var(--serif);
+}
+.box.lab .box-head {
+  margin: 0 -3.4mm 2.2mm;
+  padding: 1.8mm 3.4mm;
+  background: var(--cellar);
+  color: #fff;
+}
+.box.lab .box-head .badges { display: flex; gap: 1.2mm; flex-wrap: nowrap; }
+.box.lab h3 { font-family: var(--sans-tight); font-size: 8.8pt; color: var(--ink); margin: 1.6mm 0 0.7mm; }
+.box.lab h3:first-of-type { margin-top: 0; }
+
+/* Shaped technical badges (colour + geometric symbol, accessible) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9mm;
+  font: 760 6pt/1 var(--sans-tight);
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  background: #234936;
-  color: #D7F2E3;
-  border: 0.25mm solid #579674;
-  padding: 0.9mm 1.9mm;
-  border-radius: 0.9mm;
+  color: #fff;
+  padding: 0.8mm 1.5mm 0.8mm 1.2mm;
+  border-radius: 1mm;
+  background: var(--bg-b, var(--accent));
+  white-space: nowrap;
 }
-.dossier-grid {
+.badge::before { font-size: 5.8pt; line-height: 1; }
+.badge.doc     { --bg-b: #7E1F2E; } .badge.doc::before     { content: "●"; }
+.badge.oak     { --bg-b: #8A651A; } .badge.oak::before     { content: "■"; }
+.badge.chem    { --bg-b: #1D4B7A; } .badge.chem::before    { content: "▲"; }
+.badge.nomerlot{ --bg-b: #265940; } .badge.nomerlot::before{ content: "★"; }
+.box.lab .box-head .badge { border: 0.22mm solid rgba(255, 255, 255, 0.48); }
+
+/* Dossier 3x3 spec grid inside .box.lab */
+.spec-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.1mm 3mm;
+  gap: 1.8mm 3mm;
 }
-.dossier-item .k {
+.spec-item .k {
   display: block;
-  font: 700 6.2pt/1.1 var(--sans-tight);
+  font: 750 6pt/1.1 var(--sans-tight);
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  color: #B4ACB8;
-  margin-bottom: 0.5mm;
+  color: var(--ink-3);
+  margin-bottom: 0.35mm;
 }
-.dossier-item .v {
+.spec-item .v {
   display: block;
-  font: 600 7.9pt/1.25 var(--sans);
-  color: var(--paper);
+  font: 620 7.8pt/1.22 var(--sans);
+  color: var(--ink);
 }
-.dossier-item .v.mono {
+.spec-item .v.mono {
   font-family: var(--mono);
-  font-size: 7.4pt;
-  color: var(--gold-soft);
-}
-
-/* Vertical Estate Heritage Timeline */
-.vtl {
-  position: relative;
-  padding-left: 4.5mm;
-  margin-top: 1.2mm;
-}
-.vtl::before {
-  content: "";
-  position: absolute;
-  left: 1.15mm;
-  top: 1.8mm;
-  bottom: 1.8mm;
-  width: 0.45mm;
-  background: var(--accent);
-  opacity: 0.55;
-}
-.vtl .ev {
-  position: relative;
-  display: grid;
-  grid-template-columns: 11.5mm 1fr;
-  column-gap: 2mm;
-  padding: 0.95mm 0;
-}
-.vtl .ev::before {
-  content: "";
-  position: absolute;
-  left: -4.5mm;
-  top: 2mm;
-  width: 2.1mm;
-  height: 2.1mm;
-  border-radius: 50%;
-  background: var(--paper);
-  border: 0.45mm solid var(--accent);
-}
-.vtl .ev.star::before {
-  background: var(--gold);
-  border-color: var(--accent-deep);
-}
-.vtl .yr {
-  font: 800 8.5pt/1.2 var(--sans-tight);
+  font-size: 7.2pt;
   color: var(--accent-deep);
-  font-variant-numeric: tabular-nums;
 }
-.vtl .tx {
-  font: 400 7.7pt/1.34 var(--sans);
-  color: var(--ink-2);
-}
-.vtl .tx b { color: var(--ink); font-weight: 700; }
 
-/* DK Callout Boxes */
-.box {
+/* ---------- TRY THIS POUR (modeled on pi-book .box.try) ---------- */
+.box.try {
   background: var(--tint);
-  border: 0.28mm solid var(--tint-2);
-  border-top: 0.85mm solid var(--accent);
-  border-radius: 1.2mm;
-  padding: 2.6mm 3.2mm;
+  border-left: 1.4mm solid var(--accent);
 }
-.box-head {
-  font: 800 7.5pt/1.1 var(--sans-tight);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--accent-deep);
-  margin-bottom: 1.5mm;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.box.try .box-head { justify-content: flex-start; }
+.box.try .box-head::before {
+  content: "";
+  width: 3.8mm;
+  height: 3.8mm;
+  margin-right: 1.4mm;
+  background: var(--accent);
+  flex-shrink: 0;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7 2h10l-1 8a4 4 0 0 1-3 3.87V19h3v2H8v-2h3v-5.13A4 4 0 0 1 8 10L7 2z'/></svg>") center/contain no-repeat;
 }
-.box p {
-  font: 400 8pt/1.38 var(--sans);
-  color: var(--ink-2);
-  margin: 0 0 1.4mm;
-}
-.box p b { color: var(--ink); }
-.box p:last-child { margin-bottom: 0; }
+.box.try ol { margin: 0; padding-left: 4mm; }
+.box.try li { margin-bottom: 0.7mm; }
+.box.try li:last-child { margin-bottom: 0; }
 
-/* White Sibling ("Branco") Callout Card */
-.box-branco {
-  background: var(--gold-tint);
-  border: 0.3mm solid #DFC793;
-  border-top: 0.95mm solid var(--gold);
-  border-radius: 1.4mm;
-  padding: 2.8mm 3.4mm;
+/* ---------- MYTH OR FACT? (modeled on pi-book .box.myth) ---------- */
+.box.myth {
+  background: var(--paper);
+  border: 0.35mm dashed var(--ink-3);
 }
-.box-branco .box-head { color: #7C5818; }
-.box-branco .pill-branco {
-  font: 800 6.3pt/1 var(--sans-tight);
+.box.myth .box-head { justify-content: flex-start; gap: 2mm; }
+.box.myth .verdict {
+  display: inline-block;
+  font: 800 6.4pt/1 var(--sans-tight);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.85mm 1.5mm;
+  border: 0.42mm solid currentColor;
+  transform: rotate(-4deg);
+}
+.verdict.myth    { color: #9E2235; }
+.verdict.fact    { color: #265940; }
+.verdict.paradox { color: #A96118; }
+.box.myth .verdict.fact {
+  position: static;
+  background: none;
+  color: #265940;
+  padding: 0.85mm 1.5mm;
+  font: 800 6.4pt/1 var(--sans-tight);
+}
+.box.myth .verdict.fact::before { content: none; }
+
+/* ---------- SIBLING IN WHITE ("Branco" Callout) ---------- */
+.box.branco {
+  background: var(--gold-tint);
+  border-top: 0.9mm solid var(--gold);
+  padding: 2.5mm 3.4mm 2.6mm;
+}
+.box.branco .box-head { color: #755114; margin-bottom: 1.3mm; }
+.box.branco .pill-branco {
+  font: 800 6pt/1 var(--sans-tight);
   background: var(--gold);
   color: var(--paper);
-  padding: 0.8mm 1.7mm;
-  border-radius: 0.8mm;
+  padding: 0.8mm 1.6mm;
   letter-spacing: 0.08em;
 }
-.box-branco .specs-inline {
-  margin-top: 1.6mm;
-  padding-top: 1.4mm;
-  border-top: 0.25mm solid #DFC793;
-  font: 600 7.1pt/1.3 var(--mono);
-  color: #6B4D14;
+.box.branco .specs-inline {
+  margin-top: 1.5mm;
+  padding-top: 1.2mm;
+  border-top: 0.25mm solid #DFC896;
+  font: 600 6.9pt/1.25 var(--mono);
+  color: #6B4A12;
 }
 
-/* Dark Cellar / Serving Protocol Card */
-.box-cellar {
-  background: var(--cellar);
-  color: var(--paper);
-  border-radius: 1.4mm;
-  padding: 2.8mm 3.4mm;
-  border-left: 1mm solid var(--accent);
+/* ---------- SOLID ACCENT FACT STRIP (modeled on pi-book .fact) ---------- */
+.fact {
+  position: relative;
+  padding: 2.5mm 3.4mm 2.5mm 12.5mm;
+  background: var(--accent);
+  color: #fff;
+  font: 450 7.9pt/11pt var(--sans);
 }
-.box-cellar .box-head {
-  color: var(--gold-soft);
-  margin-bottom: 1.6mm;
+.fact::before {
+  content: attr(data-glyph);
+  position: absolute;
+  left: 3.2mm;
+  top: 50%;
+  transform: translateY(-52%);
+  font: 800 20pt/1 var(--display);
+  color: rgba(255, 255, 255, 0.92);
 }
-.box-cellar p {
-  font: 400 7.8pt/1.38 var(--sans);
-  color: #DDD8E0;
-  margin: 0 0 1.5mm;
-}
-.box-cellar p b { color: var(--paper); }
-.box-cellar p:last-child { margin-bottom: 0; }
+.fact b { font-weight: 760; color: #fff; }
+.fact.dark { background: var(--cellar); border-left: 1.2mm solid var(--gold); }
+.fact.dark::before { color: var(--gold-soft); }
 
-/* Bespoke DK Cutaway Stage + Vector Numbered Pins */
-.cutaway-card {
+/* ---------- WHO IS BEHIND THE BOTTLE? (circular medallion, pi-book .who) ---------- */
+.who {
+  display: grid;
+  grid-template-columns: 18mm 1fr;
+  column-gap: 3mm;
+  align-items: start;
   background: var(--paper);
-  border: 0.3mm solid var(--rule);
-  border-top: 0.9mm solid var(--accent);
-  border-radius: 1.4mm;
-  padding: 2.5mm 3mm 2.8mm;
+  border-top: 0.55mm solid var(--accent);
+  padding-top: 2.2mm;
+  font: 400 7.6pt/10.6pt var(--sans);
+  color: var(--ink-2);
 }
-.cutaway-title {
+.who .medallion {
+  width: 18mm;
+  height: 18mm;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 0.65mm var(--paper), 0 0 0 1.15mm var(--accent);
+  background: var(--tint-2);
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 1.2mm;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-deep);
+  text-align: center;
 }
-.cutaway-title h2 {
-  font-size: 12.2pt;
+.who .medallion .mono-init {
+  font: 800 13.5pt/0.95 var(--display);
+  letter-spacing: -0.02em;
+}
+.who .medallion .mono-sub {
+  font: 700 5.4pt/1 var(--sans-tight);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.6mm;
+  color: var(--ink-2);
+}
+.who .name { font: 760 10pt/1.1 var(--display); color: var(--ink); margin: 0 0 0.5mm; }
+.who .dates {
+  font: 650 6.5pt/1.2 var(--sans-tight);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  margin-bottom: 1mm;
+}
+
+/* ---------- BIG NUMBERS (modeled on pi-book .stat) ---------- */
+.stat { font-variant-numeric: lining-nums; }
+.stat .num {
+  font: 800 22.5pt/0.95 var(--display);
+  color: var(--accent-deep);
+  letter-spacing: -0.02em;
+}
+.stat .txt {
+  font: 500 7.1pt/1.28 var(--sans);
+  color: var(--ink-2);
+  margin-top: 0.8mm;
+}
+.stat.hero .num { font-size: 27pt; }
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 4mm;
+  border-top: 0.45mm solid var(--rule);
+  padding-top: 2.2mm;
+}
+
+/* ---------- SCULPTURAL QUOTATION (modeled on pi-book .quote) ---------- */
+.quote {
+  font: italic 400 10.2pt/1.36 var(--serif);
+  color: var(--ink);
+  position: relative;
+  padding-left: 6.2mm;
   margin: 0;
 }
-.cutaway-title .tag {
-  font: 800 6.5pt/1 var(--sans-tight);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--paper);
-  background: var(--accent);
-  padding: 0.9mm 1.8mm;
-  border-radius: 0.8mm;
+.quote::before {
+  content: "“";
+  position: absolute;
+  left: -0.4mm;
+  top: -2.8mm;
+  font: 800 27pt/1 var(--display);
+  color: var(--accent);
 }
-.cutaway-stage {
+.quote .who-said {
+  display: block;
+  margin-top: 1.2mm;
+  font: 680 6.6pt/1.25 var(--sans-tight);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  font-style: normal;
+}
+
+/* ---------- HORIZONTAL TIMELINE STRIP (modeled on pi-book .timeline) ---------- */
+.timeline {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  column-gap: 2.6mm;
+  border-top: 0.55mm solid var(--accent);
+  padding-top: 2mm;
+  position: relative;
+}
+.timeline .ev { position: relative; padding-top: 0.8mm; }
+.timeline .ev::before {
+  content: "";
+  position: absolute;
+  top: -3.5mm;
+  left: 0;
+  width: 2.3mm;
+  height: 2.3mm;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 0.55mm solid var(--accent);
+}
+.timeline .ev.star::before { background: var(--gold); border-color: var(--accent-deep); }
+.timeline .yr {
+  font: 800 9.4pt/1 var(--display);
+  color: var(--accent-deep);
+  font-variant-numeric: lining-nums;
+}
+.timeline .tx {
+  font: 400 6.8pt/1.28 var(--sans);
+  color: var(--ink-2);
+  margin-top: 0.7mm;
+}
+.timeline .tx b { color: var(--ink); font-weight: 700; }
+
+/* ---------- OPEN-CANVAS CUTAWAYS & VECTOR PINS ---------- */
+.cutaway-open {
   position: relative;
   width: 100%;
   background: var(--paper);
   overflow: hidden;
-  border-radius: 0.8mm;
 }
-.cutaway-stage img {
+.cutaway-open img {
   display: block;
   width: 100%;
   height: auto;
@@ -252,334 +349,280 @@
 }
 .pin {
   position: absolute;
-  transform: translate(-50%, -50%);
   width: 5.2mm;
   height: 5.2mm;
   border-radius: 50%;
   background: var(--accent);
   color: var(--paper);
-  border: 0.45mm solid var(--paper);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  border: 0.5mm solid var(--paper);
+  box-shadow: 0 0.5mm 1.5mm rgba(26, 24, 34, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
-  font: 800 7.6pt/1 var(--sans-tight);
-  z-index: 5;
+  font: 800 7.1pt/1 var(--sans-tight);
+  transform: translate(-50%, -50%);
+  z-index: 4;
 }
-.pin.gold {
-  background: var(--cellar);
-  border-color: var(--gold-soft);
-  color: var(--gold-soft);
+
+/* Vertical stacked callout legend beside cutaway (Page 4) */
+.pin-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75mm;
 }
-.pin-legend {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.6mm 4mm;
-  margin-top: 2mm;
-  padding-top: 2mm;
-  border-top: 0.28mm solid var(--rule);
-}
-.pin-row {
+.pin-item {
   display: grid;
   grid-template-columns: 4.8mm 1fr;
-  column-gap: 1.8mm;
+  column-gap: 1.7mm;
   align-items: start;
+  font: 400 7.4pt/1.32 var(--sans);
+  color: var(--ink-2);
 }
-.pin-row .pn {
-  width: 4.4mm;
-  height: 4.4mm;
+.pin-item b { color: var(--ink); font-weight: 700; }
+.pin-item .n {
+  width: 4.3mm;
+  height: 4.3mm;
   border-radius: 50%;
   background: var(--accent);
   color: var(--paper);
   display: flex;
   align-items: center;
   justify-content: center;
-  font: 800 6.8pt/1 var(--sans-tight);
-  margin-top: 0.4mm;
+  font: 800 6.6pt/1 var(--sans-tight);
+  margin-top: 0.35mm;
 }
-.pin-row .pn.gold {
-  background: var(--cellar);
-  color: var(--gold-soft);
-}
-.pin-row .pt {
-  font: 400 7.45pt/1.32 var(--sans);
-  color: var(--ink-2);
-}
-.pin-row .pt b { color: var(--ink); font-weight: 700; }
 
-/* Horizontal Winemaking Process Strip */
-.process-strip {
+/* 3-column horizontal pin legend below wide cutaway (Page 5) */
+.pin-legend-3 {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1.8mm;
-  margin-top: 2.6mm;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.8mm 3.4mm;
+  border-top: 0.35mm solid var(--rule);
+  border-bottom: 0.35mm solid var(--rule);
+  padding: 2mm 0;
 }
-.p-step {
+
+/* Vertical 5-step process rail (Page 5 right rail beside cellar cutaway) */
+.step-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6mm;
+  border-left: 0.6mm solid var(--accent);
+  padding-left: 2.8mm;
+}
+.step-rail .st {
   background: var(--cream);
-  border: 0.25mm solid var(--rule);
-  border-top: 0.65mm solid var(--accent);
-  border-radius: 1mm;
-  padding: 1.8mm 2mm;
+  padding: 1.5mm 2.2mm;
 }
-.p-step .sn {
-  font: 800 6.6pt/1 var(--mono);
+.step-rail .st .sn {
+  font: 800 6pt/1 var(--mono);
   color: var(--accent-deep);
-  margin-bottom: 0.8mm;
+  letter-spacing: 0.08em;
 }
-.p-step b {
-  display: block;
-  font: 800 7.5pt/1.15 var(--sans-tight);
+.step-rail .st .stitle {
+  font: 760 7.6pt/1.15 var(--sans-tight);
   color: var(--ink);
-  margin-bottom: 0.7mm;
+  margin: 0.35mm 0;
 }
-.p-step span {
-  display: block;
-  font: 400 6.9pt/1.28 var(--sans);
+.step-rail .st .sdesc {
+  font: 400 6.8pt/1.26 var(--sans);
   color: var(--ink-2);
 }
 
-/* Dark Analytical Lab Readout Strip */
+/* ---------- ANALYTICAL LAB STRIP (Page 6) ---------- */
 .lab-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   background: var(--cellar);
   color: var(--paper);
-  border-radius: 1.4mm;
-  overflow: hidden;
   border-top: 0.85mm solid var(--accent);
 }
 .lab-cell {
-  padding: 2.4mm 2.8mm;
-  border-right: 0.25mm solid rgba(251, 248, 242, 0.14);
+  padding: 2.1mm 3mm;
+  border-right: 0.25mm solid rgba(255, 253, 248, 0.14);
 }
-.lab-cell:last-child { border-right: none; }
+.lab-cell:last-child { border-right: 0; }
 .lab-cell .lk {
-  display: block;
-  font: 700 6.2pt/1 var(--sans-tight);
+  font: 700 6pt/1 var(--sans-tight);
   text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: #B4ACB8;
-  margin-bottom: 0.9mm;
+  letter-spacing: 0.1em;
+  color: #B9B2BC;
 }
 .lab-cell .lv {
-  display: block;
-  font: 700 12pt/1 var(--mono);
+  font: 700 13.2pt/1.1 var(--mono);
   color: var(--gold-soft);
+  margin: 0.6mm 0 0.25mm;
 }
 .lab-cell .ls {
-  display: block;
-  font: 400 6.6pt/1.2 var(--sans);
-  color: #CFC9D3;
-  margin-top: 0.7mm;
+  font: 400 6.5pt/1.22 var(--sans);
+  color: #CFCAD2;
 }
 
-/* Food Pairing Cards */
-.pair-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.4mm;
-}
-.pair-card {
-  background: var(--cream);
-  border: 0.28mm solid var(--rule);
-  border-radius: 1.2mm;
-  padding: 2.2mm 2.8mm;
-}
-.pair-card .pc-head {
-  font: 800 7pt/1 var(--sans-tight);
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--accent-deep);
-  margin-bottom: 1.3mm;
-}
-.pair-card ul {
-  margin: 0;
-  padding-left: 3.4mm;
-  font: 400 7.7pt/1.38 var(--sans);
-  color: var(--ink-2);
-}
-.pair-card li { margin-bottom: 0.7mm; }
-.pair-card li b { color: var(--ink); }
-
-/* Compact Vintage Reference Table */
-table.vint {
-  width: 100%;
-  border-collapse: collapse;
-  font: 400 7.3pt/1.28 var(--sans);
-}
-table.vint th {
-  font: 800 6.6pt/1.1 var(--sans-tight);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-deep);
-  text-align: left;
-  padding: 1.3mm 1.6mm;
-  border-bottom: 0.45mm solid var(--accent);
-  background: var(--tint);
-}
-table.vint td {
-  padding: 1.25mm 1.6mm;
-  border-bottom: 0.22mm solid var(--rule);
-  color: var(--ink-2);
-  vertical-align: top;
-}
-table.vint td.yr {
-  font: 700 7.6pt/1.2 var(--mono);
-  color: var(--ink);
-  white-space: nowrap;
-}
-table.vint td.st {
-  font: 700 6.9pt/1.2 var(--sans-tight);
-  color: var(--accent-deep);
-  white-space: nowrap;
-}
-
-/* Pull Quote */
-.pull-quote {
-  border-left: 0.9mm solid var(--gold);
-  background: var(--cream);
-  padding: 2.4mm 3.2mm;
-  border-radius: 0 1mm 1mm 0;
-}
-.pull-quote blockquote {
-  margin: 0;
-  font: 500 9.6pt/1.36 var(--display);
-  font-style: italic;
-  color: var(--ink);
-}
-.pull-quote .attr {
-  display: block;
-  margin-top: 1.1mm;
-  font: 700 6.8pt/1.2 var(--sans-tight);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-/* Book Cover Page (Page 1, full bleed) */
-article.page.cover {
+/* ---------- DARK 3-COLUMN SERVING PROTOCOL BAR (Page 6 bottom) ---------- */
+.serving-bar {
   background: var(--cellar);
   color: var(--paper);
+  border-top: 0.85mm solid var(--gold);
+  padding: 2.6mm 3.4mm 2.8mm;
 }
-.cover-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 55%;
-}
-.cover-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(20, 16, 22, 0.88) 0%,
-    rgba(20, 16, 22, 0.56) 28%,
-    rgba(20, 16, 22, 0.14) 52%,
-    rgba(20, 16, 22, 0.62) 76%,
-    rgba(16, 13, 18, 0.94) 100%
-  );
-}
-.cover-frame {
-  position: absolute;
-  inset: 10mm;
-  border: 0.35mm solid rgba(230, 201, 143, 0.45);
-  pointer-events: none;
-}
-.cover-content {
-  position: absolute;
-  inset: 18mm 18mm 17mm;
+.serving-bar .bar-head {
   display: flex;
-  flex-direction: column;
   justify-content: space-between;
-}
-.cover-kicker {
-  font: 700 8.5pt/1.2 var(--sans-tight);
-  letter-spacing: 0.26em;
+  align-items: center;
+  font: 760 7pt/1 var(--sans-tight);
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--gold-soft);
-  margin-bottom: 4mm;
+  padding-bottom: 1.5mm;
+  margin-bottom: 1.8mm;
+  border-bottom: 0.22mm solid rgba(255, 253, 248, 0.16);
 }
-.cover-title {
-  font: 700 58pt/0.94 var(--display);
-  letter-spacing: -0.02em;
-  color: var(--paper);
-  margin: 0 0 4.5mm;
-  font-variation-settings: "opsz" 144, "SOFT" 50;
-}
-.cover-sub {
-  font: 400 14.5pt/1.34 var(--serif);
-  font-style: italic;
-  color: #EDE6DA;
-  max-width: 138mm;
-  margin: 0;
-}
-.cover-bottom {
-  border-top: 0.3mm solid rgba(230, 201, 143, 0.5);
-  padding-top: 4.5mm;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 8mm;
-}
-.cover-list {
-  font: 600 7.4pt/1.55 var(--sans);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #DDD4C6;
-  max-width: 122mm;
-}
-.cover-list span { color: var(--gold-soft); margin: 0 1.4mm; }
-.cover-edition {
-  text-align: right;
-  flex-shrink: 0;
-}
-.cover-edition .pill {
-  display: inline-block;
-  background: var(--accent);
-  color: var(--paper);
-  border: 0.3mm solid var(--gold-soft);
-  font: 800 7.2pt/1 var(--sans-tight);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  padding: 1.6mm 2.8mm;
-  border-radius: 0.9mm;
-  margin-bottom: 2mm;
-}
-.cover-edition .note {
-  font: 500 7.2pt/1.35 var(--sans);
-  color: #CFC6B8;
-}
-
-/* Colophon & Swatch Strip (Page 8) */
-.swatch-row {
+.serving-bar .cols {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 2mm;
-  margin: 2.5mm 0 4mm;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 3.6mm;
+  font: 400 7.4pt/1.34 var(--sans);
+  color: #DDD8E0;
 }
-.swatch {
-  border: 0.25mm solid var(--rule);
-  border-radius: 1mm;
-  overflow: hidden;
-  background: var(--paper);
-}
-.swatch .chip { height: 11mm; }
-.swatch .meta {
-  padding: 1.4mm 1.6mm;
-  font: 600 6.5pt/1.25 var(--sans-tight);
-  color: var(--ink-2);
-}
-.swatch .meta b { display: block; color: var(--ink); font-size: 7pt; }
-.swatch .meta code { font-family: var(--mono); font-size: 6pt; color: var(--ink-3); }
+.serving-bar .cols b { color: #fff; }
 
-.credit-list {
-  font: 400 7.6pt/1.44 var(--sans);
+/* ---------- TABLES (crisp pi-book style) ---------- */
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 7.4pt/1.26 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+table.data th {
+  font: 740 6.3pt/1.15 var(--sans-tight);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: left;
+  color: var(--ink-2);
+  border-bottom: 0.42mm solid var(--ink);
+  padding: 1mm 1.3mm;
+}
+table.data td {
+  padding: 0.95mm 1.3mm;
+  border-bottom: 0.2mm solid var(--rule);
+  vertical-align: top;
+}
+table.data tr.hl td { background: var(--tint); }
+table.data td.yr { font-weight: 800; color: var(--accent-deep); font-family: var(--mono); width: 12mm; }
+table.data td.status { font-weight: 700; white-space: nowrap; }
+.status-peak { color: var(--accent-deep); }
+.status-hold { color: var(--forest); }
+
+/* ---------- GASTRONOMY & CROSS-REF STRIPS (Page 7) ---------- */
+.pair-col {
+  background: var(--cream);
+  border-top: 0.65mm solid var(--accent);
+  padding: 2.2mm 2.8mm 2.4mm;
+}
+.pair-col.alt { background: var(--tint); }
+.pair-col h3 {
+  font: 760 7.3pt/1.1 var(--sans-tight);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-deep);
+  margin: 0 0 1.3mm;
+}
+.pair-col ul {
+  margin: 0;
+  padding-left: 3.2mm;
+  font: 400 7.4pt/1.33 var(--sans);
   color: var(--ink-2);
 }
-.credit-list p {
-  font: 400 7.6pt/1.44 var(--sans);
-  margin: 0 0 1.5mm;
+.pair-col li { margin-bottom: 0.85mm; }
+.pair-col li:last-child { margin-bottom: 0; }
+.pair-col li b { color: var(--ink); }
+
+.next-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 3mm;
 }
-.credit-list b { color: var(--ink); }
+.next-card {
+  background: var(--cream);
+  border-top: 0.65mm solid var(--accent);
+  padding: 2mm 2.6mm 2.2mm;
+  font: 400 7.2pt/1.3 var(--sans);
+  color: var(--ink-2);
+}
+.next-card .nc-tag {
+  font: 800 6.1pt/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  margin-bottom: 0.5mm;
+}
+.next-card b {
+  display: block;
+  font: 750 8.5pt/1.18 var(--display);
+  color: var(--ink);
+  margin-bottom: 0.5mm;
+}
+
+/* ---------- RUNNING CHROME: FOLIO, THUMB TAB & CASTAS RIBBON ---------- */
+.thumb {
+  position: absolute;
+  width: 6.2mm;
+  height: 17mm;
+  top: calc(24mm + (var(--partn, 1) - 1) * 20mm);
+  background: var(--accent);
+  color: #fff;
+  font: 800 8.5pt/1 var(--sans-tight);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+article.page.left .thumb  { left: 0; border-radius: 0 1.4mm 1.4mm 0; }
+article.page.right .thumb { right: 0; border-radius: 1.4mm 0 0 1.4mm; }
+
+.folio {
+  position: absolute;
+  bottom: 9.6mm;
+  left: var(--ml);
+  right: var(--mr);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font: 400 6.9pt/1 var(--sans-tight);
+  color: var(--ink-2);
+}
+article.page.left .folio  { flex-direction: row; }
+article.page.right .folio { flex-direction: row-reverse; }
+.folio .left-grp { display: flex; align-items: baseline; gap: 2.8mm; }
+article.page.right .folio .left-grp { flex-direction: row-reverse; }
+.folio .num {
+  font: 800 9pt/1 var(--sans-tight);
+  color: var(--ink);
+  font-variant-numeric: lining-nums;
+}
+.folio .run { letter-spacing: 0.11em; text-transform: uppercase; font-weight: 600; }
+.folio .run .p { color: var(--accent-deep); font-weight: 800; }
+.folio .meta-tag { font: 500 6.1pt/1 var(--mono); color: var(--ink-3); letter-spacing: 0.03em; }
+
+/* Continuous bottom Castas & Terroir Ribbon (inspired by pi-book's pi-digit ribbon) */
+.ribbon {
+  position: absolute;
+  bottom: 5.1mm;
+  left: var(--ml);
+  right: var(--mr);
+  display: flex;
+  justify-content: space-between;
+  font: 400 5.1pt/1 var(--mono);
+  color: var(--ink-3);
+  border-top: 0.2mm solid var(--rule);
+  padding-top: 1.2mm;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.ribbon .from {
+  color: var(--accent-deep);
+  font: 800 5.1pt/1 var(--sans-tight);
+  letter-spacing: 0.08em;
+  margin-right: 1.4mm;
+  padding-right: 1.4mm;
+  border-right: 0.25mm solid currentColor;
+}

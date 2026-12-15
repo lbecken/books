@@ -1,0 +1,167 @@
+/* ------------------------------------------------------------------
+   Special Pages: Cover, Part Openers, How-This-Book-Works & Colophon.
+   ------------------------------------------------------------------ */
+
+/* ---------- Cover (Page 1) ---------- */
+article.page.cover {
+  background: #130F13;
+  color: var(--paper);
+}
+.cover-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+.cover-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(16, 12, 16, 0.88) 0%,
+    rgba(16, 12, 16, 0.56) 24%,
+    rgba(16, 12, 16, 0.10) 50%,
+    rgba(16, 12, 16, 0.34) 72%,
+    rgba(14, 11, 15, 0.94) 100%
+  );
+}
+.cover-frame {
+  position: absolute;
+  inset: 9.5mm;
+  border: 0.32mm solid rgba(229, 199, 135, 0.48);
+  pointer-events: none;
+}
+.cover-content {
+  position: absolute;
+  inset: 16mm 17mm 15mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cover-kicker {
+  font: 700 8.4pt/1 var(--sans-tight);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 3.2mm;
+}
+.cover-title {
+  font: 780 56pt/0.94 var(--display);
+  color: var(--paper);
+  letter-spacing: -0.022em;
+  margin: 0 0 3.2mm;
+  font-variation-settings: "opsz" 144, "SOFT" 35;
+}
+.cover-sub {
+  font: 400 13pt/1.38 var(--serif);
+  font-style: italic;
+  color: rgba(255, 253, 248, 0.92);
+  max-width: 138mm;
+  margin: 0;
+}
+.cover-bottom {
+  border-top: 0.32mm solid rgba(229, 199, 135, 0.45);
+  padding-top: 4mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8mm;
+}
+.cover-list {
+  font: 500 7.4pt/1.55 var(--sans);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: rgba(255, 253, 248, 0.88);
+  max-width: 120mm;
+}
+.cover-list span { color: var(--gold-soft); margin: 0 1.2mm; }
+.cover-edition { text-align: right; flex-shrink: 0; }
+.cover-edition .pill {
+  display: inline-block;
+  border: 0.38mm solid var(--gold-soft);
+  color: var(--gold-soft);
+  font: 780 6.8pt/1 var(--sans-tight);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 1.4mm 2.6mm;
+  margin-bottom: 1.6mm;
+}
+.cover-edition .note {
+  font: 400 7.1pt/1.35 var(--sans);
+  color: rgba(255, 253, 248, 0.78);
+}
+
+/* ---------- Part Key (modeled on pi-book p. 6 .partkey) ---------- */
+.partkey { display: grid; grid-template-columns: 1fr; }
+.partkey .row {
+  display: grid;
+  grid-template-columns: 7.5mm 1fr auto;
+  column-gap: 2.6mm;
+  align-items: center;
+  padding: 1.55mm 0;
+  border-bottom: 0.22mm solid var(--rule);
+}
+.partkey .row:last-child { border-bottom: 0; }
+.partkey .tab {
+  width: 7.5mm;
+  height: 7.5mm;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 9pt/1 var(--sans-tight);
+}
+.partkey .t { font: 740 8.8pt/1.15 var(--display); color: var(--ink); }
+.partkey .d { font: 400 7pt/1.28 var(--sans); color: var(--ink-2); margin-top: 0.35mm; }
+.partkey .pgs { font: 600 6.6pt/1 var(--mono); color: var(--accent-deep); white-space: nowrap; }
+
+/* Mini visual key grid on Page 8 (modeled on pi-book p. 7) */
+.minikey {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.2mm;
+}
+.minikey .mk { padding: 1.8mm 2.2mm; font: 400 6.8pt/1.28 var(--sans); color: var(--ink-2); }
+.minikey .mk-head {
+  font: 780 6pt/1 var(--sans-tight);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.8mm;
+}
+.minikey .mk.lab-demo { background: #FAF8F3; border-bottom: 0.45mm solid var(--cellar); padding-top: 0; }
+.minikey .mk.lab-demo .mk-head { margin: 0 -2.2mm 1mm; padding: 1.1mm 2.2mm; background: var(--cellar); color: #fff; }
+.minikey .mk.try-demo { background: var(--tint); border-left: 1.1mm solid var(--accent); }
+.minikey .mk.try-demo .mk-head { color: var(--accent-deep); }
+.minikey .mk.myth-demo { background: var(--paper); border: 0.3mm dashed var(--ink-3); }
+.minikey .mk.myth-demo .mk-head { color: var(--accent-deep); }
+.minikey .mk.branco-demo { background: var(--gold-tint); border-top: 0.7mm solid var(--gold); }
+.minikey .mk.branco-demo .mk-head { color: #755114; }
+.minikey .mk.fact-demo { background: var(--accent); color: rgba(255,255,255,0.92); }
+.minikey .mk.fact-demo .mk-head { color: #fff; }
+.minikey .mk.stat-demo { background: var(--cream); }
+.minikey .mk.stat-demo .big { font: 800 13.5pt/1 var(--display); color: var(--accent-deep); margin-bottom: 0.4mm; }
+
+.ribbon-demo {
+  font: 400 6.5pt/1.45 var(--mono);
+  color: var(--ink-2);
+  background: var(--cream);
+  padding: 1.8mm 2.6mm;
+  border-left: 0.8mm solid var(--accent);
+}
+.ribbon-demo .from { color: var(--accent-deep); font-weight: 800; }
+
+/* Two-column editorial credits (modeled on pi-book .credits) */
+.credits-2col {
+  columns: 2;
+  column-gap: 5.5mm;
+  font: 400 7.1pt/1.34 var(--sans);
+  color: var(--ink-2);
+}
+.credits-2col p {
+  margin: 0 0 1.4mm;
+  break-inside: avoid;
+}
+.credits-2col b { color: var(--ink); font-weight: 700; }

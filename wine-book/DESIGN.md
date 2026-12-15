@@ -1,19 +1,18 @@
-# Design, Typography & Layout Specification
+# Design, Typography & Layout Specification (V2 Professional Template)
 ## *Reserva: A Portrait of Portugal in Twelve Great Red Wines*
 
-This document defines the complete visual identity, grid geometry, typographic hierarchy, color architecture, cutaway illustration standards, vector infographic system, and automated HTML-to-PDF production pipeline.
+This document defines the upgraded **V2 Professional Publication Template** — refining the visual identity, grid discipline, anti-blank-space engineering, cutaway standards, and automated QA pipeline after studying `pi-book` (`lbecken/books`).
 
 ---
 
-## 1. Visual Philosophy: "DK Visual Atlas Meets Fine-Wine Monograph"
+## 1. Visual Philosophy: Sharp-Edged DK Atlas Meets Fine-Wine Monograph
 
-Classic Dorling Kindersley (DK) reference books excel at **layered visual clarity**: every spread lets the eye roam effortlessly between hero photography, annotated cutaways, crisp fact boxes, and modular prose without ever becoming a wall of text. Traditional fine-wine monographs excel at **atmosphere, warmth, and tactile elegance**: warm parchment tones, sculptural serif headlines, rich burgundy and slate accents, and restrained whitespace.
+Sample v1 established the right warmth and content depth, but left noticeable bottom voids on closing pages and framed cutaways inside bordered web-like cards. **Template V2** resolves both systematically:
 
-This book fuses both traditions:
-- **Never sterile white:** Pages sit on warm limestone-parchment (`#FBF8F2`), evoking Alentejo limewash, Douro paper labels, and aged cellar notebooks — easier on backlit laptop/tablet screens than stark `#FFFFFF`.
-- **Structured visual hierarchy:** Every page obeys a disciplined 12-column grid with consistent baselines, razor-sharp hairlines (`0.25–0.35 mm`), generous photography, and zero colliding elements.
-- **Photography + Cutaway Synergy:** Real landscape/cellar photographs establish *place and emotion*, while bespoke architectural cutaway illustrations + crisp overlaid HTML/SVG callout pins reveal *what cannot be photographed* (70-year-old roots gripping fractured schist metres underground; oak stave micro-oxygenation; cap extraction inside a fermentation tank).
-- **Digital-PDF-First Ergonomics:** Built specifically for screen viewing (laptop, desktop monitor, iPad/tablet), compiled with `/TwoPageRight` facing-spread default, clickable PDF outline bookmarks, crisp vector SVG charts/maps (infinite zoom!), and live internal cross-reference links.
+- **Sharp, architectural print geometry:** Photographs, tinted callout bands, tables, and cutaways use crisp `0 mm` corners and open edges rather than rounded card borders. Only circular portrait/estate medallions (`.who`), numbered cutaway pins (`.pin`), timeline nodes, and compact semantic badges carry curved geometry.
+- **Zero wasted blank space (hard automated gate):** Every content page is engineered to fill **85–97%** of its `180 × 262 mm` live area naturally, anchored at `bottom: 0` by a purposeful horizontal takeaway strip (`.fact`, `.timeline`, `.serving-bar`, `.next-strip`, or `.fig-fill` mosaic), then micro-balanced by bounded vertical justification (`justify()` in `src/build.cjs`, capped at `8 mm` per slot). The build fails any check if a full-width horizontal blank band exceeds **15 mm** or bottom dead space exceeds **11 mm**.
+- **Open-canvas cutaways cropped to exact artwork bounds:** Bespoke watercolor cutaways are tight-cropped to remove excess paper padding and blended seamlessly onto warm limestone paper (`#FFFDF8`) with `mix-blend-mode: multiply`. Pairing cutaways asymmetrically beside stacked callout legends (`7+5` on Page 4) or vertical process rails (`8+4` on Page 5) eliminates empty left/right margins and enlarges artwork by ~35%.
+- **Continuous collectible signature:** Every page carries a whisper-thin `5.1 pt` monospace **Castas & Terroir Ribbon** (`.ribbon`) running along the bottom foot (`bottom: 5.1 mm`), stepping continuously through Portugal's indigenous grape varieties and DOC coordinates.
 
 ---
 
@@ -21,151 +20,124 @@ This book fuses both traditions:
 
 | Parameter | Value | Rationale |
 |---|---|---|
-| **Trim Size** | **A4 Portrait — `210 mm × 297 mm`** | Optimal balance for both two-page spread view on landscape laptops/tablets (`420 × 297 mm` double spread) and comfortable single-page vertical reading. |
-| **Top Margin (`--mt`)** | `14 mm` | Clean breathing room above running heads/kickers. |
-| **Bottom Margin (`--mb`)** | `19 mm` | Houses the page folio, running chapter/part title, and subtle terroir/wine footer bar without crowding body copy. |
-| **Inner Margin (`--mi`, spine)** | `16 mm` | Visually separates left (verso) and right (recto) pages cleanly in facing-spread PDF view. |
-| **Outer Margin (`--mo`, thumb)** | `14 mm` | Leaves space for the outer edge color-coded Part Thumb Tab (`8 mm` wide bleed tab). |
-| **Live Content Area** | `180 mm × 264 mm` | Strict bounding box verified programmatically on every build — zero text or box overflow allowed unless explicitly flagged `.may-bleed`. |
-| **Column System** | **12-column CSS Grid**, gutter `--gut: 4.5 mm` | Effortlessly supports 2-column (`6+6`), asymmetric editorial (`5+7`, `7+5`, `4+8`, `8+4`), 3-column (`4+4+4`), and 4-column micro-card (`3+3+3+3`) spreads. |
-| **Spread Pairing** | Even = Left (`verso`), Odd = Right (`recto`) | Cover sits solo on p. 1 (`/TwoPageRight`); every chapter spread pairs `2n` (left) + `2n+1` (right). |
-
-### Running Page Chrome (Consistent Across All Content Spreads)
-1. **Top Hairline Accent Rule (Optional on Openers):** `0.7 mm` bar in `--accent` grounding key section starts.
-2. **Outer Edge Part Thumb Tab (`.thumb`):** Fixed vertical position stepping down smoothly from Part 1 to Part 7 along the outer page edge (`1`–`7`, or `R` for Reference), filled in the part's `--accent` color with crisp white numeral — instant visual navigation while scrolling a 156-page PDF.
-3. **Footer Bar (`.folio`):** Thin top rule (`0.25 mm`, `--rule`), bold tabular page number on the outer corner, part & chapter running label on the inner side, and subtle right-aligned terroir coordinate / classification tag (e.g., `DOC DOURO · CIMA CORGO · 41°10'N 7°38'W`).
+| **Trim Size** | **A4 Portrait — `210 mm × 297 mm`** | Ideal for two-page spread view on landscape laptops/tablets (`420 × 297 mm`) and crisp single-page reading. |
+| **Top Margin (`--mt`)** | `14 mm` | Clean breathing room above section kickers and full-bleed tops. |
+| **Bottom Margin (`--mb`)** | `21 mm` | Houses both the running `.folio` (`bottom: 9.6 mm`) and the continuous `.ribbon` Castas ticker (`bottom: 5.1 mm`). |
+| **Inner Margin (`--mi`, spine)** | `16 mm` | Crisp spine separation across facing spreads (`verso` left / `recto` right). |
+| **Outer Margin (`--mo`, thumb)** | `14 mm` | Accommodates the stepped outer-edge color-coded Part Thumb Tab (`6.2 × 17 mm`). |
+| **Live Content Area** | `180 mm × 262 mm` | Verified programmatically on every build — zero overflow, zero overlap, zero empty band `> 15 mm`. |
+| **Column System** | **12-column CSS Grid**, gutter `--gut: 4.5 mm` | Supports asymmetric `7+5`, `8+4`, `6+6`, `4+4+4`, and 4-column `.stats-strip` layouts. |
 
 ---
 
 ## 3. Color System
 
-### Base Neutrals (Shared Globally)
-| Token | Hex | Swatch Role |
+### Base Neutrals
+| Token | Hex | Role |
 |---|---|---|
-| `--paper` | `#FBF8F2` | Primary warm parchment page ground |
-| `--cream` | `#F2ECE1` | Soft tinted cards, photo mounts, subtle bands |
-| `--cream-2` | `#E8DFD0` | Secondary surface for comparison headers & badges |
-| `--ink` | `#1E191B` | Primary text (warm charcoal-espresso, softer & richer than pure `#000`) |
-| `--ink-2` | `#4E464A` | Secondary copy, captions, table text |
-| `--ink-3` | `#7E7579` | Muted metadata, units, coordinates, credits |
-| `--rule` | `#D9CFC0` | Hairline dividers and table rules |
-| `--cellar` | `#1C1A24` | Deep cellar charcoal-navy for dark hero panels, covers, and analytical callouts |
-| `--gold` | `#B5893D` | Subtle antique brass/gold accent for awards, seals, and *Reserva* highlights |
+| `--paper` | `#FFFDF8` | Warm limestone parchment ground |
+| `--cream` | `#F4EFE4` | Soft editorial boxes, vintage tables, locator bands |
+| `--cream-2` | `#EAE1D2` | Secondary comparison highlights |
+| `--ink` | `#1C191C` | Warm deep espresso-charcoal body ink |
+| `--ink-2` | `#4A4448` | Captions, metadata, secondary narrative |
+| `--ink-3` | `#7A7276` | Subtle labels, coordinates, foot ribbon |
+| `--rule` | `#DAD1C3` | Razor-thin editorial hairlines (`0.25–0.35 mm`) |
+| `--cellar` | `#1A1822` | Deep cellar slate-charcoal for `.box.lab` headers, lab strips & covers |
+| `--gold` | `#A97C2E` | Antique brass accent for *Branco* callouts, awards, and *Reserva* pins |
+| `--forest` | `#265940` | Crisp pine-green for `0% MERLOT` and `FACT` badges |
 
 ### Seven Part Accent Palettes
-Each part establishes a distinct, wine-rooted chromatic identity. From each `--accent`, CSS `color-mix()` automatically derives `--accent-deep` (80% accent + 20% black for legible colored text on parchment), `--tint` (8% accent over paper for airy sidebars), and `--tint-2` (16% accent over paper for callout headers).
+Each part defines one `--accent`, from which CSS `color-mix()` derives `--accent-deep` (82% accent + 18% black), `--tint` (8% accent over paper), and `--tint-2` (16% accent over paper):
 
-| Part | Theme | `--accent` Hex | Character |
+| Part | Theme | `--accent` | Identity |
 |---|---|---|---|
-| **Front** | Cover, Contents & Key | `#1C1A24` | Deep Cellar Navy-Charcoal |
-| **Part 1** | Portugal: The Wine Nation | `#1D4B7A` | *Azulejo* Ceramic Cobalt |
-| **Part 2** | The Craft: Grapes, Soil, Oak & Time | `#9E4A24` | Schist Terracotta & Barrel Toast |
-| **Part 3** | **The Douro (5 Wines)** | **`#7E1F2E`** | **Douro Ruby Garnet** *(featured in Sample Chapter)* |
-| **Part 4** | The Alentejo (5 Wines) | `#8A651A` | Alentejo Olive-Gold & Cork Bark |
-| **Part 5** | Península de Setúbal (2 Wines) | `#1A6466` | Atlantic Pine & Arrábida Teal |
-| **Part 6** | Beyond the Twelve & NL Guide | `#5B2E52` | Mature Vintage Plum |
-| **Part 7** | Reference & Cellar Appendix | `#323B48` | Archive Slate |
-
-### Semantic Status Badges
-- **Zero Merlot Badge (`.badge-nomerlot`):** Forest olive `#2E5D45` on soft sage tint — subtle, tasteful stamp on wine dossiers!
-- **Merlot Paradox Badge (`.badge-paradox`):** Warm amber `#9A6318` (used on *Quinta da Bacalhôa* to cue the ~10% Merlot feature!).
-- **White Sibling Callout (`.box-branco`):** Crisp pale straw-gold `#F8F3E1` with antique gold border `#C49B3E` so *Branco* callouts feel unmistakably distinct from red-wine panels!
-- **Unfiltered / Cellar Alert (`.box-cellar`):** Deep `--cellar` (`#1C1A24`) card with warm ivory text and brass/garnet highlights for technical specs, lab readouts, and decanting alerts.
+| **Front** | Cover, Dedication, Contents & Visual Key | `#1A1822` | Deep Cellar Charcoal |
+| **Part 1** | Portugal: A Wine Nation Apart | `#1D4B7A` | *Azulejo* Ceramic Cobalt |
+| **Part 2** | The Craft Behind the Bottle | `#9E4A24` | Schist Terracotta |
+| **Part 3** | **The Douro (5 Wines)** | **`#7E1F2E`** | **Douro Ruby Garnet** *(Sample Chapter)* |
+| **Part 4** | The Alentejo (5 Wines) | `#8A651A` | Alentejo Olive-Gold |
+| **Part 5** | Península de Setúbal (2 Wines) | `#1A6466` | Atlantic Pine-Teal |
+| **Part 6** | If You Love These Twelve… (+ NL Guide) | `#5B2E52` | Mature Vintage Plum |
+| **Part 7** | Reference & Appendices | `#323B48` | Archive Slate |
 
 ---
 
-## 4. Typography System
+## 4. Typography System (All SIL OFL, Self-Hosted)
 
-All fonts are **SIL Open Font License (OFL)** and self-hosted as local `.woff2` subsets inside `src/fonts/` for deterministic, offline Chromium PDF rendering with full Portuguese diacritics (`á, à, â, ã, ç, é, ê, í, ó, ô, õ, ú`).
-
-| Role | Font Family | Weights & Styles | Size / Leading | Usage |
-|---|---|---|---|---|
-| **Display & Monograph Titles** | **Fraunces** or **Cormorant Garamond** / **Literata** | Bold / SemiBold (700–800) + Italic | H1: `24–28 pt / 1.06` · H2: `13.5–15 pt / 1.15` · Cover: `42–54 pt` | Chapter titles, pull quotes, drop caps, vintage numerals, estate crests |
-| **Editorial Body Prose** | **Literata** (variable optical size serif) | Regular (400), Medium (500), Italic, Bold (700) | `9.2 pt / 13.4 pt` (`1.45` leading) | Narrative history, terroir stories, sensory prose — crisp legibility at A4 screen scale |
-| **DK UI, Captions & Labels** | **Inter** | Regular (400), Medium (500), SemiBold (600), Bold (700) | Captions: `7.4 pt / 10.2 pt` · Callout body: `8.2 pt / 11.8 pt` · Kicker: `7.2 pt` uppercase `+0.10em` | Cutaway callout pins, captions, pronunciation guides, food pairings, fact boxes |
-| **Compact Tables & Badges** | **Inter Tight** | SemiBold (600), Bold (700), ExtraBold (800) | `6.8–8.0 pt` tabular figures | Analytical spec grids, vintage tables, map annotations, thumb tabs |
-| **Technical & Data Values** | **JetBrains Mono** | Regular (400), Medium (500), Bold (700) | `7.2–8.2 pt` | GPS coordinates, pH/TA/RS lab values, ABV, bottle numbers, pronunciation IPA/phonetics |
-
-### Portuguese Pronunciation Convention
-Every key Portuguese term appears in *italics* followed on first occurrence by a subtle inline phonetic pill or mono bracket, e.g. *Vinhas Velhas* `[VEEN-yash VEL-yash]`, *xisto* `[SHEESH-too]`, *socalcos* `[soo-KAHL-koosh]`, *esteva* `[eesh-TEH-vah]`.
+| Role | Family | Spec | Usage |
+|---|---|---|---|
+| **Display & Titles** | **Fraunces** | Bold 740–800 (`opsz 72–144`), H1 `29.5 pt / 1.02`, H2 `13.8–21 pt`, Drop Cap `31 pt` | Chapter titles, spread headlines, pull quotes, big `.stat` numerals |
+| **Editorial Prose** | **Literata** | Regular 400 + Bold 700 + Italic, `9.2 pt / 13.1 pt`, `oldstyle-nums`, `hyphens: auto` | Two-column history, terroir essays, standfirsts (`11 pt`) |
+| **Captions & Boxes** | **Inter** | 400 / 600 / 700, captions `7.2 pt / 9.8 pt`, box copy `7.6–8.1 pt` | Cutaway legends, captions, pairings, tables |
+| **Kickers & UI** | **Inter Tight** | 700–800, kicker `7.1 pt` uppercase `+0.15em` with `7 mm × 1.05 mm` leading accent bar | Kickers, subheads (`h3`), thumb tabs, table headers, badges |
+| **Lab & Phonetics** | **JetBrains Mono** | 400 / 500 / 700, `5.1–7.4 pt` | Pronunciation `[KEEN-tah doo KRAHSH-too]`, lab chemistry, GPS, castas ribbon |
 
 ---
 
-## 5. Signature Wine Profile Architecture (The 6-Page / 3-Spread Master Template)
+## 5. Recurring Editorial Component Grammar
 
-Every single one of the **12 core wines** follows this exact 3-spread rhythm so the reader learns the visual grammar once and immediately navigates any bottle effortlessly — while each estate gets bespoke photography, cutaways, maps, and narrative angles:
+Inspired directly by `pi-book`'s tactile DK modularity, adapted for wine:
+1. **The Cellar Lab (`.box.lab`):** Deep `#1A1822` full-width header bar with shaped badges (`● DOC`, `■ OAK`, `▲ CHEM`, `★ 0% MERLOT`) over faint `4 mm × 4 mm` vintner's notebook grid paper and a solid bottom rule.
+2. **Myth or Fact? (`.box.myth`):** Dashed hairline box with a tilted (`-4deg`) rubber-stamped verdict (`MYTH`, `FACT`, `PARADOX`).
+3. **Try This Pour (`.box.try`):** Tinted box with `1.4 mm` solid accent left bar and wine-glass emblem for practical Dutch-home tests.
+4. **Who Is Behind the Bottle? (`.who`):** Circular double-ring estate/winemaker medallion (`box-shadow` in `--paper` + `--accent`) with generation/role header.
+5. **Sibling in White (`.box.branco`):** Warm straw-gold callout with antique brass top bar and monospace spec strip for each estate's white wine.
+6. **Cellar Fact Strip (`.fact`):** Solid `--accent` (or `--cellar`) full-width bottom-anchor strip with giant serif monogram (`R` / `§`) and crisp white takeaway.
+7. **Big Numbers (`.stat` / `.stats-strip`):** Monumental `22–27 pt` display metrics anchoring visual pauses without filler.
+8. **Horizontal Timeline (`.timeline`):** Full-width top-ruled milestone bar with straddling circular nodes anchoring historical pages.
+
+---
+
+## 6. Signature Wine Profile Architecture (6 Pages / 3 Facing Spreads)
 
 ```text
 ┌──────────────────────────────┬──────────────────────────────┐
-│  SPREAD 1 · LEFT (VERSO)     │  SPREAD 1 · RIGHT (RECTO)    │
-│  THE PLACE                   │  THE STORY                   │
-│  • Hero estate/region photo  │  • Part/Chapter kicker       │
-│  • Pronunciation strip       │  • Sculptural H1 Wine Title  │
-│  • Custom SVG Locator +      │  • Bold Standfirst           │
-│    Elevation Transect Map    │  • 2-col narrative history   │
-│  • Dark "Wine Dossier"       │    (Origin, Family, Legacy)  │
-│    At-a-Glance Spec Card     │  • Vertical Estate Timeline  │
-│    (incl. Zero-Merlot badge) │  • Signature Heritage Box    │
+│  SPREAD 1 · LEFT (PAGE 2n)   │  SPREAD 1 · RIGHT (PAGE 2n+1)│
+│  PLACE & IDENTITY            │  HERITAGE & DOSSIER          │
+│  • Kicker + 30pt H1 + Phon.  │  • Wine Dossier (.box.lab)   │
+│  • Standfirst                │  • 2-Col Narrative + Drop Cap│
+│  • Borderless Hero Photo     │  • Who Medallion + Pull Quote│
+│  • Edge-to-Edge SVG Map &    │    beside Stone Plate        │
+│    Elevation Transect        │  • Myth/Fact + Estate Ladder │
+│  • 4-Col Big Stats + Fact    │  • 6-Stop Horizontal Timeline│
 └──────────────────────────────┴──────────────────────────────┘
 
 ┌──────────────────────────────┬──────────────────────────────┐
-│  SPREAD 2 · LEFT (VERSO)     │  SPREAD 2 · RIGHT (RECTO)    │
-│  THE VINEYARD & TERROIR      │  THE CELLAR & OAK CRAFT      │
-│  • Bespoke DK Cutaway #1     │  • Bespoke DK Cutaway #2     │
-│    (Geology / Roots / Slope) │    (Fermentation + Barrique  │
-│    with crisp numbered pins  │    aging cross-section)      │
-│  • Annotated Callout Legend  │  • Step-by-Step Process Strip│
-│  • Grape / Field-Blend SVG   │    (Crate → Sort → Ferment → │
-│    Infographic               │     Press → Oak → Bottle)    │
-│  • Extreme-Climate Proof Box │  • Technical Cellar Sidebar  │
-│    (e.g., 2022 46.5 °C test) │    (e.g., "Why Unfiltered?") │
+│  SPREAD 2 · LEFT             │  SPREAD 2 · RIGHT            │
+│  VINEYARD & GEOLOGY          │  CELLAR & OAK CRAFT          │
+│  • Kicker + H1 + Standfirst  │  • Kicker + H2 + Standfirst  │
+│  • Asymmetric 7+5 Open       │  • Asymmetric 8+4 Open       │
+│    Cutaway + Vertical Legend │    Cutaway + 5-Step Rail     │
+│  • Terroir Photo + Climate   │  • 3x2 Pin Legend Bar        │
+│    Proof Big Stat (46.5 °C)  │  • Cellar Chemistry (.lab) + │
+│  • Full-Width Field-Blend    │    Myth/Fact + Yield Note    │
+│    Mosaic SVG (bottom: 0)    │  • Solid Garnet Fact Strip   │
 └──────────────────────────────┴──────────────────────────────┘
 
 ┌──────────────────────────────┬──────────────────────────────┐
-│  SPREAD 3 · LEFT (VERSO)     │  SPREAD 3 · RIGHT (RECTO)    │
-│  IN THE GLASS                │  AT THE TABLE & CELLAR       │
-│  • Dark Analytical Lab Strip │  • Food Pairing Matrix       │
-│    (ABV · TA · pH · RS)      │    (Portuguese Classics +    │
-│  • Sensory Architecture SVG  │     Dutch/European Dinners + │
-│    (Structure Bars + Primary/│     Pairing Chemistry)       │
-│    Secondary/Tertiary Layers)│  • "Sibling in White" Box    │
-│  • Cellar Evolution Curve    │    (Branco callout card!)    │
-│    (SVG: Years 0 → 16+)      │  • Notable Vintages & Scores │
-│  • Serving & Decanting Card  │  • Buying in the Netherlands │
-│    (16–18 °C NL fridge rule) │    + Cross-Reference Links   │
+│  SPREAD 3 · LEFT             │  SPREAD 3 · RIGHT            │
+│  IN THE GLASS                │  AT THE TABLE & NL GUIDE     │
+│  • Single-line H1 + Lab Bar  │  • Borderless Table Hero     │
+│  • Open-Canvas Palate &      │  • 3-Col Gastronomy Matrix   │
+│    Aromatic Layers SVG       │    (PT · NL · Chemistry)     │
+│  • 16-Year Evolution SVG     │  • Sibling in White (.branco)│
+│  • Why Zero Merlot Table +   │  • 6-Vintage Table + NL Shop │
+│    Try This Pour (.box.try)  │    Guide & € Stat            │
+│  • Dark 3-Col Serving Bar    │  • 3-Col Explore Next Strip  │
 └──────────────────────────────┴──────────────────────────────┘
 ```
 
 ---
 
-## 6. Photography, Cutaway Illustration & SVG Diagram Standards
+## 7. Automated Build & Zero-Blank-Space Verification (`src/build.cjs`)
 
-### Three Complementary Visual Layers
-1. **Curated Photography (`assets/images/`):**
-   - Strictly public domain, CC0, Unsplash, or Creative Commons (CC BY / CC BY-SA) photography — **every photograph credited by photographer, source, and license** on the credits page.
-   - Cropped with deliberate `object-position` framing, subtle `0.25 mm` border hairlines, and crisp two-part captions (**Bold lead-in phrase.** Supporting factual explanation.).
-2. **Bespoke DK Cutaway Illustrations (`assets/illustrations/`):**
-   - High-resolution editorial scientific illustrations rendered on matching warm parchment (`#FBF8F2`) with fine ink linework and restrained watercolor/gouache washes (evoking vintage botanical/geological plates crossed with modern DK cutaways).
-   - **Critical Typography Rule:** All labels, numbers, and leader lines are overlaid cleanly in **vector HTML/SVG** using our exact book fonts (`Inter` / `Inter Tight`), NEVER baked into raster AI imagery — guaranteeing razor-sharp 100% legible text at any PDF zoom level!
-3. **Precision Vector Infographics (`assets/diagrams/*.svg`):**
-   - Generated reproducibly by Python scripts (`src/diagrams/*.py`) using the exact CSS color tokens (`#7E1F2E`, `#B5893D`, `#1C1A24`, `#FBF8F2`).
-   - Includes: Portugal & sub-region locator maps, river-to-summit elevation transects, field-blend grape mosaics, tasting structure meters, aroma-layer diagrams, oak-origin ratio bars, and multi-decade cellar evolution curves.
-
----
-
-## 7. Automated Build & Visual QA Pipeline
-
-Adapted and refined from the proven HTML → Chromium PDF architecture in `lbecken/books`:
-
-1. **Source Assembly (`src/build.cjs`):**
-   - Reads `src/book.json` (ordered parts & page HTML modules).
-   - Inlines vector `<include src="@dg/..." />` SVGs and resolves `@img/` and `@ill/` asset paths.
-   - Automatically numbers pages, classifies `.left` (verso) and `.right` (recto), stamps part thumb tabs, running folios, and resolves `<a class="ref" href="#id">` cross-references (`see p. N`).
-2. **Automated Pre-Flight Layout Audit (Zero-Defect Gate):**
-   - Runs headless Chromium via Playwright (`google-chrome`) to measure every single `<article class="page">` before PDF generation.
-   - Flags: missing/broken images, horizontal/vertical element overflow outside `.live` (`180 × 264 mm`), overlapping elements, and unintended blank vertical gaps (`>26 mm`).
-3. **Digital PDF Export & Viewer Packaging:**
-   - Prints vector-crisp A4 PDF (`printBackground: true`, `preferCSSPageSize: true`, `outline: true`, `tagged: true` for accessibility and clickable bookmarks).
-   - Post-processes PDF metadata (`src/scripts/pdfmeta.py` via `pikepdf` / fallback) to set `/Title`, `/Author`, `/Subject`, `/Lang (en-GB)`, `/PageLayout /TwoPageRight`, `/PageMode /UseOutlines`, and `DisplayDocTitle`.
-4. **Visual Spread Proofing:**
-   - Exports high-resolution PNG screenshots of every page and stitched two-page facing spreads (`spread-002-003.png`, `spread-004-005.png`, `spread-006-007.png`) for direct visual inspection before committing.
+1. **Assembly:** Expands `<include src="@dg/...">` inline SVGs and `@img/` / `@ill/` paths, numbers verso/recto pages, injects folio, stepped thumb tabs, and sequential **Castas & Terroir Ribbons**.
+2. **Bounded Vertical Justification (`justifyFn`):** Distributes spare vertical slack evenly across flow gaps (capped at `8 mm` per slot) identically before both PDF print and PNG preview export.
+3. **Strict Pre-Flight Gate:** Audits every page in headless Chromium for:
+   - Broken images
+   - Live-area overflows (`> 0.7 mm`)
+   - Bottom-anchor overlaps (`> 2 px`)
+   - **Full-width horizontal empty bands `> 15 mm`**
+   - **Bottom dead space `> 11 mm`**
+   - Prints exact vertical coverage percentage per page.
+4. **PDF Metadata & Spreads:** Exports A4 PDF (`outline: true`, `tagged: true`, `printBackground: true`), stamps `/TwoPageRight` facing-spread layout and bookmarks via `src/scripts/pdfmeta.py`, and stitches paired facing spreads (`spread-002-003.png`, etc.) for visual sign-off.
