@@ -389,7 +389,7 @@ const justifyFn = () => {
       const n = Number(pg.getAttribute('data-n'));
       const id = pg.id;
       const toc = pg.getAttribute('data-toc');
-      const isOpener = pg.classList.contains('part-opener');
+      const isOpener = pg.classList.contains('opener-left') || pg.classList.contains('part-opener') || (toc && /^Part \d/i.test(toc));
       const partNum = Number(pg.getAttribute('data-part'));
       const partTitle = pg.dataset.partTitle || '';
 
@@ -415,7 +415,7 @@ const justifyFn = () => {
         continue;
       }
       if (isOpener) {
-        currentPart = { title: `Part ${partNum} · ${partTitle}`, page: n, children: [] };
+        currentPart = { title: (toc || `Part ${partNum} · ${partTitle}`).replace(/\s+/g, ' ').trim(), page: n, children: [] };
         outlineTree.push(currentPart);
         continue;
       }
