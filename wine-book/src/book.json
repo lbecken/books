@@ -67,6 +67,16 @@
         "04-alentejo/herdade-dos-grous.html",
         "04-alentejo/pera-manca.html"
       ]
+    },
+    {
+      "num": 5,
+      "id": "p5",
+      "title": "Setúbal",
+      "files": [
+        "05-setubal/opener.html",
+        "05-setubal/quinta-da-bacalhoa.html",
+        "05-setubal/dona-ermelinda.html"
+      ]
     }
   ]
 }

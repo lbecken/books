@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 188" width="100%">
+  <rect x="0" y="0" width="570" height="188" fill="#F4EFE4"/>
+  <rect x="0" y="0" width="570" height="3" fill="#1A6466"/>
+  <text x="14" y="19" font-family="Inter Tight, sans-serif" font-size="9.0" font-weight="800" letter-spacing="0.8" fill="#104446">THE MERLOT PARADOX · WHY ~90% CABERNET DOMINATES THE GLASS</text>
+  <text x="14" y="31" font-family="Inter, sans-serif" font-size="7.5" fill="#4A4448">Planted in 1974 by Thomas Scoville: Atlantic Cabernet builds 90% of the structure; ~10% Merlot is pure invisible mortar.</text>
+
+  <!-- Stacked bar: 90% Cab / 10% Merlot -->
+  <rect x="14" y="45" width="488" height="28" fill="#1A6466"/>
+  <text x="258" y="62.5" font-family="Inter Tight, sans-serif" font-size="9.0" font-weight="800" fill="#FFFDF8" text-anchor="middle">CABERNET SAUVIGNON (~90%) · CASSIS, PINE, GRAPHITE &amp; 20-YR IRON GRIP</text>
+  <rect x="504" y="45" width="52" height="28" fill="#A96118"/>
+  <text x="530" y="62.5" font-family="Inter Tight, sans-serif" font-size="8.0" font-weight="800" fill="#FFFDF8" text-anchor="middle">~10%</text>
+
+  <!-- Two explanatory boxes below -->
+  <rect x="14" y="83" width="334" height="68" fill="#FFFDF8" stroke="#DAD1C3" stroke-width="0.9"/>
+  <rect x="14" y="83" width="4" height="68" fill="#1A6466"/>
+  <text x="26" y="98" font-family="Inter Tight, sans-serif" font-size="7.8" font-weight="800" fill="#104446">WHAT THE 90% ATLANTIC CABERNET DOES</text>
+  <text x="26" y="111" font-family="Inter, sans-serif" font-size="7.4" fill="#1C191C">Thick-skinned Azeitão Cabernet ripens slowly under cool ocean</text>
+  <text x="26" y="122" font-family="Inter, sans-serif" font-size="7.4" fill="#1C191C">breezes off Serra da Arrábida — locking in crisp cassis, eucalyptus,</text>
+  <text x="26" y="133" font-family="Inter, sans-serif" font-size="7.4" fill="#1C191C">fine cedar, and Left Bank Pauillac grip for two full decades.</text>
+  <text x="26" y="145" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#1A6466">Role: Architectural skeleton, acidity &amp; aging longevity</text>
+
+  <rect x="358" y="83" width="198" height="68" fill="#FBF5EB" stroke="#DFC8A6" stroke-width="0.9"/>
+  <rect x="358" y="83" width="4" height="68" fill="#A96118"/>
+  <text x="370" y="98" font-family="Inter Tight, sans-serif" font-size="7.8" font-weight="800" fill="#8C4E10">WHAT THE ~10% MERLOT DOES</text>
+  <text x="370" y="111" font-family="Inter, sans-serif" font-size="7.3" fill="#1C191C">Acts strictly as subtle mortar —</text>
+  <text x="370" y="122" font-family="Inter, sans-serif" font-size="7.3" fill="#1C191C">rounding young Cabernet's sharp</text>
+  <text x="370" y="133" font-family="Inter, sans-serif" font-size="7.3" fill="#1C191C">mid-palate corners without jam.</text>
+  <text x="370" y="145" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#8C4E10">Role: Invisible seam · never plush</text>
+
+  <rect x="14" y="160" width="542" height="20" fill="#F7EBD8"/>
+  <rect x="14" y="160" width="4" height="20" fill="#A96118"/>
+  <text x="285" y="173" font-family="Inter Tight, sans-serif" font-size="7.7" font-weight="800" letter-spacing="0.55" fill="#8C4E10" text-anchor="middle">THE LONE EXCEPTION AMONG YOUR 12 WINES — PROVING PROPORTION &amp; CLIMATE RULE ALL</text>
+</svg>
