@@ -77,6 +77,30 @@
         "05-setubal/quinta-da-bacalhoa.html",
         "05-setubal/dona-ermelinda.html"
       ]
+    },
+    {
+      "num": 6,
+      "id": "p6",
+      "title": "Beyond the Twelve",
+      "files": [
+        "06-beyond/opener.html",
+        "06-beyond/ch61-soulmates.html",
+        "06-beyond/ch62-new-regions.html",
+        "06-beyond/ch63-buying-nl.html",
+        "06-beyond/ch64-tasting-log.html"
+      ]
+    },
+    {
+      "num": 7,
+      "id": "p7",
+      "title": "Reference",
+      "files": [
+        "07-reference/master-matrix.html",
+        "07-reference/vintage-chart.html",
+        "07-reference/glossary.html",
+        "07-reference/sources-credits.html",
+        "07-reference/back-cover.html"
+      ]
     }
   ]
 }

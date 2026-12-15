@@ -301,10 +301,25 @@ a.ref, a.ref:visited {
 
 .gloss {
   columns: 2;
-  column-gap: 6mm;
+  column-gap: 5.8mm;
   margin: 0;
 }
-.gloss .g-item { break-inside: avoid; margin-bottom: 2.1mm; padding-bottom: 1.4mm; border-bottom: 0.18mm solid var(--rule); }
+.gloss .g-item {
+  break-inside: avoid;
+  font: 400 7.15pt/1.30 var(--sans);
+  color: var(--ink-2);
+  margin-bottom: 1.58mm;
+  padding-bottom: 1.25mm;
+  border-bottom: 0.18mm solid var(--rule);
+}
+.gloss .g-item b { color: var(--ink); font-weight: 750; }
+.gloss .g-item .pron {
+  font: 500 6.35pt/1 var(--mono);
+  color: var(--accent-deep);
+  background: var(--cream);
+  padding: 0.25mm 0.9mm;
+  margin: 0 0.4mm;
+}
 .gloss dt {
   font: 760 8.9pt/1.2 var(--display);
   color: var(--ink);
@@ -322,10 +337,10 @@ a.ref, a.ref:visited {
 .credits-2col {
   columns: 2;
   column-gap: 5.5mm;
-  font: 400 7pt/1.34 var(--sans);
+  font: 400 7.25pt/1.42 var(--sans);
   color: var(--ink-2);
 }
-.credits-2col p { margin: 0 0 1.35mm; break-inside: avoid; }
+.credits-2col p { margin: 0 0 2.05mm; break-inside: avoid; }
 .credits-2col b { color: var(--ink); font-weight: 700; }
 
 /* ---------- Back Cover (Page 156) ---------- */
