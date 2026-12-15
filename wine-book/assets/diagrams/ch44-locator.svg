@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 264" width="100%">
+  
+  <rect x="0" y="0" width="170" height="264" fill="#F4EFE4"/>
+  <rect x="0" y="0" width="170" height="3" fill="#8A651A"/>
+  <text x="12" y="21" font-family="Inter Tight, Inter, sans-serif" font-size="9.0" font-weight="800" letter-spacing="0.85" fill="#5E4410">PORTUGAL · ALENTEJO DOC / IG</text>
+  <g transform="translate(34, 30) scale(1.03)">
+    <text x="-8" y="110" font-family="Inter, sans-serif" font-size="7.3" font-style="italic" fill="#35617D" opacity="0.72" transform="rotate(-82 -8 110)">ATLANTIC OCEAN</text>
+    <path d="M 38,6 L 58,4 L 78,12 L 96,10 L 106,20 L 100,44 L 90,56 L 94,76 L 86,98 L 92,118 L 86,144 L 92,166 L 80,192 L 82,208 L 62,212 L 32,214 L 22,206 L 26,188 L 32,168 L 28,150 L 18,142 L 26,128 L 16,122 L 24,104 L 20,86 L 28,62 L 32,36 Z"
+          fill="#FFFDF8" stroke="#8C7E70" stroke-width="1.35" stroke-linejoin="round"/>
+    <path d="M 30,136 L 88,126 L 86,144 L 92,166 L 80,192 L 32,188 L 32,168 L 28,150 Z" fill="#8A651A" opacity="0.78"/>
+    <text x="58" y="164" font-family="Inter Tight, sans-serif" font-size="7.4" font-weight="700" fill="#FFFDF8" text-anchor="middle">Alentejo</text>
+    <path d="M 22,127 L 37,128 L 35,142 L 20,141 Z" fill="#1A6466" opacity="0.34"/>
+    <text x="51" y="138" font-family="Inter Tight, sans-serif" font-size="6.7" font-weight="700" fill="#175456">Setúbal</text>
+    <path d="M 48,30 L 97,27 L 94,45 L 48,46 Z" fill="#7E1F2E" opacity="0.28"/>
+    <path d="M 30,42 C 45,40 62,36 78,37 C 88,37 97,33 102,30" fill="none" stroke="#35617D" stroke-width="1.5"/>
+    <circle cx="62" cy="158" r="4.0" fill="#A97C2E" stroke="#FFFDF8" stroke-width="1.3"/>
+    <circle cx="26" cy="43" r="2.1" fill="#1C191C"/>
+    <text x="22" y="45" font-family="Inter, sans-serif" font-size="7.1" font-weight="600" fill="#1C191C" text-anchor="end">Porto</text>
+    <circle cx="22" cy="126" r="2.1" fill="#1C191C"/>
+    <text x="18" y="128" font-family="Inter, sans-serif" font-size="7.1" font-weight="600" fill="#1C191C" text-anchor="end">Lisbon</text>
+    <text x="73" y="20" font-family="Inter Tight, sans-serif" font-size="7.8" font-weight="800" fill="#5E1420" text-anchor="middle">DOURO</text>
+  </g>
+  <line x1="126" y1="168" x2="180" y2="54" stroke="#8A651A" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+  <line x1="126" y1="210" x2="180" y2="152" stroke="#8A651A" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+
+  <rect x="180" y="0" width="500" height="168" fill="#F5EFE2"/>
+  <rect x="180" y="0" width="500" height="3" fill="#8A651A"/>
+  <!-- Alentejo rolling plateau landmass -->
+  <path d="M 225,18 L 598,12 L 642,76 L 628,154 L 250,158 L 210,112 Z" fill="#F6F0E0" stroke="#C8B692" stroke-width="1.2"/>
+  <!-- Guadiana River & Alqueva Lake east -->
+  <path d="M 572,18 C 562,62 548,96 544,158" fill="none" stroke="#C6DAE7" stroke-width="7"/>
+  <path d="M 572,18 C 562,62 548,96 544,158" fill="none" stroke="#35617D" stroke-width="2.1"/>
+  <text x="556" y="74" font-family="Inter, sans-serif" font-size="6.5" font-style="italic" fill="#35617D" transform="rotate(-78 556 74)">Guadiana / Alqueva</text>
+  <text x="192" y="21" font-family="Inter Tight, sans-serif" font-size="8.4" font-weight="800" letter-spacing="0.8" fill="#5E4410">ALENTEJO · EIGHT DOC SUB-ZONES</text>
+  <text x="668" y="21" font-family="Inter Tight, sans-serif" font-size="7.2" font-weight="700" fill="#7A7276" text-anchor="end">SPAIN →</text>
+  <text x="192" y="88" font-family="Inter, sans-serif" font-size="6.8" font-style="italic" fill="#35617D">← Atlantic (70 km)</text>
+
+  <circle cx="478" cy="30" r="2.2" fill="#7A7276"/><text x="478" y="25" font-family="Inter Tight, sans-serif" font-size="6.9" font-weight="700" fill="#4A4448" text-anchor="middle">PORTALEGRE</text><text x="478" y="39" font-family="Inter, sans-serif" font-size="6.1" fill="#7A7276" text-anchor="middle">Granite 500–700m</text><circle cx="506" cy="67" r="2.2" fill="#7A7276"/><text x="506" y="62" font-family="Inter Tight, sans-serif" font-size="6.9" font-weight="700" fill="#4A4448" text-anchor="middle">BORBA</text><text x="506" y="76" font-family="Inter, sans-serif" font-size="6.1" fill="#7A7276" text-anchor="middle">White Marble</text><circle cx="442" cy="85" r="2.2" fill="#7A7276"/><text x="442" y="80" font-family="Inter Tight, sans-serif" font-size="6.9" font-weight="700" fill="#4A4448" text-anchor="middle">REDONDO</text><text x="442" y="94" font-family="Inter, sans-serif" font-size="6.1" fill="#7A7276" text-anchor="middle">Serra d'Ossa</text><circle cx="352" cy="82" r="2.2" fill="#7A7276"/><text x="352" y="77" font-family="Inter Tight, sans-serif" font-size="6.9" font-weight="700" fill="#4A4448" text-anchor="middle">ÉVORA</text><text x="352" y="91" font-family="Inter, sans-serif" font-size="6.1" fill="#7A7276" text-anchor="middle">Granite Plains</text><circle cx="488" cy="114" r="2.2" fill="#7A7276"/><text x="488" y="109" font-family="Inter Tight, sans-serif" font-size="6.9" font-weight="700" fill="#4A4448" text-anchor="middle">REGUENGOS</text><text x="488" y="123" font-family="Inter, sans-serif" font-size="6.1" fill="#7A7276" text-anchor="middle">Alqueva Sun</text><circle cx="376" cy="126" r="2.2" fill="#7A7276"/><text x="376" y="121" font-family="Inter Tight, sans-serif" font-size="6.9" font-weight="700" fill="#4A4448" text-anchor="middle">VIDIGUEIRA</text><text x="376" y="135" font-family="Inter, sans-serif" font-size="6.1" fill="#7A7276" text-anchor="middle">Cool Escarpment</text><circle cx="592" cy="126" r="2.2" fill="#7A7276"/><text x="592" y="121" font-family="Inter Tight, sans-serif" font-size="6.9" font-weight="700" fill="#4A4448" text-anchor="middle">GRANJA-AMARELEJA</text><text x="592" y="135" font-family="Inter, sans-serif" font-size="6.1" fill="#7A7276" text-anchor="middle">Extreme Heat</text><circle cx="462" cy="146" r="2.2" fill="#7A7276"/><text x="462" y="141" font-family="Inter Tight, sans-serif" font-size="6.9" font-weight="700" fill="#4A4448" text-anchor="middle">MOURA / BEJA</text><text x="462" y="155" font-family="Inter, sans-serif" font-size="6.1" fill="#7A7276" text-anchor="middle">Schist-Clay</text>
+
+  <!-- Target Estate Callout Pin -->
+  <circle cx="462" cy="146" r="11" fill="#8A651A" opacity="0.24"/>
+  <circle cx="462" cy="146" r="5.5" fill="#8A651A" stroke="#FFFDF8" stroke-width="1.8"/>
+  <rect x="384" y="109" width="156" height="26" fill="#1A1822"/>
+  <text x="462" y="121" font-family="Inter Tight, sans-serif" font-size="8.0" font-weight="800" fill="#FFFDF8" text-anchor="middle">HERDADE DOS GROUS</text>
+  <text x="462" y="130" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#E3C787" text-anchor="middle">Albernoa · 17 km S of Beja (Baixo Alentejo)</text>
+
+  <rect x="188" y="143" width="234" height="17" fill="#FFFDF8" opacity="0.92"/>
+  <text x="194" y="154" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#5E4410">BAIXO ALENTEJO · 35 °C → 10 °C Chilling · 25-Day Skin Contact</text>
+
+  <!-- Transect -->
+  <rect x="180" y="174" width="500" height="90" fill="#F4EFE4"/>
+  <rect x="180" y="174" width="500" height="2" fill="#8A651A"/>
+  <text x="190" y="188" font-family="Inter Tight, sans-serif" font-size="8.0" font-weight="800" letter-spacing="0.7" fill="#5E4410">BAIXO ALENTEJO TRANSECT · 730 HA ESTATE, ARTIFICIAL LAKE &amp; CLAY-SCHIST</text>
+  <polygon points="186,256 194,236 300,224 425,228 520,240 600,226 668,222 674,256" fill="#DDD2BF" stroke="#4A4448" stroke-width="1.2"/>
+  <circle cx="285" cy="226" r="3.6" fill="#8A651A" stroke="#FFFDF8" stroke-width="1.3"/><text x="285" y="215" font-family="Inter Tight, sans-serif" font-size="7.6" font-weight="800" fill="#5E4410" text-anchor="middle">Clay-Schist Ridges (~210m)</text><text x="285" y="223" font-family="Inter, sans-serif" font-size="6.8" fill="#4A4448" text-anchor="middle">Water-retaining winter clay</text><circle cx="445" cy="230" r="3.6" fill="#8A651A" stroke="#FFFDF8" stroke-width="1.3"/><text x="445" y="219" font-family="Inter Tight, sans-serif" font-size="7.6" font-weight="800" fill="#5E4410" text-anchor="middle">Grous Vineyards</text><text x="445" y="227" font-family="Inter, sans-serif" font-size="6.8" fill="#4A4448" text-anchor="middle">Alicante B. · T. Nacional · T. Miúda</text><circle cx="528" cy="240" r="3.6" fill="#8A651A" stroke="#FFFDF8" stroke-width="1.3"/><text x="528" y="229" font-family="Inter Tight, sans-serif" font-size="7.6" font-weight="800" fill="#5E4410" text-anchor="middle">Estate Micro-Lake</text><text x="528" y="237" font-family="Inter, sans-serif" font-size="6.8" fill="#4A4448" text-anchor="middle">Migratory cranes &amp; cool air</text>
+  <line x1="186" y1="256" x2="674" y2="256" stroke="#7A7276" stroke-width="0.9"/>
+</svg>

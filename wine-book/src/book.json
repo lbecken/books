@@ -54,6 +54,19 @@
         "03-douro/carm-grande-reserva.html",
         "03-douro/barca-velha.html"
       ]
+    },
+    {
+      "num": 4,
+      "id": "p4",
+      "title": "The Alentejo",
+      "files": [
+        "04-alentejo/opener.html",
+        "04-alentejo/esporao-reserva.html",
+        "04-alentejo/quinta-do-carmo.html",
+        "04-alentejo/marques-de-borba.html",
+        "04-alentejo/herdade-dos-grous.html",
+        "04-alentejo/pera-manca.html"
+      ]
     }
   ]
 }

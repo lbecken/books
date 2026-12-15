@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 158" width="100%">
+  <defs>
+    <linearGradient id="cg_ch42_evolution_svg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8A651A" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#8A651A" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="570" height="158" fill="#F4EFE4"/>
+  <rect x="0" y="0" width="570" height="2.6" fill="#8A651A"/>
+  <text x="14" y="17" font-family="Inter Tight, sans-serif" font-size="8.7" font-weight="800" letter-spacing="0.8" fill="#5E4410">CELLAR EVOLUTION &amp; DECANTING TIMELINE (YEARS FROM VINTAGE)</text>
+
+  <rect x="30.0" y="25" width="86.3" height="107" fill="#E8E1D5" opacity="0.72"/>
+  <rect x="116.3" y="25" width="86.3" height="107" fill="#F2E7E5" opacity="0.62"/>
+  <rect x="202.7" y="25" width="230.2" height="107" fill="#F6F0E0" opacity="0.96"/>
+  <rect x="432.9" y="25" width="115.1" height="107" fill="#F8F2E4" opacity="0.78"/>
+
+  <text x="73.2" y="36" font-family="Inter Tight, sans-serif" font-size="6.7" font-weight="800" fill="#7A7276" text-anchor="middle">CELLAR</text>
+  <text x="159.5" y="36" font-family="Inter Tight, sans-serif" font-size="6.9" font-weight="800" fill="#8A651A" text-anchor="middle">YOUTHFUL</text>
+  <text x="317.8" y="36" font-family="Inter Tight, sans-serif" font-size="7.4" font-weight="800" fill="#5E4410" text-anchor="middle">★ PRIME HARMONY WINDOW</text>
+  <text x="490.4" y="36" font-family="Inter Tight, sans-serif" font-size="6.9" font-weight="800" fill="#755114" text-anchor="middle">TERTIARY</text>
+
+  <line x1="30" y1="132" x2="548" y2="132" stroke="#4A4448" stroke-width="1"/>
+  <line x1="30.0" y1="132" x2="30.0" y2="137" stroke="#7A7276" stroke-width="1"/><text x="30.0" y="148" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#4A4448" text-anchor="middle">Harvest</text><line x1="87.6" y1="132" x2="87.6" y2="137" stroke="#7A7276" stroke-width="1"/><text x="87.6" y="148" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#4A4448" text-anchor="middle">+2 yr</text><line x1="145.1" y1="132" x2="145.1" y2="137" stroke="#7A7276" stroke-width="1"/><text x="145.1" y="148" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#4A4448" text-anchor="middle">+4 yr</text><line x1="202.7" y1="132" x2="202.7" y2="137" stroke="#7A7276" stroke-width="1"/><text x="202.7" y="148" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#4A4448" text-anchor="middle">+6 yr</text><line x1="260.2" y1="132" x2="260.2" y2="137" stroke="#7A7276" stroke-width="1"/><text x="260.2" y="148" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#4A4448" text-anchor="middle">+8 yr</text><line x1="317.8" y1="132" x2="317.8" y2="137" stroke="#7A7276" stroke-width="1"/><text x="317.8" y="148" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#4A4448" text-anchor="middle">+10 yr</text><line x1="375.3" y1="132" x2="375.3" y2="137" stroke="#7A7276" stroke-width="1"/><text x="375.3" y="148" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#4A4448" text-anchor="middle">+12 yr</text><line x1="432.9" y1="132" x2="432.9" y2="137" stroke="#7A7276" stroke-width="1"/><text x="432.9" y="148" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#4A4448" text-anchor="middle">+14 yr</text><line x1="490.4" y1="132" x2="490.4" y2="137" stroke="#7A7276" stroke-width="1"/><text x="490.4" y="148" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#4A4448" text-anchor="middle">+16 yr</text><line x1="548.0" y1="132" x2="548.0" y2="137" stroke="#7A7276" stroke-width="1"/><text x="548.0" y="148" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#4A4448" text-anchor="middle">+18 yr</text>
+
+  <path d="M 30.0,128 C 55.9,128 55.9,122 81.8,122 C 99.1,122 99.1,111 116.3,111 C 140.1,111 140.1,86 163.8,86 C 183.2,86 183.2,60 202.7,60 C 260.2,60 260.2,49 317.8,49 C 375.3,49 375.3,55 432.9,55 C 461.7,55 461.7,65 490.4,65 C 519.2,65 519.2,76 548.0,76 L 548.0,132 L 30.0,132 Z" fill="url(#cg_ch42_evolution_svg)"/>
+  <path d="M 30.0,128 C 55.9,128 55.9,122 81.8,122 C 99.1,122 99.1,111 116.3,111 C 140.1,111 140.1,86 163.8,86 C 183.2,86 183.2,60 202.7,60 C 260.2,60 260.2,49 317.8,49 C 375.3,49 375.3,55 432.9,55 C 461.7,55 461.7,65 490.4,65 C 519.2,65 519.2,76 548.0,76" fill="none" stroke="#8A651A" stroke-width="2.6" stroke-linecap="round"/>
+
+  <circle cx="116.3" cy="111" r="3.4" fill="#1A1822" stroke="#FFFDF8" stroke-width="1.3"/>
+  <text x="122.3" y="117" font-family="Inter, sans-serif" font-size="6.8" font-weight="700" fill="#1A1822">Release (~yr 3.0)</text>
+
+  <circle cx="159.5" cy="84" r="3.1" fill="#8A651A" stroke="#FFFDF8" stroke-width="1.2"/>
+  <text x="159.5" y="100" font-family="Inter, sans-serif" font-size="6.8" font-weight="600" fill="#5E4410" text-anchor="middle">Decant 60 min young</text>
+
+  <circle cx="317.8" cy="49.5" r="4.1" fill="#A97C2E" stroke="#5E4410" stroke-width="1.6"/>
+  <text x="317.8" y="68" font-family="Inter, sans-serif" font-size="7.1" font-weight="700" fill="#5E4410" text-anchor="middle">Aristocratic peak (2015–2018 prime now)</text>
+
+  <circle cx="490.4" cy="65" r="3.1" fill="#755114" stroke="#FFFDF8" stroke-width="1.2"/>
+  <text x="490.4" y="84" font-family="Inter, sans-serif" font-size="6.8" font-weight="600" fill="#755114" text-anchor="middle">Stand 24h · cedar silk</text>
+</svg>
