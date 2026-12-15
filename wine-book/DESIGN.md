@@ -79,7 +79,7 @@ Each part defines one `--accent`, from which CSS `color-mix()` derives `--accent
 Inspired directly by `pi-book`'s tactile DK modularity, adapted for wine:
 1. **The Cellar Lab (`.box.lab`):** Deep `#1A1822` full-width header bar with shaped badges (`● DOC`, `■ OAK`, `▲ CHEM`, `★ 0% MERLOT`) over faint `4 mm × 4 mm` vintner's notebook grid paper and a solid bottom rule.
 2. **Myth or Fact? (`.box.myth`):** Dashed hairline box with a tilted (`-4deg`) rubber-stamped verdict (`MYTH`, `FACT`, `PARADOX`).
-3. **Try This Pour (`.box.try`):** Tinted box with `1.4 mm` solid accent left bar and wine-glass emblem for practical Dutch-home tests.
+3. **Try This Pour (`.box.try`):** Tinted box with `1.4 mm` solid accent left bar and wine-glass emblem for practical table tests.
 4. **Who Is Behind the Bottle? (`.who`):** Circular double-ring estate/winemaker medallion (`box-shadow` in `--paper` + `--accent`) with generation/role header.
 5. **Sibling in White (`.box.branco`):** Warm straw-gold callout with antique brass top bar and monospace spec strip for each estate's white wine.
 6. **Cellar Fact Strip (`.fact`):** Solid `--accent` (or `--cellar`) full-width bottom-anchor strip with giant serif monogram (`R` / `§`) and crisp white takeaway.
@@ -119,7 +119,7 @@ Inspired directly by `pi-book`'s tactile DK modularity, adapted for wine:
 │  IN THE GLASS                │  AT THE TABLE & NL GUIDE     │
 │  • Single-line H1 + Lab Bar  │  • Borderless Table Hero     │
 │  • Open-Canvas Palate &      │  • 3-Col Gastronomy Matrix   │
-│    Aromatic Layers SVG       │    (PT · NL · Chemistry)     │
+│    Aromatic Layers SVG       │    (PT · EU · Chemistry)     │
 │  • 16-Year Evolution SVG     │  • Sibling in White (.branco)│
 │  • Why Zero Merlot Table +   │  • 6-Vintage Table + NL Shop │
 │    Try This Pour (.box.try)  │    Guide & € Stat            │
@@ -131,13 +131,22 @@ Inspired directly by `pi-book`'s tactile DK modularity, adapted for wine:
 
 ## 7. Automated Build & Zero-Blank-Space Verification (`src/build.cjs`)
 
-1. **Assembly:** Expands `<include src="@dg/...">` inline SVGs and `@img/` / `@ill/` paths, numbers verso/recto pages, injects folio, stepped thumb tabs, and sequential **Castas & Terroir Ribbons**.
-2. **Bounded Vertical Justification (`justifyFn`):** Distributes spare vertical slack evenly across flow gaps (capped at `8 mm` per slot) identically before both PDF print and PNG preview export.
+1. **Assembly:** Expands `<include src="@dg/...">` inline SVGs and `@img/` / `@ill/` paths, numbers verso/recto pages, injects interactive folio links, clickable stepped thumb tabs, full-card `.next-card` anchors, auto-linked inline references, and sequential **Castas & Terroir Ribbons**.
+2. **Bounded Vertical Justification (`justifyFn`):** Distributes spare vertical slack evenly across flow gaps (capped at `8.5 mm` per slot) identically before both PDF print and PNG preview export.
 3. **Strict Pre-Flight Gate:** Audits every page in headless Chromium for:
    - Broken images
-   - Live-area overflows (`> 0.7 mm`)
+   - Live-area overflows (`> 0.75 mm`)
    - Bottom-anchor overlaps (`> 2 px`)
-   - **Full-width horizontal empty bands `> 15 mm`**
-   - **Bottom dead space `> 11 mm`**
+   - **Full-width horizontal empty bands `> 16 mm`**
+   - **Bottom dead space `> 12 mm`**
    - Prints exact vertical coverage percentage per page.
-4. **PDF Metadata & Spreads:** Exports A4 PDF (`outline: true`, `tagged: true`, `printBackground: true`), stamps `/TwoPageRight` facing-spread layout and bookmarks via `src/scripts/pdfmeta.py`, and stitches paired facing spreads (`spread-002-003.png`, etc.) for visual sign-off.
+4. **PDF Post-Processing & Spreads (`src/scripts/pdfmeta.py`):** Exports A4 PDF (`outline: false`, `tagged: true`, `printBackground: true`), rewrites all Chromium named-destination links into universal explicit `/GoTo` `/XYZ 0 top null` actions, installs a clean collapsible Part → Chapter bookmark tree, normalizes font descriptor `/CapHeight` signs, stamps `/TwoPageRight` facing-spread layout, and stitches paired facing spreads (`spread-002-003.png`, etc.) for visual sign-off.
+
+---
+
+## 8. Chromium / Skia PDF Idiosyncrasies (Must Preserve in Future Books)
+
+Two critical Chromium PDF export quirks are handled automatically by this template — see **[`CHROMIUM_PDF_GUIDE.md`](CHROMIUM_PDF_GUIDE.md)** for full root-cause diagnostics, code patterns, and verification checklists:
+
+1. **Internal Links Broken in macOS Preview & Google Drive:** Chromium exports `<a href="#id">` as deprecated PDF 1.1 `/Dest /name` → `/Catalog /Dests` entries with `/XYZ ... 0` (`zoom=0`). `src/scripts/pdfmeta.py` rewrites every internal `/Link` annotation and `/Outlines` bookmark in-place to standard ISO 32000-1 explicit `/A << /Type /Action /S /GoTo /D [PageObj /XYZ 0 top null] >>` actions and strips `/Catalog /Dests`.
+2. **Variable Fonts Export as Broken `/Type3` Glyph Fonts:** Chromium/Skia cannot embed OpenType Variable Fonts (`fvar`/`gvar`) as `/Type0` CIDFonts, falling back to hundreds of `/Type3` fonts with missing `/Ascent`/`/Descent` and inverted `/FontBBox` — causing downward-shifted text selection highlighting and ~20% file bloat. Always instantiate **static WOFF2 weights** (`src/scripts/build_static_fonts.py`, syncing `OS/2.fsSelection` with `head.macStyle`) and normalize Skia's negative `/CapHeight` in `pdfmeta.py`.
