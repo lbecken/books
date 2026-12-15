@@ -27,11 +27,12 @@ A bespoke digital gift book crafted for an intelligent, curious wine drinker who
 | **Format** | Digital PDF only — **A4 portrait (210 × 297 mm)**, configured in `/TwoPageRight` facing-spread mode with interactive PDF bookmarks (`/Outlines`) and internal cross-links |
 | **Total Parts** | **7 Parts** + Front Matter |
 | **Total Chapters / Modules** | **28 Chapters / Editorial Modules** (including 12 full 6-page wine monographs) |
-| **Target Page Count** | **156 pages** (78 spreads; natural publishing range **148–164 pages**) |
+| **Built Edition Page Count** | **132 pages** (Solo Cover + 65 facing spreads + Solo Back Cover; 84% average fill, 0 layout warnings) |
+| **Visual Atlas** | **21 bespoke DK cutaways & editorial plates**, **16 Wikimedia Commons regional photos**, and **62 Python-generated vector SVG diagrams** |
 | **Core Wine Profile Rhythm** | **6 pages (3 facing spreads) per wine** across all 12 wines = 72 pages of deep, visually consistent estate monographs |
 
-### Why 156 Pages?
-A DK-style visual reference book lives on generous breathing room: large full-color photography, annotated cutaway illustrations, custom maps, and crisp sidebars cannot be compressed into cramped 2-page encyclopedia entries without losing elegance. Giving **each of the 12 core wines exactly 3 facing spreads (6 pages)** creates an unmistakable cadence — **Spread 1: Place & Story → Spread 2: Vineyard & Craft → Spread 3: In the Glass & At the Table** — balanced by two rich foundational parts (Portugal + Winemaking Science, 46 pp combined) and a practical closing section (Beyond the Twelve + Reference Appendix, 28 pp combined).
+### Why 132 Pages?
+A DK-style visual reference book thrives on dense, intentional rhythm with zero dead voids: open-canvas cutaways, regional photography, analytical vectors, and crisp sidebars work together across every facing spread. Giving **each of the 12 core wines exactly 3 facing spreads (6 pages)** creates an unmistakable cadence — **Spread 1: Place & Story → Spread 2: Vineyard & Craft → Spread 3: In the Glass & At the Table** — framed by crisp foundational chapters (Front Matter + Portugal + Winemaking Craft, 33 pp), five Douro monographs (32 pp), five Alentejo monographs (32 pp), two Setúbal monographs (14 pp), and a practical closing section (Beyond the Twelve + Reference Appendix & Back Cover, 21 pp).
 
 ---
 

@@ -383,13 +383,60 @@ const justifyFn = () => {
       }, map);
     }
 
+    const outlineTree = [];
+    let currentPart = null;
+    for (const pg of pages) {
+      const n = Number(pg.getAttribute('data-n'));
+      const id = pg.id;
+      const toc = pg.getAttribute('data-toc');
+      const isOpener = pg.classList.contains('part-opener');
+      const partNum = Number(pg.getAttribute('data-part'));
+      const partTitle = pg.dataset.partTitle || '';
+
+      if (id === 'cover') {
+        outlineTree.push({ title: 'Cover · Reserva', page: n, children: [] });
+        continue;
+      }
+      if (id === 'dedication') {
+        currentPart = { title: 'Front Matter · Dedication & Contents', page: n, children: [] };
+        outlineTree.push(currentPart);
+        continue;
+      }
+      if (id === 'contents') {
+        if (currentPart) currentPart.children.push({ title: 'Table of Contents', page: n });
+        continue;
+      }
+      if (id === 'how-to-read') {
+        if (currentPart) currentPart.children.push({ title: 'How to Read & Pronunciation Key', page: n });
+        continue;
+      }
+      if (id === 'back-cover') {
+        outlineTree.push({ title: 'Back Cover · Saúde!', page: n, children: [] });
+        continue;
+      }
+      if (isOpener) {
+        currentPart = { title: `Part ${partNum} · ${partTitle}`, page: n, children: [] };
+        outlineTree.push(currentPart);
+        continue;
+      }
+      if (partNum === 7 && (!currentPart || !currentPart.title.startsWith('Part 7'))) {
+        currentPart = { title: `Part 7 · ${partTitle || 'Reference & Appendices'}`, page: n, children: [] };
+        outlineTree.push(currentPart);
+      }
+      if (toc && currentPart) {
+        currentPart.children.push({ title: toc.replace(/\s+/g, ' ').trim(), page: n });
+      }
+    }
+    const outlineFile = path.join(BUILD, 'outline.json');
+    fs.writeFileSync(outlineFile, JSON.stringify(outlineTree, null, 2));
+
     await page.pdf({
       path: pdfPath,
       width: '210mm',
       height: '297mm',
       printBackground: true,
       preferCSSPageSize: true,
-      outline: true,
+      outline: false,
       tagged: true,
     });
     try {
@@ -399,6 +446,7 @@ const justifyFn = () => {
         book.title,
         book.author || '',
         book.subject || '',
+        outlineFile,
       ], { stdio: 'inherit' });
     } catch (e) {
       console.warn('! pdfmeta warning:', e.message);
