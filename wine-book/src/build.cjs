@@ -96,10 +96,11 @@ for (const part of book.parts) {
   }
 }
 
-// Number pages, collect IDs, verify spread parity, inject chrome
+// Pass 1: Number pages, collect IDs, build Part & Chapter lookup maps, verify spread parity
 const pages = [...document.querySelectorAll('article.page')];
 const idToPage = {};
-let ribbonIdx = 0;
+const partToId = {};
+const chapToId = {};
 
 pages.forEach((pg, i) => {
   const n = i + 1;
@@ -113,10 +114,27 @@ pages.forEach((pg, i) => {
   const prevStyle = pg.getAttribute('style') || '';
   pg.setAttribute('style', `${prevStyle}${prevStyle && !prevStyle.endsWith(';') ? ';' : ''}--partn:${partn}`);
 
+  if (partn >= 1 && partn <= 7 && !partToId[partn]) {
+    partToId[partn] = pg.id;
+  }
+  const toc = pg.getAttribute('data-toc') || '';
+  const chMatch = toc.match(/^(\d+\.\d+)\b/);
+  if (chMatch && !chapToId[chMatch[1]]) {
+    chapToId[chMatch[1]] = pg.id;
+  }
+
   if (pg.hasAttribute('data-spread-start') && pg.classList.contains('right')) {
     console.warn(`! parity warning: spread "${pg.getAttribute('data-toc') || pg.id}" starts on odd/right page ${n}`);
   }
+});
 
+// Pass 2: Inject interactive running chrome (clickable folio, clickable thumb tab, Castas Ribbon)
+const hasContents = Boolean(idToPage.contents);
+let ribbonIdx = 0;
+
+pages.forEach((pg) => {
+  const n = Number(pg.getAttribute('data-n'));
+  const partn = Number(pg.getAttribute('data-part'));
   const chromeAttr = pg.getAttribute('data-chrome');
   const chrome = chromeAttr === null ? ['folio', 'thumb', 'ribbon'] : chromeAttr.split(/\s+/).filter(Boolean);
 
@@ -126,18 +144,36 @@ pages.forEach((pg, i) => {
     const pt = pg.dataset.partTitle;
     const ch = pg.getAttribute('data-chapter') || '';
     const tag = pg.getAttribute('data-meta') || '';
-    const partLabel = partn >= 1 && partn <= 6 ? `<span class="p">Part ${partn}</span> · ${pt}` :
-                      partn === 7 ? `<span class="p">Reference</span> · ${pt}` : pt;
+
+    const rawPartLabel = partn >= 1 && partn <= 6 ? `<span class="p">Part ${partn}</span> · ${pt}` :
+                         partn === 7 ? `<span class="p">Reference</span> · ${pt}` : pt;
+    const partTarget = partn >= 1 && partn <= 7 ? partToId[partn] : (hasContents ? 'contents' : null);
+    const partLabel = partTarget && pg.id !== partTarget
+      ? `<a href="#${partTarget}">${rawPartLabel}</a>`
+      : rawPartLabel;
+
+    let chHtml = ch;
+    const chNum = ch.match(/^(\d+\.\d+)\b/);
+    if (chNum && chapToId[chNum[1]] && pg.id !== chapToId[chNum[1]]) {
+      chHtml = `<a href="#${chapToId[chNum[1]]}">${ch}</a>`;
+    }
+
+    const numHtml = hasContents && pg.id !== 'contents'
+      ? `<a class="folio-toc" href="#contents"><span class="num">${n}</span></a>`
+      : `<span class="num">${n}</span>`;
+
     const runHtml = ch && ch !== pt
-      ? `<span class="run">${partLabel} · ${ch}</span>`
+      ? `<span class="run">${partLabel} · ${chHtml}</span>`
       : `<span class="run">${partLabel}</span>`;
-    f.innerHTML = `<span class="left-grp"><span class="num">${n}</span>${runHtml}</span>` +
+    f.innerHTML = `<span class="left-grp">${numHtml}${runHtml}</span>` +
       (tag ? `<span class="meta-tag">${tag}</span>` : '');
     pg.appendChild(f);
   }
   if (chrome.includes('thumb') && partn >= 1 && partn <= 7) {
-    const t = document.createElement('div');
+    const thumbTarget = partToId[partn];
+    const t = document.createElement(thumbTarget ? 'a' : 'div');
     t.className = 'thumb';
+    if (thumbTarget) t.setAttribute('href', `#${thumbTarget}`);
     t.textContent = partn === 7 ? 'R' : String(partn);
     pg.appendChild(t);
   }
@@ -191,9 +227,111 @@ document.querySelectorAll('a.ref').forEach(a => {
   if (!a.textContent.trim()) a.textContent = `p. ${n}`;
 });
 
+// Upgrade every "Explore Next" .next-card into a full clickable anchor card (with zero nested <a>)
+document.querySelectorAll('.next-card').forEach(card => {
+  if (card.tagName === 'A') return;
+  let targetId = null;
+  const innerA = card.querySelector('a[href^="#"]');
+  if (innerA) {
+    targetId = innerA.getAttribute('href').slice(1);
+  } else {
+    const tagTxt = card.querySelector('.nc-tag')?.textContent || '';
+    const cm = tagTxt.match(/\bCh\.?\s*(\d+\.\d+)\b/i);
+    const pm = tagTxt.match(/\bPart\s+([1-7])\b/i);
+    if (cm && chapToId[cm[1]]) targetId = chapToId[cm[1]];
+    else if (pm && partToId[Number(pm[1])]) targetId = partToId[Number(pm[1])];
+  }
+  if (!targetId || !idToPage[targetId]) return;
+
+  // Convert inner <a> tags to <span> so HTML never has nested <a> inside <a>
+  card.querySelectorAll('a').forEach(a => {
+    const sp = document.createElement('span');
+    if (a.className) sp.className = a.className;
+    sp.innerHTML = a.innerHTML;
+    a.parentNode.replaceChild(sp, a);
+  });
+
+  const linkCard = document.createElement('a');
+  for (const attr of [...card.attributes]) {
+    linkCard.setAttribute(attr.name, attr.value);
+  }
+  linkCard.setAttribute('href', `#${targetId}`);
+  linkCard.innerHTML = card.innerHTML;
+  card.parentNode.replaceChild(linkCard, card);
+});
+
+// Auto-link remaining inline text references ("Part N", "Chapter X.Y", "Ch. X.Y") across all pages
+const INLINE_REF_RE = /\b(?:Part\s+([1-7])|(?:Chapter|Ch\.?)\s*(\d+\.\d+))\b/g;
+let autoLinkedCount = 0;
+
+function autoLinkNode(node, currentPageNum) {
+  if (node.nodeType === 3) {
+    const text = node.nodeValue;
+    if (!text || !INLINE_REF_RE.test(text)) return;
+    INLINE_REF_RE.lastIndex = 0;
+    const parent = node.parentElement;
+    if (!parent || parent.closest('a, h1, h2, h3, .kicker, .photo-tag, .toc, .toc-row, svg, code, script, style')) {
+      return;
+    }
+
+    const parts = [];
+    let last = 0;
+    let m;
+    while ((m = INLINE_REF_RE.exec(text)) !== null) {
+      const full = m[0];
+      const targetId = m[1] ? partToId[Number(m[1])] : chapToId[m[2]];
+      if (!targetId || !idToPage[targetId] || idToPage[targetId] === currentPageNum) continue;
+      if (m.index > last) parts.push(document.createTextNode(text.slice(last, m.index)));
+      const a = document.createElement('a');
+      a.className = 'ilink';
+      a.setAttribute('href', `#${targetId}`);
+      a.textContent = full;
+      parts.push(a);
+      autoLinkedCount += 1;
+      last = m.index + full.length;
+    }
+    if (!parts.length) return;
+    if (last < text.length) parts.push(document.createTextNode(text.slice(last)));
+    for (const p of parts) parent.insertBefore(p, node);
+    parent.removeChild(node);
+    return;
+  }
+  if (node.childNodes && node.childNodes.length) {
+    for (const child of [...node.childNodes]) {
+      autoLinkNode(child, currentPageNum);
+    }
+  }
+}
+
+for (const pg of pages) {
+  const live = pg.querySelector('.live');
+  if (live) autoLinkNode(live, Number(pg.getAttribute('data-n')));
+}
+
+// Validate every internal HTML anchor (#href) and verify zero nested <a> tags
+let internalHtmlLinks = 0;
+const brokenHtmlLinks = [];
+const nestedLinks = [];
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  internalHtmlLinks += 1;
+  const id = a.getAttribute('href').slice(1);
+  if (!idToPage[id] && !only) {
+    brokenHtmlLinks.push(`p${a.closest('article.page')?.getAttribute('data-n')}: #${id}`);
+  }
+  if (a.parentElement && a.parentElement.closest('a')) {
+    nestedLinks.push(`p${a.closest('article.page')?.getAttribute('data-n')}: nested #${id}`);
+  }
+});
+if (brokenHtmlLinks.length) {
+  throw new Error(`Broken internal HTML links (${brokenHtmlLinks.length}): ${brokenHtmlLinks.slice(0, 10).join(', ')}`);
+}
+if (nestedLinks.length) {
+  throw new Error(`Nested <a> tags detected (${nestedLinks.length}): ${nestedLinks.slice(0, 10).join(', ')}`);
+}
+
 const outHtml = path.join(BUILD, 'book.html');
 fs.writeFileSync(outHtml, document.toString(), 'utf8');
-console.log(`Assembled ${pages.length} pages -> ${path.relative(ROOT, outHtml)}`);
+console.log(`Assembled ${pages.length} pages (${internalHtmlLinks} internal links, ${autoLinkedCount} auto-linked refs) -> ${path.relative(ROOT, outHtml)}`);
 
 // Bounded vertical justification shared identically between PDF print and PNG preview
 const justifyFn = () => {
@@ -439,18 +577,14 @@ const justifyFn = () => {
       outline: false,
       tagged: true,
     });
-    try {
-      execFileSync('python3', [
-        path.join(SRC, 'scripts', 'pdfmeta.py'),
-        pdfPath,
-        book.title,
-        book.author || '',
-        book.subject || '',
-        outlineFile,
-      ], { stdio: 'inherit' });
-    } catch (e) {
-      console.warn('! pdfmeta warning:', e.message);
-    }
+    execFileSync('python3', [
+      path.join(SRC, 'scripts', 'pdfmeta.py'),
+      pdfPath,
+      book.title,
+      book.author || '',
+      book.subject || '',
+      outlineFile,
+    ], { stdio: 'inherit' });
     console.log(`PDF written: ${path.relative(ROOT, pdfPath)} (${(fs.statSync(pdfPath).size / 1e6).toFixed(2)} MB)`);
   }
 

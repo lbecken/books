@@ -239,6 +239,8 @@ article.page.opener-r { background: var(--cellar); }
   align-items: center;
   padding: 1.55mm 0;
   border-bottom: 0.22mm solid var(--rule);
+  text-decoration: none;
+  color: inherit;
 }
 .partkey .row:last-child { border-bottom: 0; }
 .partkey .tab {
@@ -291,13 +293,37 @@ article.page.opener-r { background: var(--cellar); }
 .ribbon-demo .from { color: var(--accent-deep); font-weight: 800; }
 
 /* ---------- Reference: Glossary, Credits & Cross-refs ---------- */
-a.ref, a.ref:visited {
+a.ref, a.ref:visited, .next-card .ref {
   color: var(--accent-deep);
   text-decoration: none;
   font-weight: 650;
   white-space: nowrap;
 }
 .fact a.ref, .fact a.ref:visited { color: #fff; text-decoration: underline; }
+
+a.card-link, a.card-link:visited {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+a.tlink, a.tlink:visited {
+  color: inherit;
+  text-decoration: none;
+}
+a.ilink, a.ilink:visited {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 0.2mm dotted rgba(126, 31, 46, 0.45);
+}
+.fact a.ilink, .fact a.ilink:visited,
+.opener-l a.ilink, .opener-l a.ilink:visited,
+.serving-bar a.ilink, .serving-bar a.ilink:visited {
+  border-bottom-color: rgba(255, 255, 255, 0.65);
+}
+.box-head a.ilink, .box-head a.ilink:visited,
+table.data a.ilink, table.data a.ilink:visited {
+  border-bottom-color: rgba(126, 31, 46, 0.32);
+}
 
 .gloss {
   columns: 2;
