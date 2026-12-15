@@ -27,6 +27,20 @@
         "01-portugal/ch14-decoding-bottle.html",
         "01-portugal/ch15-three-terroirs.html"
       ]
+    },
+    {
+      "num": 2,
+      "id": "p2",
+      "title": "The Craft",
+      "files": [
+        "02-craft/opener.html",
+        "02-craft/ch21-castas-douro.html",
+        "02-craft/ch22-castas-south.html",
+        "02-craft/ch23-why-not-merlot.html",
+        "02-craft/ch24-harvest-to-vat.html",
+        "02-craft/ch25-oak-time.html",
+        "02-craft/ch26-serving-pairing.html"
+      ]
     }
   ]
 }

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 186" width="680" height="186">
+<rect width="680" height="186" fill="#F3EFE6"/>
+<line x1="0" y1="0" x2="680" y2="0" stroke="#9E4A24" stroke-width="2.5"/>
+<text x="16" y="20" font-family="Inter, 'Liberation Sans', sans-serif" font-size="9.2" font-weight="800" fill="#1E1A18" letter-spacing="0.8">RED FERMENTATION THERMAL CURVE · WHY COOLING CHANGED PORTUGAL</text>
+<text x="664" y="20" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="7.6" fill="#7A716A">DAYS 1–24</text>
+<rect x="48" y="34" width="610" height="118" fill="#FAF7F1" stroke="#D6CFC2" stroke-width="0.8"/>
+<rect x="48" y="34" width="610" height="28" fill="#B23A48" opacity="0.13"/>
+<text x="650" y="50" text-anchor="end" font-family="Inter, 'Liberation Sans', sans-serif" font-size="7.5" font-weight="800" fill="#8C2332">DANGER ZONE (&gt;32 °C): Jammy cooked fruit · yeast stress · stuck ferment</text>
+<rect x="48" y="68" width="610" height="26" fill="#1A6466" opacity="0.12"/>
+<text x="650" y="84" text-anchor="end" font-family="Inter, 'Liberation Sans', sans-serif" font-size="7.5" font-weight="700" fill="#1A6466">IDEAL EXTRACTION (24–28 °C): Color, noble tannins &amp; fresh aromatics</text>
+<line x1="48" y1="44" x2="658" y2="44" stroke="#E6E0D5" stroke-width="0.7"/>
+<text x="42" y="47" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="7.6" fill="#4E4742">36°C</text>
+<line x1="48" y1="68" x2="658" y2="68" stroke="#E6E0D5" stroke-width="0.7"/>
+<text x="42" y="71" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="7.6" fill="#4E4742">30°C</text>
+<line x1="48" y1="94" x2="658" y2="94" stroke="#E6E0D5" stroke-width="0.7"/>
+<text x="42" y="97" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="7.6" fill="#4E4742">24°C</text>
+<line x1="48" y1="120" x2="658" y2="120" stroke="#E6E0D5" stroke-width="0.7"/>
+<text x="42" y="123" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="7.6" fill="#4E4742">18°C</text>
+<line x1="48" y1="144" x2="658" y2="144" stroke="#E6E0D5" stroke-width="0.7"/>
+<text x="42" y="147" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="7.6" fill="#4E4742">12°C</text>
+<path d="M 58 96 C 123 84, 183 48, 258 42 C 318 39, 373 60, 423 78" fill="none" stroke="#B23A48" stroke-width="2" stroke-dasharray="4,3"/>
+<text x="243" y="59" font-family="Inter, 'Liberation Sans', sans-serif" font-size="7.2" font-weight="700" fill="#8C2332">Pre-1952 unchilled must</text>
+<path d="M 58 142 L 133 140 C 183 136, 213 78, 293 78 C 383 78, 433 90, 503 108 L 643 112" fill="none" stroke="#9E4A24" stroke-width="3.2"/>
+<circle cx="96" cy="152" r="3" fill="#9E4A24"/>
+<text x="96" y="167" text-anchor="middle" font-family="Inter, 'Liberation Sans', sans-serif" font-size="7.2" font-weight="800" fill="#1E1A18">1. COLD SOAK (10–12 °C)</text>
+<text x="96" y="178" text-anchor="middle" font-family="Inter, 'Liberation Sans', sans-serif" font-size="6.8" fill="#7A716A">Days 1–3 · Color & perfume</text>
+<circle cx="288" cy="152" r="3" fill="#9E4A24"/>
+<text x="288" y="167" text-anchor="middle" font-family="Inter, 'Liberation Sans', sans-serif" font-size="7.2" font-weight="800" fill="#1E1A18">2. ACTIVE FERMENT (24–28 °C)</text>
+<text x="288" y="178" text-anchor="middle" font-family="Inter, 'Liberation Sans', sans-serif" font-size="6.8" fill="#7A716A">Days 4–12 · Cap punch / pump-over</text>
+<circle cx="478" cy="152" r="3" fill="#9E4A24"/>
+<text x="478" y="167" text-anchor="middle" font-family="Inter, 'Liberation Sans', sans-serif" font-size="7.2" font-weight="800" fill="#1E1A18">3. MACERATION (22–24 °C)</text>
+<text x="478" y="178" text-anchor="middle" font-family="Inter, 'Liberation Sans', sans-serif" font-size="6.8" fill="#7A716A">Days 13–20 · Tannin polish</text>
+<circle cx="608" cy="152" r="3" fill="#9E4A24"/>
+<text x="608" y="167" text-anchor="middle" font-family="Inter, 'Liberation Sans', sans-serif" font-size="7.2" font-weight="800" fill="#1E1A18">4. MALOLACTIC (~20 °C)</text>
+<text x="608" y="178" text-anchor="middle" font-family="Inter, 'Liberation Sans', sans-serif" font-size="6.8" fill="#7A716A">Softens malic → lactic</text>
+</svg>
