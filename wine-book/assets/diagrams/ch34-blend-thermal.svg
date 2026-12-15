@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 188" width="100%">
+  <rect x="0" y="0" width="570" height="188" fill="#F4EFE4"/>
+  <rect x="0" y="0" width="570" height="3" fill="#7E1F2E"/>
+  <text x="14" y="19" font-family="Inter Tight, sans-serif" font-size="9.0" font-weight="800" letter-spacing="0.8" fill="#5E1420">ORGANIC BLEND TRIO &amp; THERMAL-SHOCK EXTRACTION</text>
+  <text x="14" y="31" font-family="Inter, sans-serif" font-size="7.5" fill="#4A4448">Chilling sunlit Almendra berries rapidly before shallow-tank fermentation locks violet aromatics &amp; crisp pH.</text>
+
+  <!-- Left: 3 grape bars -->
+  <text x="14" y="50" font-family="Inter Tight, sans-serif" font-size="7.6" font-weight="800" fill="#1C191C">CARM GRANDE RESERVA BLEND</text>
+  <rect x="14" y="57" width="104" height="18" fill="#7E1F2E"/><text x="66" y="69" font-family="Inter Tight, sans-serif" font-size="7.5" font-weight="800" fill="#FFFDF8" text-anchor="middle">T. Nacional ~40%</text>
+  <rect x="120" y="57" width="90" height="18" fill="#A9434F"/><text x="165" y="69" font-family="Inter Tight, sans-serif" font-size="7.5" font-weight="800" fill="#FFFDF8" text-anchor="middle">T. Franca ~35%</text>
+  <rect x="212" y="57" width="64" height="18" fill="#A97C2E"/><text x="244" y="69" font-family="Inter Tight, sans-serif" font-size="7.4" font-weight="800" fill="#FFFDF8" text-anchor="middle">Roriz ~25%</text>
+
+  <text x="14" y="92" font-family="Inter, sans-serif" font-size="7.4" fill="#1C191C"><b>• Certified Organic:</b> Dry continental winds prevent</text>
+  <text x="20" y="103" font-family="Inter, sans-serif" font-size="7.4" fill="#4A4448">fungal rot without synthetic fungicides.</text>
+  <text x="14" y="118" font-family="Inter, sans-serif" font-size="7.4" fill="#1C191C"><b>• Extra-Fine French Oak:</b> 18–20 mo in 100% new</text>
+  <text x="20" y="129" font-family="Inter, sans-serif" font-size="7.4" fill="#4A4448">fine-grain French barriques builds mocha velvet.</text>
+  <text x="14" y="144" font-family="Inter, sans-serif" font-size="7.4" fill="#1C191C"><b>• Olive Oil Royalty:</b> Same hills win 14× Mario</text>
+  <text x="20" y="155" font-family="Inter, sans-serif" font-size="7.4" fill="#4A4448">Solinas Awards ("Nobel Prize of Olive Oil").</text>
+
+  <line x1="288" y1="42" x2="288" y2="158" stroke="#DAD1C3" stroke-width="1"/>
+
+  <!-- Right: Thermal shock mini graph -->
+  <text x="300" y="50" font-family="Inter Tight, sans-serif" font-size="7.6" font-weight="800" fill="#5E1420">THERMAL-SHOCK CHILLING CURVE</text>
+  <rect x="300" y="57" width="256" height="90" fill="#FFFDF8" stroke="#DAD1C3" stroke-width="0.8"/>
+  <text x="305" y="70" font-family="JetBrains Mono, monospace" font-size="6.6" fill="#A2323E">32°C Field Heat</text>
+  <text x="305" y="139" font-family="JetBrains Mono, monospace" font-size="6.6" fill="#1D4B7A">10°C Cold Soak</text>
+  <path d="M 308,66 L 348,136 L 408,136 C 430,132 440,86 472,86 L 548,92" fill="none" stroke="#7E1F2E" stroke-width="2.6"/>
+  <circle cx="348" cy="136" r="3.4" fill="#1D4B7A"/>
+  <text x="378" y="129" font-family="Inter, sans-serif" font-size="6.7" font-weight="700" fill="#1D4B7A" text-anchor="middle">12–24h cold soak</text>
+  <circle cx="485" cy="86" r="3.4" fill="#7E1F2E"/>
+  <text x="495" y="79" font-family="Inter, sans-serif" font-size="6.7" font-weight="700" fill="#5E1420" text-anchor="middle">22–26°C shallow vat</text>
+
+  <rect x="14" y="162" width="542" height="19" fill="#E8F1EC"/>
+  <rect x="14" y="162" width="4" height="19" fill="#265940"/>
+  <text x="285" y="174.5" font-family="Inter Tight, sans-serif" font-size="7.8" font-weight="800" letter-spacing="0.6" fill="#265940" text-anchor="middle">100% CERTIFIED ORGANIC DOURO SUPERIOR · 0% MERLOT</text>
+</svg>

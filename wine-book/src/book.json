@@ -41,6 +41,19 @@
         "02-craft/ch25-oak-time.html",
         "02-craft/ch26-serving-pairing.html"
       ]
+    },
+    {
+      "num": 3,
+      "id": "p3",
+      "title": "The Douro",
+      "files": [
+        "03-douro/opener.html",
+        "03-douro/quinta-dos-aciprestes.html",
+        "03-douro/quinta-do-crasto.html",
+        "03-douro/duas-quintas.html",
+        "03-douro/carm-grande-reserva.html",
+        "03-douro/barca-velha.html"
+      ]
     }
   ]
 }
