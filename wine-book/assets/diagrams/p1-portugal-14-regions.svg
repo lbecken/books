@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="100%">
+  <rect x="0" y="0" width="560" height="440" fill="#EAF0F6"/>
+  <rect x="0" y="0" width="560" height="3" fill="#1D4B7A"/>
+
+  <!-- Atlantic Ocean background label -->
+  <text x="36" y="245" font-family="Literata, serif" font-size="13" font-style="italic" letter-spacing="4" fill="#1D4B7A" opacity="0.34" transform="rotate(-84 36 245)">ATLANTIC OCEAN</text>
+  <text x="505" y="248" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="700" letter-spacing="3.5" fill="#7A7276" opacity="0.38">SPAIN</text>
+
+  <!-- Mainland Portugal silhouette (detailed & clean) -->
+  <g transform="translate(155, 22) scale(1.75)">
+    <!-- Base country -->
+    <path d="M 38,6 L 58,4 L 78,12 L 98,10 L 108,22 L 102,46 L 91,58 L 95,79 L 87,101 L 94,122 L 87,148 L 93,172 L 81,197 L 83,215 L 62,218 L 31,220 L 21,212 L 25,194 L 31,174 L 27,155 L 17,146 L 25,131 L 15,124 L 23,106 L 19,88 L 28,63 L 32,36 Z"
+          fill="#FFFDF8" stroke="#6B625A" stroke-width="1.0" stroke-linejoin="round"/>
+
+    <!-- 1. Minho / Vinho Verde -->
+    <path d="M 38,6 L 58,4 L 62,28 L 32,36 L 35,18 Z" fill="#89B29A" opacity="0.48"/>
+    <!-- 2. Trás-os-Montes -->
+    <path d="M 58,4 L 78,12 L 98,10 L 108,22 L 104,34 L 62,28 Z" fill="#C4B69B" opacity="0.45"/>
+    <!-- 3. DOURO (HIGHLIGHT — 5 WINES) -->
+    <path d="M 46,30 L 104,28 L 101,48 L 47,48 Z" fill="#7E1F2E" opacity="0.86"/>
+    <!-- 4. Távora-Varosa -->
+    <path d="M 52,48 L 76,48 L 74,58 L 51,58 Z" fill="#B79D78" opacity="0.45"/>
+    <!-- 5. Dão -->
+    <path d="M 45,58 L 76,58 L 75,80 L 44,78 Z" fill="#9E5668" opacity="0.42"/>
+    <!-- 6. Bairrada -->
+    <path d="M 27,63 L 45,60 L 44,82 L 23,82 Z" fill="#5D7E9C" opacity="0.45"/>
+    <!-- 7. Beira Interior -->
+    <path d="M 76,50 L 94,56 L 94,95 L 74,95 L 75,70 Z" fill="#948778" opacity="0.42"/>
+    <!-- 8. Lisboa -->
+    <path d="M 21,95 L 36,96 L 32,126 L 15,124 Z" fill="#5B8FA8" opacity="0.46"/>
+    <!-- 9. Tejo -->
+    <path d="M 36,96 L 62,98 L 56,128 L 32,126 Z" fill="#C2AE7E" opacity="0.45"/>
+    <!-- 10. PENÍNSULA DE SETÚBAL (HIGHLIGHT — 2 WINES) -->
+    <path d="M 20,127 L 42,128 L 39,144 L 18,144 Z" fill="#1A6466" opacity="0.88"/>
+    <!-- 11. ALENTEJO (HIGHLIGHT — 5 WINES) -->
+    <path d="M 38,125 L 92,118 L 87,148 L 93,172 L 81,197 L 28,192 L 31,174 L 27,155 L 39,144 Z" fill="#8A651A" opacity="0.72"/>
+    <!-- 12. Algarve -->
+    <path d="M 25,194 L 81,197 L 83,215 L 62,218 L 31,220 L 21,212 Z" fill="#D5A664" opacity="0.45"/>
+
+    <!-- Major Rivers: Douro, Tagus, Sado, Guadiana -->
+    <path d="M 29,43 C 46,41 65,37 82,38 C 92,38 99,34 105,30" fill="none" stroke="#2D688E" stroke-width="1.4"/>
+    <path d="M 19,128 C 36,124 55,112 72,102 C 82,97 89,95 94,93" fill="none" stroke="#2D688E" stroke-width="1.3"/>
+    <path d="M 25,139 C 34,146 39,158 42,172" fill="none" stroke="#2D688E" stroke-width="0.9"/>
+
+    <!-- Cities -->
+    <circle cx="29" cy="43" r="2.2" fill="#1C191C"/>
+    <circle cx="19" cy="127" r="2.5" fill="#1C191C"/>
+    <circle cx="62" cy="153" r="1.9" fill="#FFFDF8" stroke="#1C191C" stroke-width="0.7"/>
+  </g>
+
+  <!-- Callout Labels: Left (Atlantic side) -->
+  <line x1="212" y1="54" x2="146" y2="46" stroke="#4A4448" stroke-width="0.8"/>
+  <text x="142" y="45" font-family="Inter Tight, sans-serif" font-size="8.6" font-weight="800" fill="#1C191C" text-anchor="end">1. MINHO (Vinho Verde)</text>
+  <text x="142" y="55" font-family="Inter, sans-serif" font-size="7.1" fill="#4A4448" text-anchor="end">Cool wet granite · Alvarinho</text>
+
+  <text x="196" y="100" font-family="Inter Tight, sans-serif" font-size="8.2" font-weight="800" fill="#1C191C" text-anchor="end">Porto</text>
+
+  <line x1="205" y1="150" x2="146" y2="142" stroke="#4A4448" stroke-width="0.8"/>
+  <text x="142" y="141" font-family="Inter Tight, sans-serif" font-size="8.6" font-weight="800" fill="#1C191C" text-anchor="end">6. BAIRRADA ★ Pt 6</text>
+  <text x="142" y="151" font-family="Inter, sans-serif" font-size="7.1" fill="#4A4448" text-anchor="end">Atlantic clay-limestone · Baga</text>
+
+  <line x1="196" y1="212" x2="146" y2="204" stroke="#4A4448" stroke-width="0.8"/>
+  <text x="142" y="203" font-family="Inter Tight, sans-serif" font-size="8.6" font-weight="800" fill="#1C191C" text-anchor="end">8. LISBOA ★ Pt 6</text>
+  <text x="142" y="213" font-family="Inter, sans-serif" font-size="7.1" fill="#4A4448" text-anchor="end">Wind-swept Atlantic hills</text>
+
+  <text x="180" y="246" font-family="Inter Tight, sans-serif" font-size="8.2" font-weight="800" fill="#1C191C" text-anchor="end">Lisbon</text>
+
+  <!-- Core Region 3 Callout: Península de Setúbal -->
+  <line x1="194" y1="262" x2="152" y2="282" stroke="#1A6466" stroke-width="1.3"/>
+  <rect x="12" y="268" width="142" height="44" fill="#1A6466"/>
+  <text x="20" y="281" font-family="Inter Tight, sans-serif" font-size="8.6" font-weight="800" fill="#FFFDF8">10. PENÍNSULA DE SETÚBAL</text>
+  <text x="20" y="292" font-family="Inter, sans-serif" font-size="7.3" fill="#D5ECEC">★ 2 Wines in Part 5 · Atlantic</text>
+  <text x="20" y="302" font-family="Inter, sans-serif" font-size="7.3" fill="#D5ECEC">limestone &amp; Pliocene sands</text>
+
+  <!-- Island Insets (Madeira & Açores) bottom-left -->
+  <rect x="12" y="330" width="142" height="46" fill="#FFFDF8" stroke="#DAD1C3" stroke-width="1"/>
+  <text x="20" y="343" font-family="Inter Tight, sans-serif" font-size="8" font-weight="800" fill="#133559">13. MADEIRA (Atlantic Island)</text>
+  <text x="20" y="354" font-family="Inter, sans-serif" font-size="7" fill="#4A4448">Volcanic basalt terraces; immortal</text>
+  <text x="20" y="364" font-family="Inter, sans-serif" font-size="7" fill="#4A4448">heat-aged fortified wines.</text>
+
+  <rect x="12" y="382" width="142" height="46" fill="#FFFDF8" stroke="#DAD1C3" stroke-width="1"/>
+  <text x="20" y="395" font-family="Inter Tight, sans-serif" font-size="8" font-weight="800" fill="#133559">14. AÇORES (Mid-Atlantic)</text>
+  <text x="20" y="406" font-family="Inter, sans-serif" font-size="7" fill="#4A4448">UNESCO lava-stone currais on Pico;</text>
+  <text x="20" y="416" font-family="Inter, sans-serif" font-size="7" fill="#4A4448">razor-sharp oceanic whites.</text>
+
+  <!-- Callout Labels: Right (Inland side) -->
+  <line x1="322" y1="50" x2="386" y2="38" stroke="#4A4448" stroke-width="0.8"/>
+  <text x="392" y="38" font-family="Inter Tight, sans-serif" font-size="8.4" font-weight="800" fill="#1C191C">2. TRÁS-OS-MONTES</text>
+  <text x="392" y="48" font-family="Inter, sans-serif" font-size="7.1" fill="#4A4448">Remote continental highlands</text>
+
+  <!-- Core Region 1 Callout: DOURO -->
+  <line x1="330" y1="86" x2="386" y2="86" stroke="#7E1F2E" stroke-width="1.4"/>
+  <rect x="386" y="64" width="162" height="48" fill="#7E1F2E"/>
+  <text x="395" y="78" font-family="Inter Tight, sans-serif" font-size="9" font-weight="800" fill="#FFFDF8">3. DOURO &amp; PORTO DOC</text>
+  <text x="395" y="90" font-family="Inter, sans-serif" font-size="7.4" fill="#F2DCE0">★ 5 Wines in Part 3 · 1756 Charter</text>
+  <text x="395" y="101" font-family="Inter, sans-serif" font-size="7.4" fill="#F2DCE0">Steep schist socalcos · Old vines</text>
+
+  <line x1="274" y1="142" x2="386" y2="136" stroke="#4A4448" stroke-width="0.8"/>
+  <text x="392" y="136" font-family="Inter Tight, sans-serif" font-size="8.6" font-weight="800" fill="#1C191C">5. DÃO &amp; 4. TÁVORA-VAROSA ★ Pt 6</text>
+  <text x="392" y="146" font-family="Inter, sans-serif" font-size="7.1" fill="#4A4448">Pine-ringed granite basin; silky reds</text>
+
+  <line x1="312" y1="176" x2="386" y2="174" stroke="#4A4448" stroke-width="0.8"/>
+  <text x="392" y="174" font-family="Inter Tight, sans-serif" font-size="8.6" font-weight="800" fill="#1C191C">7. BEIRA INTERIOR ★ Pt 6</text>
+  <text x="392" y="184" font-family="Inter, sans-serif" font-size="7.1" fill="#4A4448">500–750 m granite mountain vines</text>
+
+  <line x1="242" y1="214" x2="386" y2="212" stroke="#4A4448" stroke-width="0.8"/>
+  <text x="392" y="212" font-family="Inter Tight, sans-serif" font-size="8.6" font-weight="800" fill="#1C191C">9. TEJO</text>
+  <text x="392" y="222" font-family="Inter, sans-serif" font-size="7.1" fill="#4A4448">Tagus alluvial &amp; limestone plains</text>
+
+  <!-- Core Region 2 Callout: ALENTEJO -->
+  <line x1="298" y1="292" x2="386" y2="292" stroke="#8A651A" stroke-width="1.4"/>
+  <rect x="386" y="266" width="162" height="54" fill="#8A651A"/>
+  <text x="395" y="280" font-family="Inter Tight, sans-serif" font-size="9" font-weight="800" fill="#FFFDF8">11. ALENTEJO DOC / IG</text>
+  <text x="395" y="292" font-family="Inter, sans-serif" font-size="7.4" fill="#F8EED8">★ 5 Wines in Part 4 · 8 Sub-Regions</text>
+  <text x="395" y="303" font-family="Inter, sans-serif" font-size="7.4" fill="#F8EED8">Cork montado · Granite, schist &amp;</text>
+  <text x="395" y="313" font-family="Inter, sans-serif" font-size="7.4" fill="#F8EED8">Estremoz marble · Roman talhas</text>
+
+  <line x1="286" y1="386" x2="386" y2="386" stroke="#4A4448" stroke-width="0.8"/>
+  <text x="392" y="386" font-family="Inter Tight, sans-serif" font-size="8.6" font-weight="800" fill="#1C191C">12. ALGARVE</text>
+  <text x="392" y="396" font-family="Inter, sans-serif" font-size="7.1" fill="#4A4448">Sun-baked southern coastal hills</text>
+
+  <!-- Legend header -->
+  <rect x="386" y="410" width="162" height="20" fill="#1A1822"/>
+  <text x="467" y="423" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#E5C787" text-anchor="middle">14 IG REGIONS · 31 DOCs · 250+ CASTAS</text>
+</svg>

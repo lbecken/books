@@ -1,31 +1,31 @@
 {
-  "title": "Reserva: A Portrait of Portugal in Twelve Great Red Wines (Sample Chapter V2)",
+  "title": "Reserva: A Portrait of Portugal in Twelve Great Red Wines",
   "author": "A Bespoke Gift Edition",
-  "subject": "Sample Chapter 3.2 (V2 Template) — Quinta do Crasto Reserva Vinhas Velhas (DOC Douro)",
-  "output": "sample-chapter-quinta-do-crasto.pdf",
+  "subject": "Vineyards, Native Castas, Cellar Craft, and Twelve Benchmark Portuguese Red Wines across the Douro, Alentejo, and Península de Setúbal",
+  "output": "reserva-portuguese-wines.pdf",
   "parts": [
     {
       "num": 0,
       "id": "front",
-      "title": "Cover",
+      "title": "Front Matter",
       "files": [
-        "00-front/cover.html"
+        "00-front/cover.html",
+        "00-front/title-dedication.html",
+        "00-front/contents.html",
+        "00-front/how-to-read.html"
       ]
     },
     {
-      "num": 3,
-      "id": "douro",
-      "title": "The Douro",
+      "num": 1,
+      "id": "p1",
+      "title": "Portugal",
       "files": [
-        "03-douro/quinta-do-crasto.html"
-      ]
-    },
-    {
-      "num": 7,
-      "id": "colophon",
-      "title": "Reference & Edition Notes",
-      "files": [
-        "00-front/colophon.html"
+        "01-portugal/opener.html",
+        "01-portugal/ch11-history.html",
+        "01-portugal/ch12-geography.html",
+        "01-portugal/ch13-market-cork.html",
+        "01-portugal/ch14-decoding-bottle.html",
+        "01-portugal/ch15-three-terroirs.html"
       ]
     }
   ]

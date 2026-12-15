@@ -12,7 +12,7 @@ A bespoke digital gift book crafted for an intelligent, curious wine drinker who
 ### Editorial Voice
 - **DK Visual Clarity × Fine-Wine Monograph Depth:** Every spread delivers an immediate visual entry point (hero photography, architectural cutaways, maps, data bars, pronunciation pills) paired with tight, lucid storytelling that rewards close reading.
 - **Language:** Written in natural, crisp **English**, retaining authentic Portuguese wine terminology (*Vinhas Velhas*, *socalcos*, *xisto*, *lagares*, *castas*, *esteva*, *montado*, *barricas*) with clean phonetic pronunciation guides on first mention and in the glossary.
-- **Practicality for the Netherlands:** Serving temperatures explicitly correct for modern heated Dutch homes (20–21 °C vs. the ideal 16–18 °C), food pairings bridge traditional Portuguese classics with everyday European/Dutch dinners (*draadjesvlees*, roast lamb, grilled steak, *Oude Gouda*), and the closing section maps real Portuguese wine merchants in the Netherlands alongside cellar-less home storage advice.
+- **Practicality for the Reader:** Serving temperatures give clear cellar-to-table guidance (16–18 °C for structured reds), food pairings combine classic Portuguese gastronomy with timeless European and international dinner dishes (grilled steak, roast lamb, braised beef, wild mushrooms, aged cheeses), and the closing section maps real Portuguese wine merchants in the Netherlands alongside practical home storage advice.
 - **Honest Wine Journalism (Including Two Smart Catches):**
   1. **Exact names & spellings verified:** *Quinta dos Aciprestes Reserva* (Real Companhia Velha) and *Quinta do Crasto Reserva Vinhas Velhas* (Douro); *Quinta do Carmo* focuses on the benchmark *Reserva* while covering classic *Quinta do Carmo Tinto*.
   2. **The *Quinta da Bacalhôa* Merlot Paradox:** Eleven of the twelve wines contain **0% Merlot** (and notably, *Marquês de Borba Reserva* is strictly Merlot-free even though its entry-level *Colheita* sibling includes Merlot — vindicating the brother's instinct to buy *Reserva*!). The one exception, *Quinta da Bacalhôa Tinto*, is historically Portugal's first Cabernet Sauvignon / Merlot blend (~90% Cabernet Sauvignon, ~10% Merlot). Rather than hiding this, the book turns it into an illuminating feature explaining *why* a Merlot skeptic still loves Bacalhôa: 90% Atlantic Cabernet Sauvignon dictates the firm structure, while 10% Merlot acts purely as invisible mid-palate mortar.
@@ -81,8 +81,8 @@ A DK-style visual reference book lives on generous breathing room: large full-co
   - *Visuals:* Large **Winery Fermentation Cutaway** comparing open stone *lagar*, closed steel vat, concrete tulip, and oak fermenter.
 - **Ch 2.4 · Wood, Oxygen & Bottle Time (4 pp · pp. 47–50):**
   - **225-Litre Oak Barrique Cutaway:** French (*Quercus petraea*) vs. American (*Quercus alba*) vs. Portuguese oak grain porosity, stave toasting chemistry (vanillin, oak lactones, ellagitannins), micro-oxygenation rates, and 225 L *barrica* vs. 3,500 L *tonel*. Plus how tannin-anthocyanin chains polymerize during 5–20 years of reductive bottle aging (and why unfiltered wines throw sediment).
-- **Ch 2.5 · At the Table: Temperature, Decanting & Food Pairing (2 pp · pp. 51–52):**
-  - Why 16–18 °C beats 21 °C Dutch *kamertemperatuur*; how to decant young vs. 15-year-old bottles; fat/protein-tannin pairing chemistry with Portuguese and Dutch/European dinner staples.
+- **Ch 2.5 · At the Table: Temperature, Decanting & Food Pairing (2 pp · pp. 52–53):**
+  - Why 16–18 °C unlocks aromatics better than warm room temperatures; how to decant young vs. 15-year-old bottles; fat/protein-tannin pairing chemistry with Portuguese and classic European dinner dishes.
 
 ---
 

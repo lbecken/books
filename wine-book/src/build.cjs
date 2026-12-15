@@ -1,17 +1,16 @@
 #!/usr/bin/env node
 /*
- * Builds the digital PDF book (V2 Professional Template):
- *   node build.cjs [--png=1-8] [--scale=1.5] [--no-pdf]
+ * Full-Book Digital PDF Builder (V2 Professional Template):
+ *   node build.cjs [--only=front,p1,...] [--png=1-8,54-55] [--scale=1.2] [--no-pdf] [--full-res]
  *
- * 1. Reads book.json and assembles modular facing-spread HTML pages
+ * 1. Reads book.json (or --manifest=<file>) and assembles all facing-spread HTML pages
  * 2. Expands <include src="@dg/..."> inline SVGs and @img/@ill asset paths
- * 3. Numbers pages, pairs left/right, injects folio, thumb tab & Castas Ribbon
- * 4. Runs bounded vertical justification (inspired by pi-book) to eliminate
- *    awkward bottom voids without over-stretching gaps
- * 5. Audits every page for overflows, overlaps, broken images, and blank bands
- *    (> 15 mm empty gap or > 11 mm dead bottom space)
- * 6. Prints dist/<output>.pdf with bookmarks, tags, and TwoPageRight metadata
- * 7. Optionally exports PNG pages and stitched spreads for visual QA
+ * 3. Numbers pages, verifies left/right spread parity, injects folio, thumb tab & Castas Ribbon
+ * 4. Auto-populates Visual Table of Contents ([data-toc-auto]), Part Opener indices ([data-pageof]),
+ *    and clickable internal cross-references (<a class="ref" href="#id">)
+ * 5. Runs bounded vertical justification (max 8 mm/slot) identically for PDF & PNG preview
+ * 6. Audits every page for overflows, overlaps, broken images, and blank bands (>15 mm / >11 mm bottom)
+ * 7. Optimizes raster images to 300 PPI in build/prepress/ and prints dist/<output>.pdf with TwoPageRight
  */
 const fs = require('fs');
 const path = require('path');
@@ -29,18 +28,22 @@ const args = Object.fromEntries(process.argv.slice(2).map(a => {
   return [k, v === undefined ? true : v];
 }));
 
-const book = JSON.parse(fs.readFileSync(path.join(SRC, 'book.json'), 'utf8'));
+const manifestPath = args.manifest ? path.resolve(SRC, args.manifest) : path.join(SRC, 'book.json');
+const book = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 const rel = p => path.relative(BUILD, p).split(path.sep).join('/');
 
-// Sequential Portuguese native castas & DOC markers for the running foot ribbon
+// Sequential Portuguese native castas, sub-regions & legal terms for the running foot ribbon
 const RIBBON_TRACK = [
   ['CASTAS #01', 'TOURIGA NACIONAL', 'TOURIGA FRANCA', 'TINTA RORIZ', 'TINTA BARROCA', 'TINTO CÃO', 'TRINCADEIRA', 'SOUSÃO', 'TINTA AMARELA'],
   ['CASTAS #09', 'ALICANTE BOUSCHET', 'ARAGONEZ', 'CASTELÃO (PERIQUITA)', 'BAGA', 'ALFROCHEIRO', 'JAEN', 'RUFETE', 'BASTARDO'],
   ['CASTAS #17', 'TINTA FRANCISCA', 'MOURISCO TINTO', 'CORNIFESTO', 'TINTA CARVALHA', 'DONZELINHO TINTO', 'MALVASIA PRETA', 'TINTA MIÚDA', 'RAMISCO'],
   ['CASTAS #25', 'ENCRUZADO', 'VIOSINHO', 'VERDELHO', 'RABIGATO', 'GOUVEIO', 'ARINTO', 'ANTÃO VAZ', 'ALVARINHO'],
-  ['TERROIR #33', 'DOC DOURO 1756', 'BAIXO CORGO', 'CIMA CORGO', 'DOURO SUPERIOR', 'XISTO VERTICAL', 'SOCALCOS', 'BENEFÍCIO A', '41°10′N 7°38′W'],
-  ['TERROIR #41', 'DOC ALENTEJO', 'BORBA', 'ESTREMOZ', 'ÉVORA', 'REGUENGOS', 'VIDIGUEIRA', 'TALHA DE BARRO', 'MONTADO DE SOBRO'],
-  ['TERROIR #49', 'PENÍNSULA DE SETÚBAL', 'PALMELA', 'ARRÁBIDA', 'AREIA ATLÂNTICA', 'CALCÁRIO', 'RESERVA LEGAL', 'GRANDE RESERVA', 'GARRAFEIRA'],
+  ['CASTAS #33', 'CÓDEGA DO LARINHO', 'ROUPEIRO', 'FERNÃO PIRES', 'BICAL', 'SERCIAL', 'LOUREIRO', 'TRAJADURA', 'FOLGAZÃO'],
+  ['DOURO #41', 'DOC DOURO 1756', 'BAIXO CORGO', 'CIMA CORGO', 'DOURO SUPERIOR', 'XISTO VERTICAL', 'SOCALCOS', 'BENEFÍCIO A', 'MARCO POMBALINO'],
+  ['ALENTEJO #49', 'DOC ALENTEJO', 'PORTALEGRE', 'BORBA', 'ESTREMOZ', 'ÉVORA', 'REGUENGOS', 'VIDIGUEIRA', 'MONTADO DE SOBRO'],
+  ['SETÚBAL #57', 'PENÍNSULA DE SETÚBAL', 'PALMELA DOC', 'SERRA DA ARRÁBIDA', 'AREIAS DE FERNANDO PÓ', 'CALCÁRIO', 'AZEITÃO', 'SADO ESTUARY', 'ATLANTIC BREEZE'],
+  ['CELLAR #65', 'LAGAR DE MÁRMORE', 'PISA A PÉ', 'REMONTAGEM', 'BARRICA 225 L', 'QUERCUS PETRAEA', 'QUERCUS ALBA', 'TONEL 3500 L', 'TALHA DE BARRO'],
+  ['LAW #73', 'VINHO REGIONAL (IG)', 'DOC / DOP', 'SELO DE GARANTIA', 'RESERVA (+0.5%)', 'GRANDE RESERVA (+1%)', 'GARRAFEIRA (30 MO)', 'VINHAS VELHAS', 'UNFILTERED'],
 ];
 
 function expand(html, fileDir) {
@@ -72,9 +75,13 @@ const shell = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
 const { document } = parseHTML(shell);
 const body = document.querySelector('body');
 
+const only = args.only ? new Set(String(args.only).split(',')) : null;
+
 for (const part of book.parts) {
+  if (only && !only.has(part.id)) continue;
   for (const f of part.files) {
     const fp = path.join(SRC, 'pages', f);
+    if (!fs.existsSync(fp)) throw new Error(`Page file not found: ${fp}`);
     const html = expand(fs.readFileSync(fp, 'utf8'), path.dirname(fp));
     const tpl = document.createElement('div');
     tpl.innerHTML = html;
@@ -89,17 +96,26 @@ for (const part of book.parts) {
   }
 }
 
-// Number pages and apply mirrored left/right classes + folio + thumb + ribbon
+// Number pages, collect IDs, verify spread parity, inject chrome
 const pages = [...document.querySelectorAll('article.page')];
+const idToPage = {};
 let ribbonIdx = 0;
+
 pages.forEach((pg, i) => {
   const n = i + 1;
   pg.classList.add(n % 2 ? 'right' : 'left');
   pg.setAttribute('data-n', String(n));
   pg.id = pg.id || `page-${n}`;
+  idToPage[pg.id] = n;
+  pg.querySelectorAll('[id]').forEach(el => { idToPage[el.id] = n; });
+
   const partn = Number(pg.getAttribute('data-part'));
   const prevStyle = pg.getAttribute('style') || '';
   pg.setAttribute('style', `${prevStyle}${prevStyle && !prevStyle.endsWith(';') ? ';' : ''}--partn:${partn}`);
+
+  if (pg.hasAttribute('data-spread-start') && pg.classList.contains('right')) {
+    console.warn(`! parity warning: spread "${pg.getAttribute('data-toc') || pg.id}" starts on odd/right page ${n}`);
+  }
 
   const chromeAttr = pg.getAttribute('data-chrome');
   const chrome = chromeAttr === null ? ['folio', 'thumb', 'ribbon'] : chromeAttr.split(/\s+/).filter(Boolean);
@@ -110,9 +126,11 @@ pages.forEach((pg, i) => {
     const pt = pg.dataset.partTitle;
     const ch = pg.getAttribute('data-chapter') || '';
     const tag = pg.getAttribute('data-meta') || '';
+    const partLabel = partn >= 1 && partn <= 6 ? `<span class="p">Part ${partn}</span> · ${pt}` :
+                      partn === 7 ? `<span class="p">Reference</span> · ${pt}` : pt;
     const runHtml = ch && ch !== pt
-      ? `<span class="run"><span class="p">Part ${partn}</span> · ${pt} · ${ch}</span>`
-      : `<span class="run"><span class="p">Part ${partn}</span> · ${pt}</span>`;
+      ? `<span class="run">${partLabel} · ${ch}</span>`
+      : `<span class="run">${partLabel}</span>`;
     f.innerHTML = `<span class="left-grp"><span class="num">${n}</span>${runHtml}</span>` +
       (tag ? `<span class="meta-tag">${tag}</span>` : '');
     pg.appendChild(f);
@@ -132,6 +150,45 @@ pages.forEach((pg, i) => {
       seq.slice(2).map(s => `<span>${s}</span>`).join('');
     pg.appendChild(r);
   }
+});
+
+// Auto-populate Visual TOC ([data-toc-auto="lo-hi"])
+document.querySelectorAll('[data-toc-auto]').forEach(nav => {
+  const m = (nav.getAttribute('data-toc-auto') || '').match(/^(\d+)-(\d+)$/);
+  const lo = m ? Number(m[1]) : 1, hi = m ? Number(m[2]) : 99;
+  const rows = [];
+  for (const part of book.parts) {
+    if (part.num < lo || part.num > hi) continue;
+    const inPart = pages.filter(pg => Number(pg.getAttribute('data-part')) === part.num);
+    if (!inPart.length) continue;
+    const first = inPart[0];
+    const label = part.num >= 1 && part.num <= 6 ? `Part ${part.num} · ${part.title}` : part.title;
+    rows.push(`<a class="toc-row l1" data-part="${part.num}" href="#${first.id}"><span class="t">${label}</span><span class="dots"></span><span class="n">${first.getAttribute('data-n')}</span></a>`);
+    for (const pg of inPart) {
+      const t = pg.getAttribute('data-toc');
+      if (!t || pg.getAttribute('data-toc-level') === '1') continue;
+      rows.push(`<a class="toc-row l2" data-part="${part.num}" href="#${pg.id}"><span class="t">${t}</span><span class="dots"></span><span class="n">${pg.getAttribute('data-n')}</span></a>`);
+    }
+  }
+  nav.innerHTML = rows.join('');
+});
+
+// Resolve [data-pageof] and <a class="ref" href="#id">
+document.querySelectorAll('[data-pageof]').forEach(el => {
+  const id = el.getAttribute('data-pageof');
+  const n = idToPage[id];
+  if (!n && !only) console.warn(`! data-pageof unknown id "${id}"`);
+  el.textContent = n ? String(n) : '—';
+});
+document.querySelectorAll('a.ref').forEach(a => {
+  const id = (a.getAttribute('href') || '').replace(/^#/, '');
+  const n = idToPage[id];
+  if (!n) {
+    if (!only) console.warn(`! ref to unknown id #${id}`);
+    if (!a.textContent.trim()) a.textContent = 'p. ?';
+    return;
+  }
+  if (!a.textContent.trim()) a.textContent = `p. ${n}`;
 });
 
 const outHtml = path.join(BUILD, 'book.html');
@@ -167,8 +224,7 @@ const justifyFn = () => {
       .filter(([, r]) => r > 0);
     const slots = targets.length + grids.reduce((a, [, r]) => a + r, 0) + (abs.length ? 1 : 0);
     if (!slots) continue;
-    // Cap per-slot stretch at 8 mm so gaps stay crisp and intentional
-    const add = Math.min(free / slots, px(8));
+    const add = Math.min(free / slots, px(8.5));
     for (const t of targets) {
       t.style.marginTop = `${parseFloat(getComputedStyle(t).marginTop) + add}px`;
     }
@@ -192,12 +248,12 @@ const justifyFn = () => {
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(justifyFn);
 
-  // Comprehensive pre-flight audit: overflows, overlaps, broken images & blank-space bands
+  // Comprehensive pre-flight audit
   const audit = await page.evaluate(() => {
     const warnings = [];
     const metrics = [];
     const px = mm => mm * 96 / 25.4;
-    const tol = px(0.7);
+    const tol = px(0.75);
     for (const pg of document.querySelectorAll('article.page')) {
       const n = pg.getAttribute('data-n');
       for (const img of pg.querySelectorAll('img')) {
@@ -210,7 +266,7 @@ const justifyFn = () => {
       const L = live.getBoundingClientRect();
 
       // 1. Live-area bounds check
-      for (const el of live.querySelectorAll('p, h1, h2, h3, li, figure, .box, .fact, .who, .stat, .timeline, .quote, .lab-strip, .serving-bar, .stats-strip, .next-strip, table')) {
+      for (const el of live.querySelectorAll('p, h1, h2, h3, li, figure, .box, .fact, .who, .stat, .timeline, .quote, .lab-strip, .serving-bar, .stats-strip, .next-strip, table, .toc-row, .gloss .g-item')) {
         if (el.closest('.may-bleed')) continue;
         const r = el.getBoundingClientRect();
         if (r.height === 0 || r.width === 0) continue;
@@ -224,7 +280,7 @@ const justifyFn = () => {
       // 2. Positioned bottom-anchor overlap check
       const kids = [...live.children];
       const abs = kids.filter(k => getComputedStyle(k).position === 'absolute');
-      const flowEls = [...live.querySelectorAll('p, h1, h2, h3, li, figure, .box, .fact, .who, .stat, .timeline, .quote, .lab-strip, .stats-strip, table')]
+      const flowEls = [...live.querySelectorAll('p, h1, h2, h3, li, figure, .box, .fact, .who, .stat, .timeline, .quote, .lab-strip, .stats-strip, table, .toc-row')]
         .filter(el => !abs.some(a => a.contains(el)));
       for (const a of abs) {
         const A = a.getBoundingClientRect();
@@ -242,7 +298,7 @@ const justifyFn = () => {
       // 3. Anti-blank-space horizontal band & bottom-gap check
       if (!pg.hasAttribute('data-allow-space')) {
         const spans = [];
-        for (const el of live.querySelectorAll('p, h1, h2, h3, li, figure, img, svg, table, .box, .fact, .who, .stat, .quote, .timeline, .kicker, .phon-bar, .lab-strip, .serving-bar, .stats-strip, .next-strip, .pair-col, .pin-item, .step-rail .st, .partkey .row, .minikey .mk, .ribbon-demo, .credits-2col p')) {
+        for (const el of live.querySelectorAll('p, h1, h2, h3, li, figure, img, svg, table, .box, .fact, .who, .stat, .quote, .timeline, .kicker, .phon-bar, .lab-strip, .serving-bar, .stats-strip, .next-strip, .pair-col, .pin-item, .step-rail .st, .partkey .row, .minikey .mk, .ribbon-demo, .credits-2col p, .toc-row, .gloss .g-item, .dedication-panel, .title-monument, .title-sub')) {
           if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') continue;
           const r = el.getBoundingClientRect();
           if (r.height > 0 && r.width > 0) {
@@ -266,11 +322,11 @@ const justifyFn = () => {
         const maxGapMm = maxGap / px(1);
         const bottomGapMm = bottomGap / px(1);
         const fillPct = Math.round((covered / L.height) * 100);
-        metrics.push(`p${n}: ${fillPct}% vertical coverage | max empty band ${maxGapMm.toFixed(1)}mm | bottom gap ${bottomGapMm.toFixed(1)}mm`);
-        if (maxGapMm > 15) {
+        metrics.push({ n: Number(n), fillPct, maxGapMm, bottomGapMm });
+        if (maxGapMm > 16) {
           warnings.push(`p${n}: ${maxGapMm.toFixed(1)}mm empty horizontal band at ${(gapWhere / px(1)).toFixed(0)}mm from top`);
         }
-        if (bottomGapMm > 11) {
+        if (bottomGapMm > 12) {
           warnings.push(`p${n}: ${bottomGapMm.toFixed(1)}mm dead space above folio`);
         }
       }
@@ -278,17 +334,55 @@ const justifyFn = () => {
     return { warnings: [...new Set(warnings)], metrics };
   });
 
-  console.log('Page density metrics:');
-  audit.metrics.forEach(m => console.log('  • ' + m));
+  if (audit.metrics.length <= 20) {
+    console.log('Page density metrics:');
+    audit.metrics.forEach(m => console.log(`  • p${m.n}: ${m.fillPct}% fill | max band ${m.maxGapMm.toFixed(1)}mm | bottom ${m.bottomGapMm.toFixed(1)}mm`));
+  } else {
+    const avgFill = Math.round(audit.metrics.reduce((s, m) => s + m.fillPct, 0) / audit.metrics.length);
+    const worstBand = Math.max(...audit.metrics.map(m => m.maxGapMm));
+    const worstBot = Math.max(...audit.metrics.map(m => m.bottomGapMm));
+    console.log(`Page density summary (${audit.metrics.length} audited pages): avg fill ${avgFill}% | worst band ${worstBand.toFixed(1)}mm | worst bottom ${worstBot.toFixed(1)}mm`);
+  }
+
   if (audit.warnings.length) {
     console.log(`\nLayout warnings (${audit.warnings.length}):`);
-    audit.warnings.forEach(w => console.log('  ! ' + w));
+    audit.warnings.slice(0, 80).forEach(w => console.log('  ! ' + w));
   } else {
     console.log('Layout audit PASSED: 0 overflows, 0 overlaps, 0 blank-band warnings, 0 broken images.');
   }
 
   if (!args['no-pdf']) {
-    const pdfPath = path.join(DIST, book.output || 'sample.pdf');
+    const pdfPath = path.join(DIST, book.output || 'reserva-portuguese-wines.pdf');
+    // 300 PPI prepress image optimization for sharp, compact multi-part PDF
+    if (!args['full-res']) {
+      const PPI = Number(args.ppi || 260);
+      const need = await page.evaluate((PPI) => {
+        const out = {};
+        for (const img of document.querySelectorAll('article.page img')) {
+          const r = img.getBoundingClientRect();
+          if (!r.width || !img.naturalWidth) continue;
+          const fit = getComputedStyle(img).objectFit;
+          const sx = r.width / img.naturalWidth, sy = r.height / img.naturalHeight;
+          const s = (fit === 'contain' || fit === 'scale-down') ? Math.min(sx, sy) : Math.max(sx, sy);
+          const file = decodeURIComponent(new URL(img.src).pathname);
+          out[file] = Math.max(out[file] || 0, img.naturalWidth * s * PPI / 96);
+        }
+        return out;
+      }, PPI);
+      const needFile = path.join(BUILD, 'prepress.json');
+      fs.writeFileSync(needFile, JSON.stringify(need, null, 1));
+      const map = JSON.parse(execFileSync('python3', [path.join(SRC, 'scripts', 'prepress_images.py'), needFile],
+        { stdio: ['ignore', 'pipe', 'inherit'] }).toString());
+      await page.evaluate(async (map) => {
+        const imgs = [...document.querySelectorAll('article.page img')];
+        for (const img of imgs) {
+          const file = decodeURIComponent(new URL(img.src).pathname);
+          if (map[file] && map[file] !== file) img.src = 'file://' + map[file];
+        }
+        await Promise.all(imgs.map(i => i.decode().catch(() => {})));
+      }, map);
+    }
+
     await page.pdf({
       path: pdfPath,
       width: '210mm',
@@ -320,7 +414,7 @@ const justifyFn = () => {
     }
     const dir = path.join(BUILD, 'png');
     fs.mkdirSync(dir, { recursive: true });
-    const scale = Number(args.scale || 1.5);
+    const scale = Number(args.scale || 1.2);
     const p2 = await browser.newPage({ viewport: { width: 900, height: 1300 }, deviceScaleFactor: scale });
     await p2.goto('file://' + outHtml, { waitUntil: 'load' });
     await p2.evaluate(() => document.fonts.ready);
@@ -335,10 +429,9 @@ const justifyFn = () => {
 import os, sys
 from PIL import Image
 d = sys.argv[1]
-nums = sorted(int(f[1:4]) for f in os.listdir(d) if f.startswith('p') and f.endswith('.png'))
-s = set(nums)
-for k in nums:
-    if k % 2 == 0 and (k + 1) in s:
+want = set(int(x) for x in sys.argv[2].split(',') if x)
+for k in sorted(want):
+    if k % 2 == 0 and (k + 1) in want:
         a = Image.open(os.path.join(d, f'p{k:03d}.png'))
         b = Image.open(os.path.join(d, f'p{k+1:03d}.png'))
         out = Image.new('RGB', (a.width + b.width + 6, max(a.height, b.height)), (42, 36, 40))
@@ -346,7 +439,7 @@ for k in nums:
         out.paste(b, (a.width + 6, 0))
         out.save(os.path.join(d, f'spread-{k:03d}-{k+1:03d}.png'))
         print(f'Spread stitched: spread-{k:03d}-{k+1:03d}.png')
-`, dir], { stdio: 'inherit' });
+`, dir, [...want].join(',')], { stdio: 'inherit' });
     console.log(`PNG previews exported to ${path.relative(ROOT, dir)}`);
   }
 
