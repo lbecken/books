@@ -1,100 +1,275 @@
-/* Self-hosted SIL Open Font License (OFL) font subsets with full Portuguese diacritics */
+/* Self-hosted SIL Open Font License (OFL) STATIC font instances with full Portuguese diacritics */
+/* Static instances ensure Chromium/Skia embeds true /Type0 TrueType CIDFonts (zero /Type3 fallback) */
+
 @font-face {
   font-family: 'Fraunces';
-  src: url(../fonts/fraunces-latin-opsz-normal.woff2) format('woff2');
-  font-style: normal; font-weight: 100 900; font-display: block;
+  src: url(../fonts/static/fraunces-latin-750-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 100 779; font-display: block;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
 }
 @font-face {
   font-family: 'Fraunces';
-  src: url(../fonts/fraunces-latin-ext-opsz-normal.woff2) format('woff2');
-  font-style: normal; font-weight: 100 900; font-display: block;
+  src: url(../fonts/static/fraunces-latin-ext-750-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 100 779; font-display: block;
   unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url(../fonts/static/fraunces-latin-800-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 780 849; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
 }
 @font-face {
   font-family: 'Fraunces';
-  src: url(../fonts/fraunces-latin-opsz-italic.woff2) format('woff2');
+  src: url(../fonts/static/fraunces-latin-ext-800-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 780 849; font-display: block;
+  unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url(../fonts/static/fraunces-latin-900-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 850 900; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url(../fonts/static/fraunces-latin-ext-900-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 850 900; font-display: block;
+  unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url(../fonts/static/fraunces-latin-750-italic.woff2) format('woff2');
   font-style: italic; font-weight: 100 900; font-display: block;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
 }
 @font-face {
   font-family: 'Fraunces';
-  src: url(../fonts/fraunces-latin-ext-opsz-italic.woff2) format('woff2');
+  src: url(../fonts/static/fraunces-latin-ext-750-italic.woff2) format('woff2');
   font-style: italic; font-weight: 100 900; font-display: block;
   unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
 }
 
 @font-face {
   font-family: 'Literata';
-  src: url(../fonts/literata-latin-opsz-normal.woff2) format('woff2');
-  font-style: normal; font-weight: 200 900; font-display: block;
+  src: url(../fonts/static/literata-latin-400-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 100 549; font-display: block;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
 }
 @font-face {
   font-family: 'Literata';
-  src: url(../fonts/literata-latin-ext-opsz-normal.woff2) format('woff2');
-  font-style: normal; font-weight: 200 900; font-display: block;
+  src: url(../fonts/static/literata-latin-ext-400-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 100 549; font-display: block;
   unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
 }
+
 @font-face {
   font-family: 'Literata';
-  src: url(../fonts/literata-latin-opsz-italic.woff2) format('woff2');
-  font-style: italic; font-weight: 200 900; font-display: block;
+  src: url(../fonts/static/literata-latin-700-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 550 900; font-display: block;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
 }
 @font-face {
   font-family: 'Literata';
-  src: url(../fonts/literata-latin-ext-opsz-italic.woff2) format('woff2');
-  font-style: italic; font-weight: 200 900; font-display: block;
+  src: url(../fonts/static/literata-latin-ext-700-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 550 900; font-display: block;
+  unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
+}
+
+@font-face {
+  font-family: 'Literata';
+  src: url(../fonts/static/literata-latin-400-italic.woff2) format('woff2');
+  font-style: italic; font-weight: 100 549; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Literata';
+  src: url(../fonts/static/literata-latin-ext-400-italic.woff2) format('woff2');
+  font-style: italic; font-weight: 100 549; font-display: block;
+  unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
+}
+
+@font-face {
+  font-family: 'Literata';
+  src: url(../fonts/static/literata-latin-700-italic.woff2) format('woff2');
+  font-style: italic; font-weight: 550 900; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Literata';
+  src: url(../fonts/static/literata-latin-ext-700-italic.woff2) format('woff2');
+  font-style: italic; font-weight: 550 900; font-display: block;
   unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url(../fonts/inter-latin-opsz-normal.woff2) format('woff2');
-  font-style: normal; font-weight: 100 900; font-display: block;
+  src: url(../fonts/static/inter-latin-400-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 100 474; font-display: block;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
 }
 @font-face {
   font-family: 'Inter';
-  src: url(../fonts/inter-latin-ext-opsz-normal.woff2) format('woff2');
-  font-style: normal; font-weight: 100 900; font-display: block;
+  src: url(../fonts/static/inter-latin-ext-400-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 100 474; font-display: block;
   unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
 }
+
 @font-face {
   font-family: 'Inter';
-  src: url(../fonts/inter-latin-opsz-italic.woff2) format('woff2');
-  font-style: italic; font-weight: 100 900; font-display: block;
+  src: url(../fonts/static/inter-latin-500-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 475 549; font-display: block;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
 }
 @font-face {
   font-family: 'Inter';
-  src: url(../fonts/inter-latin-ext-opsz-italic.woff2) format('woff2');
-  font-style: italic; font-weight: 100 900; font-display: block;
+  src: url(../fonts/static/inter-latin-ext-500-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 475 549; font-display: block;
+  unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url(../fonts/static/inter-latin-600-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 550 669; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url(../fonts/static/inter-latin-ext-600-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 550 669; font-display: block;
+  unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url(../fonts/static/inter-latin-700-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 670 774; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url(../fonts/static/inter-latin-ext-700-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 670 774; font-display: block;
+  unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url(../fonts/static/inter-latin-800-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 775 900; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url(../fonts/static/inter-latin-ext-800-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 775 900; font-display: block;
+  unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url(../fonts/static/inter-latin-400-italic.woff2) format('woff2');
+  font-style: italic; font-weight: 100 474; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url(../fonts/static/inter-latin-ext-400-italic.woff2) format('woff2');
+  font-style: italic; font-weight: 100 474; font-display: block;
+  unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url(../fonts/static/inter-latin-500-italic.woff2) format('woff2');
+  font-style: italic; font-weight: 475 599; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url(../fonts/static/inter-latin-ext-500-italic.woff2) format('woff2');
+  font-style: italic; font-weight: 475 599; font-display: block;
+  unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url(../fonts/static/inter-latin-700-italic.woff2) format('woff2');
+  font-style: italic; font-weight: 600 900; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url(../fonts/static/inter-latin-ext-700-italic.woff2) format('woff2');
+  font-style: italic; font-weight: 600 900; font-display: block;
   unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
 }
 
 @font-face {
   font-family: 'Inter Tight';
-  src: url(../fonts/inter-tight-latin-wght-normal.woff2) format('woff2');
-  font-style: normal; font-weight: 100 900; font-display: block;
+  src: url(../fonts/static/inter-tight-latin-600-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 100 669; font-display: block;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
 }
 @font-face {
   font-family: 'Inter Tight';
-  src: url(../fonts/inter-tight-latin-ext-wght-normal.woff2) format('woff2');
-  font-style: normal; font-weight: 100 900; font-display: block;
+  src: url(../fonts/static/inter-tight-latin-ext-600-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 100 669; font-display: block;
   unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  src: url(../fonts/static/inter-tight-latin-700-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 670 729; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
 }
 @font-face {
   font-family: 'Inter Tight';
-  src: url(../fonts/inter-tight-latin-wght-italic.woff2) format('woff2');
+  src: url(../fonts/static/inter-tight-latin-ext-700-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 670 729; font-display: block;
+  unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  src: url(../fonts/static/inter-tight-latin-750-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 730 779; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  src: url(../fonts/static/inter-tight-latin-ext-750-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 730 779; font-display: block;
+  unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  src: url(../fonts/static/inter-tight-latin-800-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 780 900; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  src: url(../fonts/static/inter-tight-latin-ext-800-normal.woff2) format('woff2');
+  font-style: normal; font-weight: 780 900; font-display: block;
+  unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  src: url(../fonts/static/inter-tight-latin-750-italic.woff2) format('woff2');
   font-style: italic; font-weight: 100 900; font-display: block;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
 }
 @font-face {
   font-family: 'Inter Tight';
-  src: url(../fonts/inter-tight-latin-ext-wght-italic.woff2) format('woff2');
+  src: url(../fonts/static/inter-tight-latin-ext-750-italic.woff2) format('woff2');
   font-style: italic; font-weight: 100 900; font-display: block;
   unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020;
 }
@@ -102,15 +277,15 @@
 @font-face {
   font-family: 'JetBrains Mono';
   src: url(../fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2');
-  font-style: normal; font-weight: 400; font-display: block;
+  font-style: normal; font-weight: 100 449; font-display: block;
 }
 @font-face {
   font-family: 'JetBrains Mono';
   src: url(../fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2');
-  font-style: normal; font-weight: 500; font-display: block;
+  font-style: normal; font-weight: 450 599; font-display: block;
 }
 @font-face {
   font-family: 'JetBrains Mono';
   src: url(../fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2');
-  font-style: normal; font-weight: 700; font-display: block;
+  font-style: normal; font-weight: 600 900; font-display: block;
 }

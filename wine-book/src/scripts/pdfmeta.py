@@ -185,6 +185,54 @@ def _build_outline_item(pdf, node):
     return item
 
 
+def normalize_font_descriptors(pdf):
+    """Fix Skia's negative /CapHeight on embedded /FontDescriptors and count Type0 vs Type3 fonts."""
+    seen_res = set()
+    type0_fonts = set()
+    type3_fonts = set()
+    fixed_cap = 0
+
+    def walk_resources(res):
+        nonlocal fixed_cap
+        if res is None:
+            return
+        og = getattr(res, "objgen", None)
+        if og and og != (0, 0):
+            if og in seen_res:
+                return
+            seen_res.add(og)
+        for _, font in res.get("/Font", {}).items():
+            sub = str(font.get("/Subtype", ""))
+            fog = getattr(font, "objgen", None)
+            if sub == "/Type0":
+                type0_fonts.add(fog)
+            elif sub == "/Type3":
+                type3_fonts.add(fog)
+
+            fds = []
+            if "/FontDescriptor" in font:
+                fds.append(font["/FontDescriptor"])
+            for df in font.get("/DescendantFonts", []):
+                if "/FontDescriptor" in df:
+                    fds.append(df["/FontDescriptor"])
+            for fd in fds:
+                if "/CapHeight" in fd:
+                    ch = fd["/CapHeight"]
+                    if float(ch) < 0:
+                        fd["/CapHeight"] = abs(ch)
+                        fixed_cap += 1
+
+        for _, xo in res.get("/XObject", {}).items():
+            if xo.get("/Subtype") == pikepdf.Name("/Form") and "/Resources" in xo:
+                walk_resources(xo["/Resources"])
+
+    for pg in pdf.pages:
+        if "/Resources" in pg:
+            walk_resources(pg["/Resources"])
+
+    return len(type0_fonts), len(type3_fonts), fixed_cap
+
+
 def main():
     args = sys.argv[1:]
     path = args[0]
@@ -210,6 +258,9 @@ def main():
         # Rewrite all Chromium named-destination links into universal explicit GoTo actions
         verified_goto, external_uris = rewrite_links_to_explicit_goto(pdf)
 
+        # Normalize negative /CapHeight on embedded FontDescriptors and audit Type0 vs Type3
+        type0_cnt, type3_cnt, fixed_cap = normalize_font_descriptors(pdf)
+
         # Replace Chromium's outline with a crisp Part -> Chapter hierarchy using explicit GoTo actions
         bookmark_count = 0
         if outline_json:
@@ -231,6 +282,7 @@ def main():
     print(
         f"PDF post-process OK: {verified_goto} universal GoTo links (0 legacy /Dest, 0 broken), "
         f"{external_uris} URI links, {bookmark_count} hierarchical GoTo bookmarks, "
+        f"fonts: {type0_cnt} Type0 / {type3_cnt} Type3 ({fixed_cap} CapHeight normalized), "
         f"TwoPageRight facing spreads, title='{title}'"
     )
 
