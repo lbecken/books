@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 264" width="100%">
+  
+  <rect x="0" y="0" width="170" height="264" fill="#F4EFE4"/>
+  <rect x="0" y="0" width="170" height="3" fill="#1A6466"/>
+  <text x="12" y="21" font-family="Inter Tight, Inter, sans-serif" font-size="8.5" font-weight="800" letter-spacing="0.7" fill="#104446">PORTUGAL · SETÚBAL</text>
+  <g transform="translate(34, 30) scale(1.03)">
+    <text x="-8" y="110" font-family="Inter, sans-serif" font-size="7.0" font-style="italic" fill="#35617D" opacity="0.72" transform="rotate(-82 -8 110)">OCEANO ATLÂNTICO</text>
+    <path d="M 38,6 L 58,4 L 78,12 L 96,10 L 106,20 L 100,44 L 90,56 L 94,76 L 86,98 L 92,118 L 86,144 L 92,166 L 80,192 L 82,208 L 62,212 L 32,214 L 22,206 L 26,188 L 32,168 L 28,150 L 18,142 L 26,128 L 16,122 L 24,104 L 20,86 L 28,62 L 32,36 Z"
+          fill="#FFFDF8" stroke="#8C7E70" stroke-width="1.35" stroke-linejoin="round"/>
+    <path d="M 30,136 L 88,126 L 86,144 L 92,166 L 80,192 L 32,188 L 32,168 L 28,150 Z" fill="#8A651A" opacity="0.26"/>
+    <text x="58" y="164" font-family="Inter Tight, sans-serif" font-size="7.4" font-weight="700" fill="#6B5218" text-anchor="middle">Alentejo</text>
+    <path d="M 22,127 L 37,128 L 35,142 L 20,141 Z" fill="#1A6466" opacity="0.86"/>
+    <text x="51" y="138" font-family="Inter Tight, sans-serif" font-size="6.7" font-weight="700" fill="#175456">Setúbal</text>
+    <path d="M 48,30 L 97,27 L 94,45 L 48,46 Z" fill="#7E1F2E" opacity="0.28"/>
+    <path d="M 30,42 C 45,40 62,36 78,37 C 88,37 97,33 102,30" fill="none" stroke="#35617D" stroke-width="1.5"/>
+    <circle cx="29" cy="134" r="4.0" fill="#A97C2E" stroke="#FFFDF8" stroke-width="1.3"/>
+    <circle cx="26" cy="43" r="2.1" fill="#1C191C"/>
+    <text x="22" y="45" font-family="Inter, sans-serif" font-size="7.1" font-weight="600" fill="#1C191C" text-anchor="end">Porto</text>
+    <circle cx="22" cy="126" r="2.1" fill="#1C191C"/>
+    <text x="18" y="128" font-family="Inter, sans-serif" font-size="7.1" font-weight="600" fill="#1C191C" text-anchor="end">Lisboa</text>
+    <text x="73" y="20" font-family="Inter Tight, sans-serif" font-size="7.8" font-weight="800" fill="#5E1420" text-anchor="middle">DOURO</text>
+  </g>
+  <line x1="72" y1="164" x2="180" y2="48" stroke="#1A6466" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+  <line x1="72" y1="178" x2="180" y2="148" stroke="#1A6466" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+
+  <!-- Fundo oceânico -->
+  <rect x="180" y="0" width="500" height="168" fill="#DCE9EE"/>
+  <rect x="180" y="0" width="500" height="3" fill="#1A6466"/>
+  <!-- Margem norte de Lisboa -->
+  <path d="M 180,3 L 480,3 L 440,34 L 245,36 L 180,46 Z" fill="#EAE3D6" stroke="#B6AC9D" stroke-width="1"/>
+  <text x="300" y="23" font-family="Inter Tight, sans-serif" font-size="7.6" font-weight="800" fill="#4A4448">LISBOA · ESTUÁRIO DO TEJO</text>
+  <!-- Península de Setúbal -->
+  <path d="M 272,56 L 668,26 L 668,156 L 458,156 L 436,118 L 258,118 Z" fill="#E6F1F1" stroke="#569799" stroke-width="1.4"/>
+  <!-- Serra da Arrábida -->
+  <path d="M 276,108 Q 332,88 408,104 Q 340,118 276,108 Z" fill="#C7B99E" stroke="#8F7F66" stroke-width="1"/>
+  <text x="342" y="109" font-family="Inter Tight, sans-serif" font-size="7.0" font-weight="800" fill="#4A3F32" text-anchor="middle">SERRA DA ARRÁBIDA (501 m)</text>
+  <!-- Planície Arenosa de Fernando Pó -->
+  <ellipse cx="566" cy="84" rx="76" ry="38" fill="#EFE4C8" opacity="0.72" stroke="#C5B084" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="566" y="75" font-family="Inter Tight, sans-serif" font-size="7.3" font-weight="800" fill="#6E521C" text-anchor="middle">FERNANDO PÓ</text>
+  <text x="566" y="86" font-family="Inter, sans-serif" font-size="6.4" fill="#4A4448" text-anchor="middle">Areias do Plioceno</text>
+
+  <text x="218" y="90" font-family="Inter, sans-serif" font-size="7.2" font-style="italic" fill="#35617D" text-anchor="middle">OCEANO</text>
+  <text x="218" y="100" font-family="Inter, sans-serif" font-size="7.2" font-style="italic" fill="#35617D" text-anchor="middle">ATLÂNTICO</text>
+  <text x="366" y="146" font-family="Inter, sans-serif" font-size="7.0" font-style="italic" fill="#35617D" text-anchor="middle">Estuário e Baía do Sado</text>
+
+  <!-- Cidades -->
+  <circle cx="348" cy="82" r="2.4" fill="#1C191C"/><text x="348" y="75" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#1C191C" text-anchor="middle">Azeitão</text>
+  <circle cx="446" cy="78" r="2.4" fill="#1C191C"/><text x="446" y="71" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#1C191C" text-anchor="middle">Palmela</text>
+  <circle cx="426" cy="116" r="2.4" fill="#1C191C"/><text x="415" y="129" font-family="Inter, sans-serif" font-size="6.8" fill="#4A4448" text-anchor="middle">Setúbal</text>
+
+  <!-- Marcador da propriedade -->
+  <circle cx="566" cy="84" r="11" fill="#1A6466" opacity="0.24"/>
+  <circle cx="566" cy="84" r="5.5" fill="#1A6466" stroke="#FFFDF8" stroke-width="1.8"/>
+  <rect x="488" y="47" width="156" height="26" fill="#1A1822"/>
+  <text x="566" y="59" font-family="Inter Tight, sans-serif" font-size="8.0" font-weight="800" fill="#FFFDF8" text-anchor="middle">CASA ERMELINDA FREITAS</text>
+  <text x="566" y="68" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#9FD6D7" text-anchor="middle">Fernando Pó · Palmela · Plioceno</text>
+
+  <rect x="188" y="143" width="234" height="17" fill="#FFFDF8" opacity="0.92"/>
+  <text x="194" y="154" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#104446">FERNANDO PÓ · 4 Gerações Femininas · &gt;1.500 Medalhas</text>
+
+  <!-- Perfil altitudinal -->
+  <rect x="180" y="174" width="500" height="90" fill="#F4EFE4"/>
+  <rect x="180" y="174" width="500" height="2" fill="#1A6466"/>
+  <text x="190" y="188" font-family="Inter Tight, sans-serif" font-size="8.0" font-weight="800" letter-spacing="0.7" fill="#104446">PLANÍCIE ARENOSA · AREIAS DO PLIOCENO E BRISAS DE DOIS ESTUÁRIOS</text>
+  <polygon points="186,256 194,246 295,224 410,226 520,232 610,236 668,240 674,256" fill="#DDD2BF" stroke="#4A4448" stroke-width="1.2"/>
+  <circle cx="285" cy="226" r="3.6" fill="#1A6466" stroke="#FFFDF8" stroke-width="1.3"/><text x="285" y="215" font-family="Inter Tight, sans-serif" font-size="7.6" font-weight="800" fill="#104446" text-anchor="middle">Serra Calcária Palmela</text><text x="285" y="223" font-family="Inter, sans-serif" font-size="6.8" fill="#4A4448" text-anchor="middle">Corredor de ventos costeiros</text><circle cx="445" cy="228" r="3.6" fill="#1A6466" stroke="#FFFDF8" stroke-width="1.3"/><text x="445" y="217" font-family="Inter Tight, sans-serif" font-size="7.6" font-weight="800" fill="#104446" text-anchor="middle">Brisas Sado / Tejo</text><text x="445" y="225" font-family="Inter, sans-serif" font-size="6.8" fill="#4A4448" text-anchor="middle">Moderação marítima fresca</text><circle cx="575" cy="234" r="3.6" fill="#1A6466" stroke="#FFFDF8" stroke-width="1.3"/><text x="575" y="223" font-family="Inter Tight, sans-serif" font-size="7.6" font-weight="800" fill="#104446" text-anchor="middle">Fernando Pó (~50 m)</text><text x="575" y="231" font-family="Inter, sans-serif" font-size="6.8" fill="#4A4448" text-anchor="middle">550+ ha de areias douradas</text>
+  <line x1="186" y1="256" x2="674" y2="256" stroke="#7A7276" stroke-width="0.9"/>
+</svg>

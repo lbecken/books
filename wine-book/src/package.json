@@ -6,7 +6,10 @@
   "scripts": {
     "diagrams": "python3 diagrams/part1.py && python3 diagrams/part2.py && python3 diagrams/ch32_crasto.py && python3 diagrams/part3_douro.py && python3 diagrams/part4_alentejo.py && python3 diagrams/part5_setubal.py && python3 diagrams/part6_7_ref.py",
     "build": "node build.cjs",
-    "preview": "node build.cjs --png=1,4-5,14-15,26-27,50-51,62-63,94-95,102-103,114-115,124-125,132 --scale=1.15"
+    "preview": "node build.cjs --png=1,4-5,14-15,26-27,50-51,62-63,94-95,102-103,114-115,124-125,132 --scale=1.15",
+    "diagrams:pt-br": "python3 diagrams-pt-br/part1.py && python3 diagrams-pt-br/part2.py && python3 diagrams-pt-br/ch32_crasto.py && python3 diagrams-pt-br/part3_douro.py && python3 diagrams-pt-br/part4_alentejo.py && python3 diagrams-pt-br/part5_setubal.py && python3 diagrams-pt-br/part6_7_ref.py",
+    "build:pt-br": "node build.cjs --manifest=book.pt-br.json",
+    "preview:pt-br": "node build.cjs --manifest=book.pt-br.json --png=1,4-5,6-7,14-15,26-27,46-47,68-69,94-95,102-103,114-115,122-123,132 --scale=1.15"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.2.0",

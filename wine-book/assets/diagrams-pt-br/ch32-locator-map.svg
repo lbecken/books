@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 264" width="100%">
+  <defs>
+    <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#305A75"/>
+      <stop offset="100%" stop-color="#4A7A99"/>
+    </linearGradient>
+    <linearGradient id="schistSlope" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAE0D0"/>
+      <stop offset="100%" stop-color="#D4C5AE"/>
+    </linearGradient>
+    <clipPath id="mapBox">
+      <rect x="180" y="0" width="500" height="168"/>
+    </clipPath>
+  </defs>
+
+  <!-- PAINEL ESQUERDO: Visão Geral de Portugal -->
+  <rect x="0" y="0" width="170" height="264" fill="#F4EFE4"/>
+  <rect x="0" y="0" width="170" height="3" fill="#7E1F2E"/>
+  <text x="12" y="21" font-family="Inter Tight, Inter, sans-serif" font-size="8.7" font-weight="800" letter-spacing="0.7" fill="#5E1420">PORTUGAL · 3 TERROIRS-CHAVE</text>
+
+  <!-- Silhueta de Portugal continental -->
+  <g transform="translate(34, 30) scale(1.03)">
+    <text x="-8" y="110" font-family="Inter, sans-serif" font-size="7.0" font-style="italic" fill="#35617D" opacity="0.72" transform="rotate(-82 -8 110)">OCEANO ATLÂNTICO</text>
+    <path d="M 38,6 L 58,4 L 78,12 L 96,10 L 106,20 L 100,44 L 90,56 L 94,76 L 86,98 L 92,118 L 86,144 L 92,166 L 80,192 L 82,208 L 62,212 L 32,214 L 22,206 L 26,188 L 32,168 L 28,150 L 18,142 L 26,128 L 16,122 L 24,104 L 20,86 L 28,62 L 32,36 Z"
+          fill="#FFFDF8" stroke="#8C7E70" stroke-width="1.35" stroke-linejoin="round"/>
+    <path d="M 30,136 L 88,126 L 86,144 L 92,166 L 80,192 L 32,188 L 32,168 L 28,150 Z" fill="#B89B5E" opacity="0.34"/>
+    <text x="58" y="164" font-family="Inter Tight, sans-serif" font-size="7.5" font-weight="700" fill="#6B5218" text-anchor="middle">Alentejo</text>
+    <path d="M 22,127 L 37,128 L 35,142 L 20,141 Z" fill="#4A8889" opacity="0.48"/>
+    <text x="50" y="138" font-family="Inter Tight, sans-serif" font-size="6.8" font-weight="700" fill="#175456">Setúbal</text>
+    <path d="M 48,30 L 97,27 L 94,45 L 48,46 Z" fill="#7E1F2E" opacity="0.84"/>
+    <path d="M 30,42 C 45,40 62,36 78,37 C 88,37 97,33 102,30" fill="none" stroke="#35617D" stroke-width="1.6"/>
+    <rect x="44" y="24" width="58" height="26" fill="none" stroke="#5E1420" stroke-width="1.3" stroke-dasharray="2.5 2"/>
+    <circle cx="67" cy="37" r="3.2" fill="#A97C2E" stroke="#FFFDF8" stroke-width="1"/>
+    <circle cx="26" cy="43" r="2.2" fill="#1C191C"/>
+    <text x="22" y="45" font-family="Inter, sans-serif" font-size="7.2" font-weight="600" fill="#1C191C" text-anchor="end">Porto</text>
+    <circle cx="22" cy="126" r="2.2" fill="#1C191C"/>
+    <text x="18" y="128" font-family="Inter, sans-serif" font-size="7.2" font-weight="600" fill="#1C191C" text-anchor="end">Lisboa</text>
+    <text x="73" y="20" font-family="Inter Tight, sans-serif" font-size="8" font-weight="800" fill="#5E1420" text-anchor="middle">DOURO</text>
+  </g>
+  <line x1="140" y1="58" x2="180" y2="42" stroke="#7E1F2E" stroke-width="0.95" stroke-dasharray="3 2.5"/>
+  <line x1="140" y1="82" x2="180" y2="140" stroke="#7E1F2E" stroke-width="0.95" stroke-dasharray="3 2.5"/>
+
+  <!-- PAINEL SUPERIOR DIREITO: Sub-regiões do Douro e Cima Corgo -->
+  <rect x="180" y="0" width="500" height="168" fill="#F6F1E7"/>
+  <g clip-path="url(#mapBox)">
+    <rect x="180" y="0" width="128" height="168" fill="#EBE3D5" opacity="0.58"/>
+    <rect x="308" y="0" width="214" height="168" fill="#F5ECEE" opacity="0.92"/>
+    <rect x="522" y="0" width="158" height="168" fill="#EFE8D9" opacity="0.62"/>
+    <rect x="180" y="0" width="500" height="3" fill="#7E1F2E"/>
+
+    <line x1="308" y1="3" x2="308" y2="168" stroke="#B8606E" stroke-width="0.9" stroke-dasharray="4 3"/>
+    <line x1="522" y1="3" x2="522" y2="168" stroke="#B8606E" stroke-width="0.9" stroke-dasharray="4 3"/>
+
+    <!-- Curvas de nível -->
+    <path d="M 326,40 Q 395,22 458,50 Q 484,63 432,78 Q 358,80 326,40 Z" fill="none" stroke="#D7C8BA" stroke-width="0.8"/>
+    <path d="M 348,47 Q 398,33 438,52 Q 454,61 422,70 Q 370,72 348,47 Z" fill="none" stroke="#D7C8BA" stroke-width="0.8"/>
+    <path d="M 212,118 Q 275,98 340,122" fill="none" stroke="#D7C8BA" stroke-width="0.8"/>
+    <path d="M 538,124 Q 600,108 660,132" fill="none" stroke="#D7C8BA" stroke-width="0.8"/>
+
+    <!-- Afluentes -->
+    <path d="M 288,3 C 290,40 296,70 302,104" fill="none" stroke="#35617D" stroke-width="1.3" opacity="0.65"/>
+    <path d="M 456,3 C 453,38 449,68 446,94" fill="none" stroke="#35617D" stroke-width="1.3" opacity="0.65"/>
+    <path d="M 522,3 C 524,42 520,72 520,101" fill="none" stroke="#35617D" stroke-width="1.5" opacity="0.7"/>
+    <path d="M 628,168 C 624,142 621,120 624,96" fill="none" stroke="#35617D" stroke-width="1.4" opacity="0.65"/>
+
+    <!-- Rio Douro principal -->
+    <path d="M 178,114 C 225,120 268,110 304,104 C 346,97 366,114 398,106 C 424,100 438,92 464,95 C 490,99 508,108 532,101 C 562,91 596,100 628,96 C 652,93 668,84 682,80"
+          fill="none" stroke="#C6DAE7" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 178,114 C 225,120 268,110 304,104 C 346,97 366,114 398,106 C 424,100 438,92 464,95 C 490,99 508,108 532,101 C 562,91 596,100 628,96 C 652,93 668,84 682,80"
+          fill="none" stroke="url(#riverGrad)" stroke-width="4.2" stroke-linecap="round"/>
+
+    <!-- Cabeçalhos das sub-regiões -->
+    <text x="244" y="21" font-family="Inter Tight, sans-serif" font-size="8.6" font-weight="800" letter-spacing="0.8" fill="#4A4448" text-anchor="middle">BAIXO CORGO</text>
+    <text x="244" y="32" font-family="Inter, sans-serif" font-size="7.0" fill="#7A7276" text-anchor="middle">Mais fresco · ~900 mm/ano</text>
+
+    <text x="415" y="21" font-family="Inter Tight, sans-serif" font-size="9.6" font-weight="800" letter-spacing="1" fill="#5E1420" text-anchor="middle">CIMA CORGO</text>
+    <text x="415" y="32" font-family="Inter, sans-serif" font-size="7.3" font-weight="600" fill="#7E1F2E" text-anchor="middle">Coração do Douro · ~630 mm/ano</text>
+
+    <text x="601" y="21" font-family="Inter Tight, sans-serif" font-size="8.6" font-weight="800" letter-spacing="0.8" fill="#4A4448" text-anchor="middle">DOURO SUPERIOR</text>
+    <text x="601" y="32" font-family="Inter, sans-serif" font-size="7.1" fill="#7A7276" text-anchor="middle">Seco e árido · &lt;450 mm/ano</text>
+
+    <!-- Rótulos dos rios -->
+    <text x="226" y="130" font-family="Inter, sans-serif" font-size="7.5" font-style="italic" font-weight="600" fill="#35617D">Rio Douro</text>
+    <text x="528" y="65" font-family="Inter, sans-serif" font-size="6.8" font-style="italic" fill="#35617D">R. Tua</text>
+    <text x="631" y="142" font-family="Inter, sans-serif" font-size="6.8" font-style="italic" fill="#35617D">R. Côa</text>
+
+    <!-- Cidades e quintas vizinhas -->
+    <circle cx="302" cy="104" r="3.4" fill="#1A1822"/>
+    <text x="298" y="120" font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#1C191C" text-anchor="end">Peso da Régua</text>
+
+    <circle cx="446" cy="94" r="3.4" fill="#1A1822"/>
+    <text x="454" y="91" font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#1C191C">Pinhão</text>
+
+    <circle cx="513" cy="113" r="2.6" fill="#7A7276"/>
+    <text x="513" y="126" font-family="Inter, sans-serif" font-size="7" fill="#4A4448" text-anchor="middle">Aciprestes (Cap. 3.1)</text>
+
+    <circle cx="628" cy="114" r="2.6" fill="#7A7276"/>
+    <text x="628" y="127" font-family="Inter, sans-serif" font-size="7" fill="#4A4448" text-anchor="middle">Ervamoira · CARM</text>
+
+    <circle cx="654" cy="92" r="2.6" fill="#7A7276"/>
+    <text x="652" y="79" font-family="Inter, sans-serif" font-size="7" fill="#4A4448" text-anchor="end">Quinta da Leda (Barca Velha)</text>
+
+    <!-- MARCADOR PRINCIPAL: QUINTA DO CRASTO -->
+    <circle cx="384" cy="90" r="11" fill="#7E1F2E" opacity="0.18"/>
+    <circle cx="384" cy="90" r="6" fill="#7E1F2E" stroke="#FFFDF8" stroke-width="1.8"/>
+    <circle cx="384" cy="90" r="2" fill="#A97C2E"/>
+    <line x1="384" y1="84" x2="384" y2="66" stroke="#5E1420" stroke-width="1.2"/>
+    <rect x="316" y="45" width="136" height="23" fill="#1A1822"/>
+    <text x="384" y="55.5" font-family="Inter Tight, sans-serif" font-size="8.3" font-weight="800" fill="#FFFDF8" text-anchor="middle">QUINTA DO CRASTO</text>
+    <text x="384" y="64.5" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#E5C787" text-anchor="middle">Gouvinhas · 41°10'N 7°38'O</text>
+
+    <!-- Escala e seta norte -->
+    <g transform="translate(194, 154)">
+      <line x1="0" y1="0" x2="54" y2="0" stroke="#4A4448" stroke-width="1.4"/>
+      <line x1="0" y1="-3" x2="0" y2="3" stroke="#4A4448" stroke-width="1.2"/>
+      <line x1="54" y1="-3" x2="54" y2="3" stroke="#4A4448" stroke-width="1.2"/>
+      <text x="27" y="-4" font-family="Inter Tight, sans-serif" font-size="7" font-weight="700" fill="#4A4448" text-anchor="middle">~20 km</text>
+    </g>
+    <g transform="translate(662, 152)">
+      <polygon points="0,-11 -4,-1 0,-3 4,-1" fill="#1C191C"/>
+      <text x="0" y="8" font-family="Inter Tight, sans-serif" font-size="7.5" font-weight="800" fill="#1C191C" text-anchor="middle">N</text>
+    </g>
+  </g>
+
+  <!-- PAINEL INFERIOR DIREITO: Perfil altitudinal voltado a sul -->
+  <rect x="180" y="176" width="500" height="88" fill="#F4EFE4"/>
+  <text x="192" y="190" font-family="Inter Tight, sans-serif" font-size="8.1" font-weight="800" letter-spacing="0.75" fill="#5E1420">PERFIL ALTITUDINAL DA QUINTA · MARGEM DIREITA (FACE SUL)</text>
+
+  <path d="M 192,251 L 246,251 L 256,244 L 276,244 L 284,237 L 308,237 L 318,229 L 348,229 L 360,221 L 394,221 L 408,213 L 444,213 L 464,207 L 506,207 L 528,201 L 576,201 L 614,197 L 668,197 L 668,251 Z"
+        fill="url(#schistSlope)" stroke="#8E7E6C" stroke-width="1"/>
+  <rect x="192" y="242" width="54" height="9" fill="#35617D" opacity="0.88"/>
+  <text x="219" y="238" font-family="Inter Tight, sans-serif" font-size="7" font-weight="700" fill="#35617D" text-anchor="middle">Rio Douro</text>
+  <text x="219" y="260" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#7A7276" text-anchor="middle">~100 m</text>
+
+  <path d="M 258,242 L 276,242 L 284,235 L 308,235 L 318,227 L 348,227 L 360,219 L 394,219 L 408,211 L 444,211 L 464,205 L 504,205"
+        fill="none" stroke="#7E1F2E" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="266" y1="254" x2="498" y2="254" stroke="#7E1F2E" stroke-width="1.1"/>
+  <line x1="266" y1="251.5" x2="266" y2="256.5" stroke="#7E1F2E" stroke-width="1.1"/>
+  <line x1="498" y1="251.5" x2="498" y2="256.5" stroke="#7E1F2E" stroke-width="1.1"/>
+  <text x="382" y="261.5" font-family="Inter Tight, sans-serif" font-size="7.1" font-weight="800" fill="#5E1420" text-anchor="middle">VINHAS VELHAS · 40 ha · 42 PARCELAS · 120–450 m</text>
+
+  <rect x="424" y="205" width="11" height="7" fill="#FFFDF8" stroke="#1C191C" stroke-width="0.9"/>
+  <polygon points="423,205 429.5,200 436,205" fill="#7E1F2E"/>
+  <text x="429.5" y="197.5" font-family="Inter, sans-serif" font-size="6.7" font-weight="700" fill="#1C191C" text-anchor="middle">Casa da Quinta</text>
+
+  <text x="592" y="216" font-family="Inter Tight, sans-serif" font-size="7.3" font-weight="700" fill="#4A4448" text-anchor="middle">Parcelas Altas e Frescas</text>
+  <text x="592" y="226" font-family="JetBrains Mono, monospace" font-size="7" fill="#7A7276" text-anchor="middle">até ~600 m</text>
+  <text x="592" y="237" font-family="Inter, sans-serif" font-size="6.8" fill="#7A7276" text-anchor="middle">Xisto Classe A</text>
+</svg>

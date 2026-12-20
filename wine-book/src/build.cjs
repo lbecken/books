@@ -20,7 +20,6 @@ const { chromium } = require('playwright');
 
 const SRC = __dirname;
 const ROOT = path.resolve(SRC, '..');
-const BUILD = path.join(SRC, 'build');
 const DIST = path.join(ROOT, 'dist');
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => {
@@ -30,10 +29,46 @@ const args = Object.fromEntries(process.argv.slice(2).map(a => {
 
 const manifestPath = args.manifest ? path.resolve(SRC, args.manifest) : path.join(SRC, 'book.json');
 const book = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+const LANG = book.lang || 'en-GB';
+const IS_PT = /^pt/i.test(LANG);
+const BUILD = path.join(SRC, book.buildDir || 'build');
+const PAGES_DIR = path.join(SRC, book.pagesDir || 'pages');
+const DIAGRAMS_DIR = path.resolve(ROOT, book.diagramsDir || path.join('assets', 'diagrams'));
 const rel = p => path.relative(BUILD, p).split(path.sep).join('/');
 
+const L = IS_PT ? {
+  part: 'Parte',
+  ref: 'Referência',
+  cover: 'Capa · Reserva',
+  front: 'Início · Dedicatória & Sumário',
+  contents: 'Sumário',
+  howToRead: 'Como Ler & Vocabulário do Vinho',
+  backCover: 'Contracapa · Saúde!',
+  refFull: 'Referência & Apêndices',
+} : {
+  part: 'Part',
+  ref: 'Reference',
+  cover: 'Cover · Reserva',
+  front: 'Front Matter · Dedication & Contents',
+  contents: 'Table of Contents',
+  howToRead: 'How to Read & Pronunciation Key',
+  backCover: 'Back Cover · Saúde!',
+  refFull: 'Reference & Appendices',
+};
+
 // Sequential Portuguese native castas, sub-regions & legal terms for the running foot ribbon
-const RIBBON_TRACK = [
+const RIBBON_TRACK = IS_PT ? [
+  ['CASTAS #01', 'TOURIGA NACIONAL', 'TOURIGA FRANCA', 'TINTA RORIZ', 'TINTA BARROCA', 'TINTO CÃO', 'TRINCADEIRA', 'SOUSÃO', 'TINTA AMARELA'],
+  ['CASTAS #09', 'ALICANTE BOUSCHET', 'ARAGONEZ', 'CASTELÃO (PERIQUITA)', 'BAGA', 'ALFROCHEIRO', 'JAEN', 'RUFETE', 'BASTARDO'],
+  ['CASTAS #17', 'TINTA FRANCISCA', 'MOURISCO TINTO', 'CORNIFESTO', 'TINTA CARVALHA', 'DONZELINHO TINTO', 'MALVASIA PRETA', 'TINTA MIÚDA', 'RAMISCO'],
+  ['CASTAS #25', 'ENCRUZADO', 'VIOSINHO', 'VERDELHO', 'RABIGATO', 'GOUVEIO', 'ARINTO', 'ANTÃO VAZ', 'ALVARINHO'],
+  ['CASTAS #33', 'CÓDEGA DO LARINHO', 'ROUPEIRO', 'FERNÃO PIRES', 'BICAL', 'SERCIAL', 'LOUREIRO', 'TRAJADURA', 'FOLGAZÃO'],
+  ['DOURO #41', 'DOC DOURO 1756', 'BAIXO CORGO', 'CIMA CORGO', 'DOURO SUPERIOR', 'XISTO VERTICAL', 'SOCALCOS', 'BENEFÍCIO A', 'MARCO POMBALINO'],
+  ['ALENTEJO #49', 'DOC ALENTEJO', 'PORTALEGRE', 'BORBA', 'ESTREMOZ', 'ÉVORA', 'REGUENGOS', 'VIDIGUEIRA', 'MONTADO DE SOBRO'],
+  ['SETÚBAL #57', 'PENÍNSULA DE SETÚBAL', 'PALMELA DOC', 'SERRA DA ARRÁBIDA', 'AREIAS DE FERNANDO PÓ', 'CALCÁRIO', 'AZEITÃO', 'ESTUÁRIO DO SADO', 'BRISA ATLÂNTICA'],
+  ['ADEGA #65', 'LAGAR DE MÁRMORE', 'PISA A PÉ', 'REMONTAGEM', 'BARRICA 225 L', 'QUERCUS PETRAEA', 'QUERCUS ALBA', 'TONEL 3500 L', 'TALHA DE BARRO'],
+  ['LEI #73', 'VINHO REGIONAL (IG)', 'DOC / DOP', 'SELO DE GARANTIA', 'RESERVA (+0,5%)', 'GRANDE RESERVA (+1%)', 'GARRAFEIRA (30 M)', 'VINHAS VELHAS', 'NÃO FILTRADO'],
+] : [
   ['CASTAS #01', 'TOURIGA NACIONAL', 'TOURIGA FRANCA', 'TINTA RORIZ', 'TINTA BARROCA', 'TINTO CÃO', 'TRINCADEIRA', 'SOUSÃO', 'TINTA AMARELA'],
   ['CASTAS #09', 'ALICANTE BOUSCHET', 'ARAGONEZ', 'CASTELÃO (PERIQUITA)', 'BAGA', 'ALFROCHEIRO', 'JAEN', 'RUFETE', 'BASTARDO'],
   ['CASTAS #17', 'TINTA FRANCISCA', 'MOURISCO TINTO', 'CORNIFESTO', 'TINTA CARVALHA', 'DONZELINHO TINTO', 'MALVASIA PRETA', 'TINTA MIÚDA', 'RAMISCO'],
@@ -49,21 +84,21 @@ const RIBBON_TRACK = [
 function expand(html, fileDir) {
   html = html.replace(/<include\s+src="([^"]+)"\s*(?:\/>|><\/include>)/g, (_, src) => {
     const p = src.startsWith('@dg/')
-      ? path.join(ROOT, 'assets', 'diagrams', src.slice(4))
+      ? path.join(DIAGRAMS_DIR, src.slice(4))
       : path.resolve(fileDir, src);
-    if (!fs.existsSync(p)) throw new Error(`SVG include not found: ${src}`);
+    if (!fs.existsSync(p)) throw new Error(`SVG include not found: ${src} (${p})`);
     return fs.readFileSync(p, 'utf8').replace(/<\?xml[^>]*\?>/, '');
   });
   html = html.replace(/@img\//g, rel(path.join(ROOT, 'assets', 'images')) + '/');
   html = html.replace(/@ill\//g, rel(path.join(ROOT, 'assets', 'illustrations')) + '/');
-  html = html.replace(/@dg\//g, rel(path.join(ROOT, 'assets', 'diagrams')) + '/');
+  html = html.replace(/@dg\//g, rel(DIAGRAMS_DIR) + '/');
   return html;
 }
 
 fs.mkdirSync(BUILD, { recursive: true });
 fs.mkdirSync(DIST, { recursive: true });
 
-const shell = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+const shell = `<!doctype html><html lang="${LANG}"><head><meta charset="utf-8">
 <title>${book.title}</title>
 <link rel="stylesheet" href="../styles/fonts.css">
 <link rel="stylesheet" href="../styles/tokens.css">
@@ -80,7 +115,7 @@ const only = args.only ? new Set(String(args.only).split(',')) : null;
 for (const part of book.parts) {
   if (only && !only.has(part.id)) continue;
   for (const f of part.files) {
-    const fp = path.join(SRC, 'pages', f);
+    const fp = path.join(PAGES_DIR, f);
     if (!fs.existsSync(fp)) throw new Error(`Page file not found: ${fp}`);
     const html = expand(fs.readFileSync(fp, 'utf8'), path.dirname(fp));
     const tpl = document.createElement('div');
@@ -145,8 +180,8 @@ pages.forEach((pg) => {
     const ch = pg.getAttribute('data-chapter') || '';
     const tag = pg.getAttribute('data-meta') || '';
 
-    const rawPartLabel = partn >= 1 && partn <= 6 ? `<span class="p">Part ${partn}</span> · ${pt}` :
-                         partn === 7 ? `<span class="p">Reference</span> · ${pt}` : pt;
+    const rawPartLabel = partn >= 1 && partn <= 6 ? `<span class="p">${L.part} ${partn}</span> · ${pt}` :
+                         partn === 7 ? (pt && pt !== L.ref ? `<span class="p">${L.ref}</span> · ${pt}` : `<span class="p">${L.ref}</span>`) : pt;
     const partTarget = partn >= 1 && partn <= 7 ? partToId[partn] : (hasContents ? 'contents' : null);
     const partLabel = partTarget && pg.id !== partTarget
       ? `<a href="#${partTarget}">${rawPartLabel}</a>`
@@ -198,7 +233,7 @@ document.querySelectorAll('[data-toc-auto]').forEach(nav => {
     const inPart = pages.filter(pg => Number(pg.getAttribute('data-part')) === part.num);
     if (!inPart.length) continue;
     const first = inPart[0];
-    const label = part.num >= 1 && part.num <= 6 ? `Part ${part.num} · ${part.title}` : part.title;
+    const label = part.num >= 1 && part.num <= 6 ? `${L.part} ${part.num} · ${part.title}` : part.title;
     rows.push(`<a class="toc-row l1" data-part="${part.num}" href="#${first.id}"><span class="t">${label}</span><span class="dots"></span><span class="n">${first.getAttribute('data-n')}</span></a>`);
     for (const pg of inPart) {
       const t = pg.getAttribute('data-toc');
@@ -236,8 +271,8 @@ document.querySelectorAll('.next-card').forEach(card => {
     targetId = innerA.getAttribute('href').slice(1);
   } else {
     const tagTxt = card.querySelector('.nc-tag')?.textContent || '';
-    const cm = tagTxt.match(/\bCh\.?\s*(\d+\.\d+)\b/i);
-    const pm = tagTxt.match(/\bPart\s+([1-7])\b/i);
+    const cm = tagTxt.match(/\b(?:Ch|Cap)\.?\s*(\d+\.\d+)\b/i);
+    const pm = tagTxt.match(/\bPart(?:e)?\s+([1-7])\b/i);
     if (cm && chapToId[cm[1]]) targetId = chapToId[cm[1]];
     else if (pm && partToId[Number(pm[1])]) targetId = partToId[Number(pm[1])];
   }
@@ -260,8 +295,8 @@ document.querySelectorAll('.next-card').forEach(card => {
   card.parentNode.replaceChild(linkCard, card);
 });
 
-// Auto-link remaining inline text references ("Part N", "Chapter X.Y", "Ch. X.Y") across all pages
-const INLINE_REF_RE = /\b(?:Part\s+([1-7])|(?:Chapter|Ch\.?)\s*(\d+\.\d+))\b/g;
+// Auto-link remaining inline text references ("Part/Parte N", "Chapter/Capítulo/Cap./Ch. X.Y") across all pages
+const INLINE_REF_RE = /\b(?:Part(?:e)?\s+([1-7])|(?:Chapter|Cap[íi]tulo|Cap\.?|Ch\.?)\s*(\d+\.\d+))\b/g;
 let autoLinkedCount = 0;
 
 function autoLinkNode(node, currentPageNum) {
@@ -527,38 +562,38 @@ const justifyFn = () => {
       const n = Number(pg.getAttribute('data-n'));
       const id = pg.id;
       const toc = pg.getAttribute('data-toc');
-      const isOpener = pg.classList.contains('opener-left') || pg.classList.contains('part-opener') || (toc && /^Part \d/i.test(toc));
+      const isOpener = pg.classList.contains('opener-left') || pg.classList.contains('part-opener') || (toc && /^(?:Part|Parte)\s+\d/i.test(toc));
       const partNum = Number(pg.getAttribute('data-part'));
       const partTitle = pg.dataset.partTitle || '';
 
       if (id === 'cover') {
-        outlineTree.push({ title: 'Cover · Reserva', page: n, children: [] });
+        outlineTree.push({ title: L.cover, page: n, children: [] });
         continue;
       }
       if (id === 'dedication') {
-        currentPart = { title: 'Front Matter · Dedication & Contents', page: n, children: [] };
+        currentPart = { title: L.front, page: n, children: [] };
         outlineTree.push(currentPart);
         continue;
       }
       if (id === 'contents') {
-        if (currentPart) currentPart.children.push({ title: 'Table of Contents', page: n });
+        if (currentPart) currentPart.children.push({ title: L.contents, page: n });
         continue;
       }
       if (id === 'how-to-read') {
-        if (currentPart) currentPart.children.push({ title: 'How to Read & Pronunciation Key', page: n });
+        if (currentPart) currentPart.children.push({ title: L.howToRead, page: n });
         continue;
       }
       if (id === 'back-cover') {
-        outlineTree.push({ title: 'Back Cover · Saúde!', page: n, children: [] });
+        outlineTree.push({ title: L.backCover, page: n, children: [] });
         continue;
       }
       if (isOpener) {
-        currentPart = { title: (toc || `Part ${partNum} · ${partTitle}`).replace(/\s+/g, ' ').trim(), page: n, children: [] };
+        currentPart = { title: (toc || `${L.part} ${partNum} · ${partTitle}`).replace(/\s+/g, ' ').trim(), page: n, children: [] };
         outlineTree.push(currentPart);
         continue;
       }
-      if (partNum === 7 && (!currentPart || !currentPart.title.startsWith('Part 7'))) {
-        currentPart = { title: `Part 7 · ${partTitle || 'Reference & Appendices'}`, page: n, children: [] };
+      if (partNum === 7 && (!currentPart || !currentPart.title.startsWith(`${L.part} 7`))) {
+        currentPart = { title: `${L.part} 7 · ${L.refFull}`, page: n, children: [] };
         outlineTree.push(currentPart);
       }
       if (toc && currentPart) {
@@ -584,6 +619,7 @@ const justifyFn = () => {
       book.author || '',
       book.subject || '',
       outlineFile,
+      LANG,
     ], { stdio: 'inherit' });
     console.log(`PDF written: ${path.relative(ROOT, pdfPath)} (${(fs.statSync(pdfPath).size / 1e6).toFixed(2)} MB)`);
   }

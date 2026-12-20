@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 158" width="100%">
+  <defs>
+    <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7E1F2E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#7E1F2E" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="570" height="158" fill="#F4EFE4"/>
+  <rect x="0" y="0" width="570" height="2.6" fill="#7E1F2E"/>
+  <text x="14" y="17" font-family="Inter Tight, sans-serif" font-size="8.5" font-weight="800" letter-spacing="0.75" fill="#5E1420">CURVA DE EVOLUÇÃO NA ADEGA E DECANTAÇÃO (ANOS APÓS A SAFRA)</text>
+
+  <rect x="30.0" y="25" width="80.9" height="107" fill="#E8E1D5" opacity="0.72"/>
+  <rect x="110.9" y="25" width="97.1" height="107" fill="#F2E7E5" opacity="0.62"/>
+  <rect x="208.1" y="25" width="210.4" height="107" fill="#F5ECEE" opacity="0.96"/>
+  <rect x="418.5" y="25" width="129.5" height="107" fill="#F8F2E4" opacity="0.78"/>
+
+  <text x="70.5" y="36" font-family="Inter Tight, sans-serif" font-size="6.8" font-weight="800" fill="#7A7276" text-anchor="middle">ADEGA</text>
+  <text x="159.5" y="36" font-family="Inter Tight, sans-serif" font-size="7" font-weight="800" fill="#7E1F2E" text-anchor="middle">JUVENTUDE</text>
+  <text x="313.3" y="36" font-family="Inter Tight, sans-serif" font-size="7.4" font-weight="800" fill="#5E1420" text-anchor="middle">★ JANELA DE AUGE E HARMONIA</text>
+  <text x="483.2" y="36" font-family="Inter Tight, sans-serif" font-size="6.9" font-weight="800" fill="#755114" text-anchor="middle">MATURIDADE TERCIÁRIA</text>
+
+  <line x1="30" y1="132" x2="548" y2="132" stroke="#4A4448" stroke-width="1"/>
+  <line x1="30.0" y1="132" x2="30.0" y2="137" stroke="#7A7276" stroke-width="1"/><text x="30.0" y="148" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#4A4448" text-anchor="middle">Safra</text><line x1="94.8" y1="132" x2="94.8" y2="137" stroke="#7A7276" stroke-width="1"/><text x="94.8" y="148" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#4A4448" text-anchor="middle">+2 anos</text><line x1="159.5" y1="132" x2="159.5" y2="137" stroke="#7A7276" stroke-width="1"/><text x="159.5" y="148" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#4A4448" text-anchor="middle">+4 anos</text><line x1="224.2" y1="132" x2="224.2" y2="137" stroke="#7A7276" stroke-width="1"/><text x="224.2" y="148" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#4A4448" text-anchor="middle">+6 anos</text><line x1="289.0" y1="132" x2="289.0" y2="137" stroke="#7A7276" stroke-width="1"/><text x="289.0" y="148" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#4A4448" text-anchor="middle">+8 anos</text><line x1="353.8" y1="132" x2="353.8" y2="137" stroke="#7A7276" stroke-width="1"/><text x="353.8" y="148" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#4A4448" text-anchor="middle">+10 anos</text><line x1="418.5" y1="132" x2="418.5" y2="137" stroke="#7A7276" stroke-width="1"/><text x="418.5" y="148" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#4A4448" text-anchor="middle">+12 anos</text><line x1="483.2" y1="132" x2="483.2" y2="137" stroke="#7A7276" stroke-width="1"/><text x="483.2" y="148" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#4A4448" text-anchor="middle">+14 anos</text><line x1="548.0" y1="132" x2="548.0" y2="137" stroke="#7A7276" stroke-width="1"/><text x="548.0" y="148" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#4A4448" text-anchor="middle">+16 anos</text>
+
+  <path d="M 30.0,128 C 54.3,128 54.3,122 78.6,122 C 94.8,122 94.8,112 110.9,112 C 135.2,112 135.2,88 159.5,88 C 191.9,88 191.9,62 224.2,62 C 256.6,62 256.6,52 289.0,52 C 321.4,52 321.4,50 353.8,50 C 386.1,50 386.1,55 418.5,55 C 450.9,55 450.9,65 483.2,65 C 515.6,65 515.6,76 548.0,76 L 548.0,132 L 30.0,132 Z" fill="url(#curveFill)"/>
+  <path d="M 30.0,128 C 54.3,128 54.3,122 78.6,122 C 94.8,122 94.8,112 110.9,112 C 135.2,112 135.2,88 159.5,88 C 191.9,88 191.9,62 224.2,62 C 256.6,62 256.6,52 289.0,52 C 321.4,52 321.4,50 353.8,50 C 386.1,50 386.1,55 418.5,55 C 450.9,55 450.9,65 483.2,65 C 515.6,65 515.6,76 548.0,76" fill="none" stroke="#7E1F2E" stroke-width="2.6" stroke-linecap="round"/>
+
+  <circle cx="110.9" cy="112" r="3.5" fill="#1A1822" stroke="#FFFDF8" stroke-width="1.3"/>
+  <text x="116.9" y="118" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#1A1822">Lançamento sem filtração</text>
+
+  <circle cx="166.0" cy="84" r="3.2" fill="#7E1F2E" stroke="#FFFDF8" stroke-width="1.2"/>
+  <text x="166.0" y="100" font-family="Inter, sans-serif" font-size="6.9" font-weight="600" fill="#5E1420" text-anchor="middle">Decantar 60 min</text>
+
+  <circle cx="327.8" cy="50.5" r="4.2" fill="#A97C2E" stroke="#5E1420" stroke-width="1.6"/>
+  <text x="327.8" y="69" font-family="Inter, sans-serif" font-size="7.2" font-weight="700" fill="#5E1420" text-anchor="middle">Auge complexo (ex.: 2015–2019 hoje)</text>
+
+  <circle cx="483.2" cy="65" r="3.2" fill="#755114" stroke="#FFFDF8" stroke-width="1.2"/>
+  <text x="483.2" y="84" font-family="Inter, sans-serif" font-size="6.9" font-weight="600" fill="#755114" text-anchor="middle">Em pé 24 h · decantar</text>
+  <text x="483.2" y="94" font-family="Inter, sans-serif" font-size="6.9" font-weight="600" fill="#755114" text-anchor="middle">com cuidado do depósito</text>
+</svg>

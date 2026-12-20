@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 264" width="100%">
+  
+  <rect x="0" y="0" width="170" height="264" fill="#F4EFE4"/>
+  <rect x="0" y="0" width="170" height="3" fill="#8A651A"/>
+  <text x="12" y="21" font-family="Inter Tight, Inter, sans-serif" font-size="8.5" font-weight="800" letter-spacing="0.7" fill="#5E4410">PORTUGAL · ALENTEJO DOC</text>
+  <g transform="translate(34, 30) scale(1.03)">
+    <text x="-8" y="110" font-family="Inter, sans-serif" font-size="7.0" font-style="italic" fill="#35617D" opacity="0.72" transform="rotate(-82 -8 110)">OCEANO ATLÂNTICO</text>
+    <path d="M 38,6 L 58,4 L 78,12 L 96,10 L 106,20 L 100,44 L 90,56 L 94,76 L 86,98 L 92,118 L 86,144 L 92,166 L 80,192 L 82,208 L 62,212 L 32,214 L 22,206 L 26,188 L 32,168 L 28,150 L 18,142 L 26,128 L 16,122 L 24,104 L 20,86 L 28,62 L 32,36 Z"
+          fill="#FFFDF8" stroke="#8C7E70" stroke-width="1.35" stroke-linejoin="round"/>
+    <path d="M 30,136 L 88,126 L 86,144 L 92,166 L 80,192 L 32,188 L 32,168 L 28,150 Z" fill="#8A651A" opacity="0.78"/>
+    <text x="58" y="164" font-family="Inter Tight, sans-serif" font-size="7.4" font-weight="700" fill="#FFFDF8" text-anchor="middle">Alentejo</text>
+    <path d="M 22,127 L 37,128 L 35,142 L 20,141 Z" fill="#1A6466" opacity="0.34"/>
+    <text x="51" y="138" font-family="Inter Tight, sans-serif" font-size="6.7" font-weight="700" fill="#175456">Setúbal</text>
+    <path d="M 48,30 L 97,27 L 94,45 L 48,46 Z" fill="#7E1F2E" opacity="0.28"/>
+    <path d="M 30,42 C 45,40 62,36 78,37 C 88,37 97,33 102,30" fill="none" stroke="#35617D" stroke-width="1.5"/>
+    <circle cx="62" cy="158" r="4.0" fill="#A97C2E" stroke="#FFFDF8" stroke-width="1.3"/>
+    <circle cx="26" cy="43" r="2.1" fill="#1C191C"/>
+    <text x="22" y="45" font-family="Inter, sans-serif" font-size="7.1" font-weight="600" fill="#1C191C" text-anchor="end">Porto</text>
+    <circle cx="22" cy="126" r="2.1" fill="#1C191C"/>
+    <text x="18" y="128" font-family="Inter, sans-serif" font-size="7.1" font-weight="600" fill="#1C191C" text-anchor="end">Lisboa</text>
+    <text x="73" y="20" font-family="Inter Tight, sans-serif" font-size="7.8" font-weight="800" fill="#5E1420" text-anchor="middle">DOURO</text>
+  </g>
+  <line x1="126" y1="168" x2="180" y2="54" stroke="#8A651A" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+  <line x1="126" y1="210" x2="180" y2="152" stroke="#8A651A" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+
+  <rect x="180" y="0" width="500" height="168" fill="#F5EFE2"/>
+  <rect x="180" y="0" width="500" height="3" fill="#8A651A"/>
+  <!-- Planalto ondulado do Alentejo -->
+  <path d="M 225,18 L 598,12 L 642,76 L 628,154 L 250,158 L 210,112 Z" fill="#F6F0E0" stroke="#C8B692" stroke-width="1.2"/>
+  <!-- Rio Guadiana e Lago do Alqueva a leste -->
+  <path d="M 572,18 C 562,62 548,96 544,158" fill="none" stroke="#C6DAE7" stroke-width="7"/>
+  <path d="M 572,18 C 562,62 548,96 544,158" fill="none" stroke="#35617D" stroke-width="2.1"/>
+  <text x="556" y="74" font-family="Inter, sans-serif" font-size="6.5" font-style="italic" fill="#35617D" transform="rotate(-78 556 74)">Guadiana / Alqueva</text>
+  <text x="192" y="21" font-family="Inter Tight, sans-serif" font-size="8.4" font-weight="800" letter-spacing="0.8" fill="#5E4410">ALENTEJO · OITO SUB-REGIÕES DOC</text>
+  <text x="668" y="21" font-family="Inter Tight, sans-serif" font-size="7.2" font-weight="700" fill="#7A7276" text-anchor="end">ESPANHA →</text>
+  <text x="192" y="88" font-family="Inter, sans-serif" font-size="6.8" font-style="italic" fill="#35617D">← Atlântico (70 km)</text>
+
+  <circle cx="478" cy="30" r="2.2" fill="#7A7276"/><text x="478" y="25" font-family="Inter Tight, sans-serif" font-size="6.9" font-weight="700" fill="#4A4448" text-anchor="middle">PORTALEGRE</text><text x="478" y="39" font-family="Inter, sans-serif" font-size="6.1" fill="#7A7276" text-anchor="middle">Granito 500–700 m</text><circle cx="352" cy="82" r="2.2" fill="#7A7276"/><text x="352" y="77" font-family="Inter Tight, sans-serif" font-size="6.9" font-weight="700" fill="#4A4448" text-anchor="middle">ÉVORA</text><text x="352" y="91" font-family="Inter, sans-serif" font-size="6.1" fill="#7A7276" text-anchor="middle">Planície Granítica</text><circle cx="376" cy="126" r="2.2" fill="#7A7276"/><text x="376" y="121" font-family="Inter Tight, sans-serif" font-size="6.9" font-weight="700" fill="#4A4448" text-anchor="middle">VIDIGUEIRA</text><text x="376" y="135" font-family="Inter, sans-serif" font-size="6.1" fill="#7A7276" text-anchor="middle">Escarpa Fresca</text><circle cx="592" cy="126" r="2.2" fill="#7A7276"/><text x="592" y="121" font-family="Inter Tight, sans-serif" font-size="6.9" font-weight="700" fill="#4A4448" text-anchor="middle">GRANJA-AMARELEJA</text><text x="592" y="135" font-family="Inter, sans-serif" font-size="6.1" fill="#7A7276" text-anchor="middle">Calor Extremo</text><circle cx="462" cy="146" r="2.2" fill="#7A7276"/><text x="462" y="141" font-family="Inter Tight, sans-serif" font-size="6.9" font-weight="700" fill="#4A4448" text-anchor="middle">MOURA / BEJA</text><text x="462" y="155" font-family="Inter, sans-serif" font-size="6.1" fill="#7A7276" text-anchor="middle">Xisto-Argila</text>
+
+  <!-- Marcador da propriedade -->
+  <circle cx="488" cy="114" r="11" fill="#8A651A" opacity="0.24"/>
+  <circle cx="488" cy="114" r="5.5" fill="#8A651A" stroke="#FFFDF8" stroke-width="1.8"/>
+  <rect x="410" y="77" width="156" height="26" fill="#1A1822"/>
+  <text x="488" y="89" font-family="Inter Tight, sans-serif" font-size="8.0" font-weight="800" fill="#FFFDF8" text-anchor="middle">HERDADE DO ESPORÃO</text>
+  <text x="488" y="98" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#E3C787" text-anchor="middle">Reguengos de Monsaraz · DOC Alentejo</text>
+
+  <rect x="188" y="143" width="234" height="17" fill="#FFFDF8" opacity="0.92"/>
+  <text x="194" y="154" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#5E4410">REGUENGOS · 100% Orgânico (2019) · 1.840 ha</text>
+
+  <!-- Perfil altitudinal -->
+  <rect x="180" y="174" width="500" height="90" fill="#F4EFE4"/>
+  <rect x="180" y="174" width="500" height="2" fill="#8A651A"/>
+  <text x="190" y="188" font-family="Inter Tight, sans-serif" font-size="8.0" font-weight="800" letter-spacing="0.7" fill="#5E4410">PERFIL DA PROPRIEDADE · 1.840 HA INTACTOS DESDE 1267</text>
+  <polygon points="186,256 196,236 295,224 405,214 515,224 605,234 668,244 674,256" fill="#DDD2BF" stroke="#4A4448" stroke-width="1.2"/>
+  <circle cx="275" cy="226" r="3.6" fill="#8A651A" stroke="#FFFDF8" stroke-width="1.3"/><text x="275" y="215" font-family="Inter Tight, sans-serif" font-size="7.6" font-weight="800" fill="#5E4410" text-anchor="middle">Parcelas Granito (~240 m)</text><text x="275" y="223" font-family="Inter, sans-serif" font-size="6.8" fill="#4A4448" text-anchor="middle">Frescor mineral aromático</text><circle cx="430" cy="216" r="3.6" fill="#8A651A" stroke="#FFFDF8" stroke-width="1.3"/><text x="430" y="205" font-family="Inter Tight, sans-serif" font-size="7.6" font-weight="800" fill="#5E4410" text-anchor="middle">Torre do Esporão (1457)</text><text x="430" y="213" font-family="Inter, sans-serif" font-size="6.8" fill="#4A4448" text-anchor="middle">Xisto-argila · orgânico</text><circle cx="600" cy="234" r="3.6" fill="#8A651A" stroke="#FFFDF8" stroke-width="1.3"/><text x="600" y="223" font-family="Inter Tight, sans-serif" font-size="7.6" font-weight="800" fill="#5E4410" text-anchor="middle">Margem do Alqueva</text><text x="600" y="231" font-family="Inter, sans-serif" font-size="6.8" fill="#4A4448" text-anchor="middle">Resfriamento microclimático</text>
+  <line x1="186" y1="256" x2="674" y2="256" stroke="#7A7276" stroke-width="0.9"/>
+</svg>

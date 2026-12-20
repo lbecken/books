@@ -240,6 +240,7 @@ def main():
     author = args[2] if len(args) > 2 else ""
     subject = args[3] if len(args) > 3 else ""
     outline_json = args[4] if len(args) > 4 else ""
+    lang = args[5] if len(args) > 5 and args[5] else "en-GB"
 
     with pikepdf.open(path, allow_overwriting_input=True) as pdf:
         with pdf.open_metadata() as meta:
@@ -248,7 +249,8 @@ def main():
                 meta["dc:creator"] = [author]
             if subject:
                 meta["dc:description"] = subject
-            meta["dc:language"] = ["en-GB"]
+            meta["dc:language"] = [lang]
+        pdf.Root.Lang = pikepdf.String(lang)
         pdf.docinfo["/Title"] = title
         if author:
             pdf.docinfo["/Author"] = author

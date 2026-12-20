@@ -1,0 +1,110 @@
+{
+  "title": "Reserva: Um Retrato de Portugal em Doze Grandes Vinhos Tintos",
+  "author": "Edição Especial de Presente",
+  "subject": "Vinhedos, Castas Nativas, Arte de Adega e Doze Vinhos Tintos Portugueses de Referência no Douro, Alentejo e Península de Setúbal",
+  "lang": "pt-BR",
+  "pagesDir": "pages-pt-br",
+  "diagramsDir": "assets/diagrams-pt-br",
+  "buildDir": "build-pt-br",
+  "output": "reserva-vinhos-portugueses-pt-br.pdf",
+  "parts": [
+    {
+      "num": 0,
+      "id": "front",
+      "title": "Início",
+      "files": [
+        "00-front/cover.html",
+        "00-front/title-dedication.html",
+        "00-front/contents.html",
+        "00-front/how-to-read.html"
+      ]
+    },
+    {
+      "num": 1,
+      "id": "p1",
+      "title": "Portugal",
+      "files": [
+        "01-portugal/opener.html",
+        "01-portugal/ch11-history.html",
+        "01-portugal/ch12-geography.html",
+        "01-portugal/ch13-market-cork.html",
+        "01-portugal/ch14-decoding-bottle.html",
+        "01-portugal/ch15-three-terroirs.html"
+      ]
+    },
+    {
+      "num": 2,
+      "id": "p2",
+      "title": "A Arte",
+      "files": [
+        "02-craft/opener.html",
+        "02-craft/ch21-castas-douro.html",
+        "02-craft/ch22-castas-south.html",
+        "02-craft/ch23-why-not-merlot.html",
+        "02-craft/ch24-harvest-to-vat.html",
+        "02-craft/ch25-oak-time.html",
+        "02-craft/ch26-serving-pairing.html"
+      ]
+    },
+    {
+      "num": 3,
+      "id": "p3",
+      "title": "O Douro",
+      "files": [
+        "03-douro/opener.html",
+        "03-douro/quinta-dos-aciprestes.html",
+        "03-douro/quinta-do-crasto.html",
+        "03-douro/duas-quintas.html",
+        "03-douro/carm-grande-reserva.html",
+        "03-douro/barca-velha.html"
+      ]
+    },
+    {
+      "num": 4,
+      "id": "p4",
+      "title": "O Alentejo",
+      "files": [
+        "04-alentejo/opener.html",
+        "04-alentejo/esporao-reserva.html",
+        "04-alentejo/quinta-do-carmo.html",
+        "04-alentejo/marques-de-borba.html",
+        "04-alentejo/herdade-dos-grous.html",
+        "04-alentejo/pera-manca.html"
+      ]
+    },
+    {
+      "num": 5,
+      "id": "p5",
+      "title": "Setúbal",
+      "files": [
+        "05-setubal/opener.html",
+        "05-setubal/quinta-da-bacalhoa.html",
+        "05-setubal/dona-ermelinda.html"
+      ]
+    },
+    {
+      "num": 6,
+      "id": "p6",
+      "title": "Além dos Doze",
+      "files": [
+        "06-beyond/opener.html",
+        "06-beyond/ch61-soulmates.html",
+        "06-beyond/ch62-new-regions.html",
+        "06-beyond/ch63-buying-nl.html",
+        "06-beyond/ch64-tasting-log.html"
+      ]
+    },
+    {
+      "num": 7,
+      "id": "p7",
+      "title": "Referência",
+      "files": [
+        "07-reference/master-matrix.html",
+        "07-reference/vintage-chart.html",
+        "07-reference/glossary.html",
+        "07-reference/sources-credits.html",
+        "07-reference/back-cover.html"
+      ]
+    }
+  ]
+}

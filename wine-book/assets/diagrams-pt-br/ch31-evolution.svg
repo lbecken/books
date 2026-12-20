@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 158" width="100%">
+  <defs>
+    <linearGradient id="cg_ch31_evolution_svg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7E1F2E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#7E1F2E" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="570" height="158" fill="#F4EFE4"/>
+  <rect x="0" y="0" width="570" height="2.6" fill="#7E1F2E"/>
+  <text x="14" y="17" font-family="Inter Tight, sans-serif" font-size="8.5" font-weight="800" letter-spacing="0.75" fill="#5E1420">CURVA DE EVOLUÇÃO NA ADEGA E DECANTAÇÃO (ANOS APÓS A SAFRA)</text>
+
+  <rect x="30.0" y="25" width="69.1" height="107" fill="#E8E1D5" opacity="0.72"/>
+  <rect x="99.1" y="25" width="69.1" height="107" fill="#F2E7E5" opacity="0.62"/>
+  <rect x="168.1" y="25" width="224.5" height="107" fill="#F5ECEE" opacity="0.96"/>
+  <rect x="392.6" y="25" width="155.4" height="107" fill="#F8F2E4" opacity="0.78"/>
+
+  <text x="64.5" y="36" font-family="Inter Tight, sans-serif" font-size="6.7" font-weight="800" fill="#7A7276" text-anchor="middle">ADEGA</text>
+  <text x="133.6" y="36" font-family="Inter Tight, sans-serif" font-size="6.6" font-weight="800" fill="#7E1F2E" text-anchor="middle">JUVENTUDE</text>
+  <text x="280.4" y="36" font-family="Inter Tight, sans-serif" font-size="7.3" font-weight="800" fill="#5E1420" text-anchor="middle">★ JANELA DE AUGE E HARMONIA</text>
+  <text x="470.3" y="36" font-family="Inter Tight, sans-serif" font-size="6.8" font-weight="800" fill="#755114" text-anchor="middle">MATURIDADE</text>
+
+  <line x1="30" y1="132" x2="548" y2="132" stroke="#4A4448" stroke-width="1"/>
+  <line x1="30.0" y1="132" x2="30.0" y2="137" stroke="#7A7276" stroke-width="1"/><text x="30.0" y="148" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#4A4448" text-anchor="middle">Safra</text><line x1="99.1" y1="132" x2="99.1" y2="137" stroke="#7A7276" stroke-width="1"/><text x="99.1" y="148" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#4A4448" text-anchor="middle">+2 anos</text><line x1="168.1" y1="132" x2="168.1" y2="137" stroke="#7A7276" stroke-width="1"/><text x="168.1" y="148" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#4A4448" text-anchor="middle">+4 anos</text><line x1="237.2" y1="132" x2="237.2" y2="137" stroke="#7A7276" stroke-width="1"/><text x="237.2" y="148" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#4A4448" text-anchor="middle">+6 anos</text><line x1="306.3" y1="132" x2="306.3" y2="137" stroke="#7A7276" stroke-width="1"/><text x="306.3" y="148" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#4A4448" text-anchor="middle">+8 anos</text><line x1="375.3" y1="132" x2="375.3" y2="137" stroke="#7A7276" stroke-width="1"/><text x="375.3" y="148" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#4A4448" text-anchor="middle">+10 anos</text><line x1="444.4" y1="132" x2="444.4" y2="137" stroke="#7A7276" stroke-width="1"/><text x="444.4" y="148" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#4A4448" text-anchor="middle">+12 anos</text><line x1="513.5" y1="132" x2="513.5" y2="137" stroke="#7A7276" stroke-width="1"/><text x="513.5" y="148" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#4A4448" text-anchor="middle">+14 anos</text>
+
+  <path d="M 30.0,128 C 50.7,128 50.7,122 71.4,122 C 85.3,122 85.3,111 99.1,111 C 118.1,111 118.1,86 137.1,86 C 152.6,86 152.6,60 168.1,60 C 224.2,60 224.2,49 280.4,49 C 336.5,49 336.5,55 392.6,55 C 431.4,55 431.4,65 470.3,65 C 509.1,65 509.1,76 548.0,76 L 548.0,132 L 30.0,132 Z" fill="url(#cg_ch31_evolution_svg)"/>
+  <path d="M 30.0,128 C 50.7,128 50.7,122 71.4,122 C 85.3,122 85.3,111 99.1,111 C 118.1,111 118.1,86 137.1,86 C 152.6,86 152.6,60 168.1,60 C 224.2,60 224.2,49 280.4,49 C 336.5,49 336.5,55 392.6,55 C 431.4,55 431.4,65 470.3,65 C 509.1,65 509.1,76 548.0,76" fill="none" stroke="#7E1F2E" stroke-width="2.6" stroke-linecap="round"/>
+
+  <circle cx="99.1" cy="111" r="3.4" fill="#1A1822" stroke="#FFFDF8" stroke-width="1.3"/>
+  <text x="105.1" y="117" font-family="Inter, sans-serif" font-size="6.8" font-weight="700" fill="#1A1822">Lançamento (~2 anos)</text>
+
+  <circle cx="133.6" cy="84" r="3.1" fill="#7E1F2E" stroke="#FFFDF8" stroke-width="1.2"/>
+  <text x="133.6" y="100" font-family="Inter, sans-serif" font-size="6.8" font-weight="600" fill="#5E1420" text-anchor="middle">Decantar 30–45 min</text>
+
+  <circle cx="280.4" cy="49.5" r="4.1" fill="#A97C2E" stroke="#5E1420" stroke-width="1.6"/>
+  <text x="280.4" y="68" font-family="Inter, sans-serif" font-size="7.1" font-weight="700" fill="#5E1420" text-anchor="middle">Ponto ideal (ex.: 2018–2021 hoje)</text>
+
+  <circle cx="470.3" cy="65" r="3.1" fill="#755114" stroke="#FFFDF8" stroke-width="1.2"/>
+  <text x="470.3" y="84" font-family="Inter, sans-serif" font-size="6.8" font-weight="600" fill="#755114" text-anchor="middle">Maturidade sedosa e sápida</text>
+</svg>

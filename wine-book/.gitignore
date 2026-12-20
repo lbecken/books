@@ -1,5 +1,6 @@
 node_modules/
 src/build/
+src/build-pt-br/
 .DS_Store
 __pycache__/
 *.pyc
