@@ -74,7 +74,7 @@ def number_line() -> SVG:
     """Zoom on the number line between 3.140 and 3.144: Archimedes' fractions and the true 96-gon bounds."""
     W, H = 84, 25
     s = SVG(W, H)
-    x0, x1, v0, v1 = 4, 80, 3.1400, 3.1440
+    x0, x1, v0, v1 = 6, 78, 3.1400, 3.1440
     X = lambda v: x0 + (v - v0) / (v1 - v0) * (x1 - x0)
     y = 13
     lo96, hi96 = bounds(96)

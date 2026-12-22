@@ -17,8 +17,8 @@ def memory_records() -> SVG:
             ("Lu Chao, 2005", 67890, "Guinness record then", NAVY),
             ("Rajveer Meena, 2015", 70000, "Guinness record today", ACCENT),
             ("Suresh Kumar Sharma, 2015", 70030, "Pi World Ranking List", PART_COLOURS[1]),
-            ("Akira Haraguchi, 2006", 100000, "claimed, never ratified", INK3)]
-    x0, x1 = 50, 160
+            ("Akira Haraguchi, 2006", 100000, "claimed only", INK3)]
+    x0, x1 = 50, 142
     X = lambda v: x0 + v / 100000 * (x1 - x0)
     for i, (who, v, note, col) in enumerate(rows):
         y = 4 + i * 8.6

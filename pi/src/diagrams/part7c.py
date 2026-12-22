@@ -23,7 +23,7 @@ def euler_circle() -> SVG:
     s.line(cx, cy, px, py, stroke=NAVY, sw=0.7)
     s.line(px, py, px, cy, stroke=NAVY, sw=0.35, stroke_dasharray="1 0.6")
     s.dot(px, py, 1.2, fill=NAVY)
-    s.text(px + 1.8, py - 1.8, 'e<tspan dy="-1" style="font-size:1.4px">iθ</tspan><tspan dy="1"> = cos θ + i sin θ</tspan>', size=5.6, weight=750,
+    s.text(px + 4.6, py - 4.2, 'e<tspan dy="-1" style="font-size:1.4px">iθ</tspan>', size=5.6, weight=750,
            fill=NAVY, family="serif", raw=True)
     s.path(f"M{f(cx + 7)} {f(cy)} A7 7 0 0 0 {f(cx + 7 * math.cos(th))} {f(cy - 7 * math.sin(th))}", stroke=INK2, sw=0.35)
     s.text(cx + 8.6, cy - 2.2, "θ", size=6.4, italic=True, family="serif", weight=700)
@@ -61,7 +61,7 @@ def spiral_minus1() -> SVG:
             for p in pts:
                 s.dot(X(p), Y(p), 0.55, fill=col)
         end = pts[-1]
-        s.text(X(end) - 1.4, Y(end) - 1.6, f"n = {n}", size=5, anchor="end", weight=750, fill=col, family="tight")
+        s.text(X(end) - (1.4 if n < 100 else 2), Y(end) - (1.6 if n < 100 else -4.4), f"n = {n}", size=5, anchor="end", weight=750, fill=col, family="tight")
     s.dot(X(complex(-1, 0)), Y(0), 1.3, fill=ACCENT_DEEP)
     s.text(X(complex(-1, 0)), Y(0) + 4.6, "−1", size=6.6, anchor="middle", weight=800, family="serif", fill=ACCENT_DEEP)
     s.text(X(complex(1, 0)) + 1, Y(0) + 4.6, "1", size=6.6, anchor="middle", weight=800, family="serif")
@@ -116,7 +116,7 @@ def square_wave() -> SVG:
         x = 10 + i * 30
         s.rect(x, H - 4.4, 5, 1.4, fill=col)
         s.text(x + 6.4, H - 2.9, lab, size=5.2, weight=700, family="tight")
-    s.text(ch.X(math.pi / 2), ch.Y(1.18) - 1.4, "overshoot 1.179", size=5, anchor="middle", weight=750, fill=ACCENT_DEEP, family="tight")
+    s.text(ch.X(math.pi / 2), ch.Y(1.18) - 2.8, "overshoot 1.179", size=5, anchor="middle", weight=750, fill=ACCENT_DEEP, family="tight")
     return s
 
 
@@ -153,7 +153,7 @@ def epicycles() -> SVG:
 # ------------------------------------------------------------------ 7.11 the coprime grid
 def coprime_grid() -> SVG:
     N = 40
-    W = H = 86
+    W, H = 86, 88.6
     s = SVG(W, H)
     c = 2.0
     ox, oy = 4, 4
@@ -205,14 +205,16 @@ def cf_zooms() -> SVG:
         X = lambda v: x0 + (v - lo) / (hi - lo) * (x1 - x0)
         s.line(x0, y, x1, y, stroke=INK, sw=0.4)
         s.text(x0 - 2, y + 1.4, f"×{[1, 200, 30000][i]:,}" if i else "zoom 1", size=5, anchor="end", fill=INK2, weight=700, family="tight")
-        s.text(x0, y + 5.6, f"{lo:g}", size=4.6, fill=INK3, family="mono")
-        s.text(x1, y + 5.6, f"{hi:g}", size=4.6, anchor="end", fill=INK3, family="mono")
+        s.text(x0, y + 5.6, f"{lo:.8g}", size=4.6, fill=INK3, family="mono")
+        s.text(x1, y + 5.6, f"{hi:.8g}", size=4.6, anchor="end", fill=INK3, family="mono")
         s.line(X(pi), y - 4, X(pi), y + 2, stroke=ACCENT, sw=0.9)
         s.text(X(pi), y - 5, "π", size=7, anchor="middle", weight=800, family="serif", fill=ACCENT_DEEP)
         for v, lab in marks:
             if lo <= v <= hi:
                 s.dot(X(v), y, 1.2, fill=NAVY)
-                s.text(X(v), y + 5.4, lab, size=5.6, anchor="middle", weight=750, family="tight", fill=NAVY)
+                # neighbours on the first line get labels pointing away from each other; near the end of a line, above it
+                anchor = {"22/7": "start", "333/106": "end"}[lab] if i == 0 else "middle"
+                s.text(X(v) + {"start": -1, "end": 1}.get(anchor, 0), y - 2.8 if X(v) < x0 + 14 else y + 5.4, lab, size=5.6, anchor=anchor, weight=750, family="tight", fill=NAVY)
     return s
 
 
@@ -236,7 +238,7 @@ def exponent_scatter() -> SVG:
     ch.hline(2, stroke=NAVY, sw=0.5, dash="1.2 0.8")
     ch.hline(7.103, stroke=ACCENT, sw=0.5, dash="1.2 0.8")
     s.text(ch.X(13), ch.Y(7.103) - 1.2, "proved: at most 7.103 (2020)", size=5, anchor="end", weight=750, fill=ACCENT_DEEP, family="tight")
-    s.text(ch.X(13), ch.Y(2) + 4.2, "believed: exactly 2", size=5, anchor="end", weight=750, fill=NAVY, family="tight")
+    s.text(ch.X(13), ch.Y(2) - 2.6, "believed: exactly 2", size=5, anchor="end", weight=750, fill=NAVY, family="tight")
     for q, e in pts:
         if q > 1 and math.log10(q) <= 13:
             s.dot(ch.X(math.log10(q)), ch.Y(e), 0.9, fill=INK)

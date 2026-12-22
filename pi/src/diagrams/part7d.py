@@ -35,9 +35,8 @@ def digit_million(dec: str) -> SVG:
         y0, y1 = ch.Y(min(v, 100000)), ch.Y(max(v, 100000))
         s.rect(ch.X(d) - 2.4, ch.Y(v), 4.8, ch.Y(99000) - ch.Y(v), fill=NAVY, opacity=0.8)
         s.text(ch.X(d), ch.Y(99000) + 4.4, str(d), size=6.2, anchor="middle", weight=800, family="tight")
-        s.text(ch.X(d), ch.Y(v) - 1.2, f"{v:,}", size=3.9, anchor="middle", fill=INK2, family="tight")
+        s.text(ch.X(d), ch.Y(v) - 1.2, f"{v - 100000:+,}".replace("-", "−"), size=5, anchor="middle", fill=INK2, family="tight")
     ch.hline(100000, stroke=ACCENT, sw=0.5, dash="1.2 0.8")
-    s.text(ch.X(9.6), ch.Y(100000) - 1.2, "100,000", size=5, anchor="end", weight=750, fill=ACCENT_DEEP, family="tight")
     s.text(15, H - 0.6, "Note: the scale starts at 99,000, not 0", size=4.8, fill=ACCENT_DEEP, weight=750, family="tight")
     return s
 
@@ -92,6 +91,9 @@ def niven_curves() -> SVG:
         ys = [x ** n * (math.pi - x) ** n / math.factorial(n) * math.sin(x) for x in xs]
         ch.line(xs, ys, stroke=col, sw=0.8)
         k = max(range(len(ys)), key=lambda i: ys[i])
+        if n == 1:                                              # beside the curve: its peak is under the n = 3 label
+            s.text(ch.X(0.72), ch.Y(1.3), "n = 1", size=5.2, anchor="end", weight=750, fill=INK2, family="tight")
+            continue
         s.text(ch.X(xs[k]) + 1, ch.Y(ys[k]) - 1.4, f"n = {n}", size=5.2, weight=750, fill=col, family="tight")
     ch.labels("x", "f(x) sin x", size=5.2)
     return s
@@ -327,10 +329,10 @@ def staircase() -> SVG:
 
 # ------------------------------------------------------------------ 7.18 the "pi = 2" semicircles
 def semicircles() -> SVG:
-    W, H = 86, 74
+    W, H = 86, 77
     s = SVG(W, H)
-    L = 64
-    x0 = 12
+    L = 56
+    x0 = 16
     y = 4
     for n in (1, 2, 4, 8):
         r = L / (2 * n)

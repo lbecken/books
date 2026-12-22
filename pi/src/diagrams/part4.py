@@ -99,11 +99,11 @@ def machin_angles() -> SVG:
     px, py = ox + R * math.cos(end), oy - R * math.sin(end)
     s.circle(px, py, 2.4, stroke=ACCENT, sw=0.5)
     s.line(px + 2, py - 1.4, 60, 10, stroke=ACCENT, sw=0.3)
-    s.rect(60, 4, 23, 16, fill=PAPER, stroke=ACCENT, sw=0.4)
-    s.line(62, 18, 81, 6.5, stroke=INK, sw=0.4, stroke_dasharray="1 0.6")
-    s.line(62, 18, 81, 4.8, stroke=NAVY, sw=0.5)
-    s.text(71.5, 16.6, "β = arctan 1⁄239", size=4.8, anchor="middle", weight=700, fill=ACCENT_DEEP)
-    s.text(71.5, 21.8, "(magnified)", size=4.4, anchor="middle", fill=INK2)
+    s.rect(60, 4, 23, 12.5, fill=PAPER, stroke=ACCENT, sw=0.4)
+    s.line(62, 14.8, 81, 6.9, stroke=INK, sw=0.4, stroke_dasharray="1 0.6")
+    s.line(62, 14.8, 81, 5.4, stroke=NAVY, sw=0.5)
+    s.text(71.5, 20.2, "β = arctan 1⁄239", size=4.8, anchor="middle", weight=700, fill=ACCENT_DEEP)
+    s.text(71.5, 23.8, "(magnified)", size=4.4, anchor="middle", fill=INK2)
     return s
 
 
@@ -122,7 +122,7 @@ def terms_needed() -> SVG:
         txt = "about 10,000,000,000" if v > 1e5 else f"{int(v)}"
         s.text(min(X(v) + 1.2, x1 - 1), y + 3.2, txt, size=6, anchor="start" if v < 1e5 else "end",
                fill=INK if v < 1e5 else "#ffffff", weight=700, family="tight")
-    s.text(x0, 33.5, "terms needed for 10 correct decimals (log scale)", size=5.6, fill=INK2)
+    s.text(x1, 33.5, "terms needed for 10 correct decimals (log scale)", size=5.6, anchor="end", fill=INK2)
     return s
 
 

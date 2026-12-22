@@ -15,8 +15,6 @@ html, body {
 
 body {
   font-family: var(--serif);
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
   color: var(--ink);
   font-optical-sizing: auto;
   font-kerning: normal;
@@ -39,6 +37,15 @@ body {
   page-break-after: always;
   --ml: var(--mo);
   --mr: var(--mi);
+  /* Type scale. The build lowers --fit from 1, page by page, until a full page fits
+     (see "fit type" in build.cjs); the max() floors stop any text getting too small. */
+  --fit: 1;
+  --fs-body: max(9.4pt, calc(10pt * var(--fit)));
+  --lh-body: max(13.4pt, calc(14.2pt * var(--fit)));
+  --fs-cap: max(7.6pt, calc(8.4pt * var(--fit)));
+  --lh-cap: max(10.2pt, calc(11.2pt * var(--fit)));
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 .page.right { --ml: var(--mi); --mr: var(--mo); }
 
@@ -79,7 +86,7 @@ sup, sub { font-size: 0.68em; line-height: 0; }
 .lining { font-variant-numeric: lining-nums tabular-nums; }
 
 .kicker {
-  font: 650 7.4pt/1 var(--sans-tight);
+  font: 650 max(7.4pt, calc(8.2pt * var(--fit)))/1 var(--sans-tight);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--accent-deep);
@@ -112,7 +119,7 @@ h2, .h2 {
   font-variant-numeric: lining-nums;
 }
 h3, .h3 {
-  font: 720 9.8pt/1.2 var(--sans-tight);
+  font: 720 max(9.8pt, calc(10.2pt * var(--fit)))/1.2 var(--sans-tight);
   letter-spacing: 0.005em;
   margin: 0 0 1.3mm;
   color: var(--ink);
@@ -134,7 +141,7 @@ h3 .accent, .h3 .accent { color: var(--accent-deep); }
   padding: 1.2mm 1.6mm 0 0;
 }
 
-.small { font-size: 8.4pt; line-height: 12pt; }
+.small { font-size: max(8.4pt, calc(9.1pt * var(--fit))); line-height: 1.42; }
 
 /* Captions and labels (sans) */
 .cap, figcaption {
@@ -144,7 +151,7 @@ h3 .accent, .h3 .accent { color: var(--accent-deep); }
 }
 .cap b, figcaption b { color: var(--ink); font-weight: 650; }
 .label {
-  font: 560 6.9pt/1.2 var(--sans);
+  font: 560 max(7.1pt, calc(7.8pt * var(--fit)))/1.2 var(--sans);
   color: var(--ink);
   font-variant-numeric: lining-nums;
 }

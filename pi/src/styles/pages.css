@@ -83,10 +83,10 @@
   font: 800 11pt/1 var(--sans-tight);
 }
 .partkey .t { font: 760 10.4pt/1.15 var(--serif); }
-.partkey .d { font: 400 7.6pt/1.35 var(--sans); color: var(--ink-2); margin-top: 0.6mm; }
+.partkey .d { font: 400 8.4pt/1.35 var(--sans); color: var(--ink-2); margin-top: 0.6mm; }
 
-.levelkey .row { display: grid; grid-template-columns: 24mm 1fr; column-gap: 3mm; align-items: center; padding: 1.5mm 0; border-bottom: 0.2mm solid var(--rule); }
-.levelkey .d { font: 400 7.8pt/1.35 var(--sans); color: var(--ink-2); }
+.levelkey .row { display: grid; grid-template-columns: 24mm 1fr; column-gap: 3mm; align-items: center; padding: 1.1mm 0; border-bottom: 0.2mm solid var(--rule); }
+.levelkey .d { font: 400 8.4pt/1.35 var(--sans); color: var(--ink-2); }
 .levelkey .d b { color: var(--ink); }
 
 .ribbon-demo {
@@ -132,3 +132,15 @@
 .toc .toc-row { break-inside: avoid; }
 .toc.tight .toc-row { padding: 0.45mm 0; }
 .toc.tight .toc-row.l1 { margin-top: 2.4mm; }
+
+/* level symbols in the contents list, and the "where to start" routes */
+.toc-row.l2 { grid-template-columns: auto 1fr auto auto; }
+.lv { font: 700 7pt/1 var(--sans-tight); }
+.lv.ks3 { color: var(--lvl-ks3); } .lv.gcse { color: var(--lvl-gcse); } .lv.alevel { color: var(--lvl-alevel); }
+.lv.further { color: var(--lvl-further); } .lv.uni { color: var(--lvl-uni); }
+.lvs { display: inline-flex; gap: 0.7mm; }
+.toc-key { margin-top: 4mm; }
+.routes p { margin: 0; font: 400 8.6pt/1.5 var(--sans); }
+.routes > div { border-top: 0.5mm solid var(--accent); padding-top: 1.6mm; }
+#contents-2 .toc-row.l1[data-part="9"] { break-before: column; margin-top: 0; }
+#contents-2 .toc-row.l1[data-part="7"] { margin-top: 0; }

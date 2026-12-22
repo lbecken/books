@@ -188,10 +188,18 @@ document.querySelectorAll('[data-toc-auto]').forEach(nav => {
     const first = inPart[0];
     const label = part.num >= 1 && part.num <= 10 ? `Part ${part.num} · ${part.title}` : part.title;
     rows.push(`<a class="toc-row l1" data-part="${part.num}" href="#${first.id}"><span class="t">${label}</span><span class="dots"></span><span class="n">${first.getAttribute('data-n')}</span></a>`);
+    // the levels of maths found in each topic (from its badges), shown as small symbols
+    const LEVELS = [['ks3', '●'], ['gcse', '■'], ['alevel', '▲'], ['further', '◆'], ['uni', '★']];
+    const levels = {}; let topic = null;
+    for (const pg of inPart) {
+      if (pg.getAttribute('data-toc')) topic = pg.id;
+      if (topic && topic !== 'glossary') pg.querySelectorAll('.lvl').forEach(b => LEVELS.forEach(([c]) => { if (b.classList.contains(c)) (levels[topic] = levels[topic] || new Set()).add(c); }));
+    }
+    const marks = id => `<span class="lvs">${LEVELS.filter(([c]) => levels[id] && levels[id].has(c)).map(([c, m]) => `<span class="lv ${c}">${m}</span>`).join('')}</span>`;
     for (const pg of inPart) {
       const t = pg.getAttribute('data-toc');
       if (!t || (pg.getAttribute('data-toc-level') || '2') === '1') continue;
-      rows.push(`<a class="toc-row l2" data-part="${part.num}" href="#${pg.id}"><span class="t">${t}</span><span class="dots"></span><span class="n">${pg.getAttribute('data-n')}</span></a>`);
+      rows.push(`<a class="toc-row l2" data-part="${part.num}" href="#${pg.id}"><span class="t">${t}</span><span class="dots"></span>${marks(pg.id)}<span class="n">${pg.getAttribute('data-n')}</span></a>`);
     }
   }
   nav.innerHTML = rows.join('');
@@ -242,6 +250,126 @@ console.log(`HTML: ${pages.length} pages, ${digitOffset.toLocaleString('en-GB')}
   await page.goto('file://' + outHtml, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
 
+  // ---------- fit type: each page takes the largest type scale (--fit) at which its content still fits ----------
+  const fitType = () => {
+    const px = mm => mm * 96 / 25.4;
+    const overflows = pg => {
+      const live = pg.querySelector('.live');
+      if (!live) return false;
+      const L = live.getBoundingClientRect();
+      for (const el of live.querySelectorAll('p, h1, h2, h3, li, figure, .box, table, .who, .stat, .timeline, .quote, .fact, .code, .wgrid > div, dd, .idx .e, .act-need')) {
+        if (el.closest('.may-bleed')) continue;
+        const r = el.getBoundingClientRect();
+        if (r.height === 0) continue;
+        if (r.bottom > L.bottom + px(0.3) || r.right > L.right + px(0.6)) return true;
+      }
+      for (const el of live.querySelectorAll('.box, .code, table.data')) if (el.scrollWidth > el.clientWidth + 1) return true;
+      const abs = [...live.children].filter(k => getComputedStyle(k).position === 'absolute');
+      if (abs.length) {
+        const flow = [...live.querySelectorAll('p, h1, h2, h3, li, figure, .box, table, .who, .stat, .quote, .fact')].filter(el => !abs.some(a => a.contains(el)));
+        for (const a of abs) {
+          const A = a.getBoundingClientRect();
+          for (const el of flow) {
+            const r = el.getBoundingClientRect();
+            if (r.height && r.width && Math.min(A.right, r.right) - Math.max(A.left, r.left) > 2 && Math.min(A.bottom, r.bottom) - Math.max(A.top, r.top) > 2) return true;
+          }
+        }
+      }
+      return false;
+    };
+    const report = {};
+    for (const pg of document.querySelectorAll('article.page')) {
+      let fit = 1;
+      while (overflows(pg) && fit > 0.86) { fit = Math.round((fit - 0.02) * 100) / 100; pg.style.setProperty('--fit', fit); }
+      if (overflows(pg)) report[pg.dataset.n] = 'does not fit';
+      else if (fit < 1) report[pg.dataset.n] = fit;
+    }
+    return report;
+  };
+
+  // ---------- diagram labels: raise small labels towards 7 pt as printed, unless they would run into each other;
+  // a small label that touches a drawn line is moved by up to 2.5 mm to clear it,
+  // and gets a pale outline if it still touches ----------
+  const growLabels = () => {
+    const MIN = 7, STEP = 0.25, out = [];
+    const box = t => { const r = t.getBoundingClientRect(), h = r.height * 0.2; return { l: r.left, r: r.right, t: r.top + h, b: r.bottom - h }; };
+    const hit = (a, b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > -1 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 0;
+    for (const svg of document.querySelectorAll('article.page svg.dg')) {
+      if (svg.closest('[data-decor], .cover')) continue;         // digits used as ornament, not as labels
+      const pg = svg.closest('article.page'), P = pg.getBoundingClientRect(), live = pg.querySelector('.live');
+      const L = live ? live.getBoundingClientRect() : P;
+      const texts = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim());
+      const pt = t => parseFloat(getComputedStyle(t).fontSize) * Math.hypot(t.getScreenCTM().a, t.getScreenCTM().b) * 0.75;
+      // points along the drawn lines, in page pixels (pale grid lines left out)
+      const small = texts.filter(t => pt(t) < MIN - 0.05);
+      if (!small.length) continue;
+      const zones = small.map(t => { const r = t.getBoundingClientRect(); return { l: r.left - 25, r: r.right + 25, t: r.top - 15, b: r.bottom + 15 }; });
+      const near = (l, t, r, b) => zones.some(z => r > z.l && l < z.r && b > z.t && t < z.b);
+      const ink = [];
+      const lum = c => { const m = /rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?/.exec(c); return !m || m[4] === '0' ? 1 : (0.3 * m[1] + 0.59 * m[2] + 0.11 * m[3]) / 255; };
+      for (const e of svg.querySelectorAll('path, line, polyline, polygon, circle, ellipse, rect')) {
+        if (e.closest('defs, clipPath')) continue;
+        const cs = getComputedStyle(e);
+        if (Math.min(cs.stroke === 'none' ? 1 : lum(cs.stroke), cs.fill === 'none' ? 1 : lum(cs.fill)) > 0.8) continue;
+        const eb = e.getBoundingClientRect();
+        if (!near(eb.left, eb.top, eb.right, eb.bottom)) continue;
+        const m = e.getScreenCTM(), k = Math.hypot(m.a, m.b), len = e.getTotalLength();
+        for (let d = 0, step = Math.max(1.5 / k, len / 1500); d <= len; d += step) {
+          const q = e.getPointAtLength(d), x = m.a * q.x + m.c * q.y + m.e, y = m.b * q.x + m.d * q.y + m.f;
+          if (near(x, y, x, y)) ink.push([x, y]);
+        }
+      }
+      const touched = (b, dx = 0, dy = 0) => { let n = 0; for (const [x, y] of ink) if (x > b.l + dx && x < b.r + dx && y > b.t + dy && y < b.b + dy) n++; return n; };
+      const wasTouched = new Map(small.map(t => [t, touched(box(t))]));
+      const groups = new Map();
+      for (const t of texts) {
+        const s = pt(t);
+        if (s >= MIN - 0.05) continue;
+        const k = `${s.toFixed(2)}|${getComputedStyle(t).fontFamily}`;
+        if (!groups.has(k)) groups.set(k, { s, list: [] });
+        groups.get(k).list.push(t);
+      }
+      for (const { s, list } of [...groups.values()].sort((a, b) => a.s - b.s)) {
+        const base = list.map(t => parseFloat(getComputedStyle(t).fontSize));
+        const others = texts.filter(t => !list.includes(t));
+        const state = () => {
+          const B = list.map(box), O = others.map(box); let n = 0;
+          B.forEach((b, i) => {
+            for (let j = i + 1; j < B.length; j++) if (hit(b, B[j])) n++;
+            for (const o of O) if (hit(b, o)) n++;
+            if (b.l < L.left - 2 || b.r > L.right + 2) n++;
+          });
+          return n;
+        };
+        const before = state();
+        let size = MIN;
+        for (; size > s; size -= STEP) {
+          list.forEach((t, i) => { t.style.fontSize = `${base[i] * size / s}px`; });
+          if (state() <= before) break;
+        }
+        if (size <= s) { list.forEach((t, i) => { t.style.fontSize = `${base[i]}px`; }); size = s; } 
+        if (size < 6.45) out.push(`p${pg.dataset.n}: labels stay at ${size.toFixed(1)} pt: ${list.slice(0, 4).map(t => t.textContent.trim()).join(' | ').slice(0, 70)}`);
+      }
+      for (const t of small) {
+        const b = box(t), now = touched(b);
+        if (!now || t.hasAttribute('transform')) continue;
+        const reach = lum(getComputedStyle(t).fill) > 0.8 ? 3 : 9.5, O = texts.filter(o => o !== t).map(box);
+        let best = { n: now, d: 0 };
+        for (let dx = -9; dx <= 9; dx++) for (let dy = -9; dy <= 9; dy++) {
+          const d = Math.hypot(dx, dy); if (d > reach) continue;
+          const c = { l: b.l + dx, r: b.r + dx, t: b.t + dy, b: b.b + dy };
+          if (c.l < L.left - 2 || c.r > L.right + 2 || O.some(o => hit(c, o))) continue;
+          const n = touched(b, dx, dy);
+          if (n + d * 0.3 < best.n + best.d * 0.3) best = { n, d, dx, dy };
+        }
+        if (best.d) { const m = t.getScreenCTM(), k = Math.hypot(m.a, m.b); t.setAttribute('transform', `translate(${best.dx / k} ${best.dy / k})`); }
+        if (best.n && lum(getComputedStyle(t).fill) < 0.6) { t.style.paintOrder = 'stroke'; t.style.stroke = 'rgba(255, 253, 247, 0.85)'; t.style.strokeWidth = '0.7px'; t.style.strokeLinejoin = 'round'; }
+        if (best.n > wasTouched.get(t)) out.push(`p${pg.dataset.n}: label still touches a line: ${t.textContent.trim().slice(0, 40)}`);
+      }
+    }
+    return out;
+  };
+
   // ---------- vertical justification: share spare height between a page's main blocks ----------
   const justify = () => {
     const px = mm => mm * 96 / 25.4;
@@ -273,6 +401,10 @@ console.log(`HTML: ${pages.length} pages, ${digitOffset.toLocaleString('en-GB')}
       for (const [g] of grids) g.style.rowGap = `${parseFloat(getComputedStyle(g).rowGap || 0) + add}px`;
     }
   };
+  const fits = await page.evaluate(fitType);
+  console.log(`Type scale below 1 on ${Object.keys(fits).length} pages: ${Object.entries(fits).map(([p, f]) => `p${p} ${f}`).join(', ')}`);
+  const small = await page.evaluate(growLabels);
+  if (small.length) console.log(`Diagram labels under 6.5 pt (${small.length}):\n  ${small.join('\n  ')}`);
   await page.evaluate(justify);
 
   const problems = await page.evaluate(() => {
@@ -402,6 +534,8 @@ console.log(`HTML: ${pages.length} pages, ${digitOffset.toLocaleString('en-GB')}
     await p2.goto('file://' + outHtml, { waitUntil: 'load' });
     await p2.evaluate(() => document.fonts.ready);
     await p2.addStyleTag({ content: '.page{margin:0!important;box-shadow:none!important}' });
+    await p2.evaluate(fitType);
+    await p2.evaluate(growLabels);
     await p2.evaluate(justify);
     for (const k of [...want].sort((x, y) => x - y)) {
       const el = await p2.$(`article.page[data-n="${k}"]`);

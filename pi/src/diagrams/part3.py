@@ -199,7 +199,7 @@ def kashi_equator() -> SVG:
 def viete_polys() -> SVG:
     W, H = 120, 40
     s = SVG(W, H)
-    R = 15
+    R = 13.4
     vals = [(4, 2.0), (8, 2.8284), (16, 3.0615), (32, 3.1214)]
     for i, (n, area) in enumerate(vals):
         cx = 17 + i * 29
@@ -252,8 +252,8 @@ def leibniz_zigzag() -> SVG:
     for k in range(N):
         t += 4 * (-1) ** k / (2 * k + 1)
         sums.append(t)
-    ch = Chart(s, 12, 3, 160, 34, (0.4, N + 0.6), (2.6, 4.1))
-    ch.grid(yticks=[2.8, 3.0, 3.2, 3.4, 3.6, 3.8, 4.0], xticks=[1, 4, 8, 12, 16, 20, 24], yfmt=lambda v: f"{v:.1f}", xfmt=str, size=5.6)
+    ch = Chart(s, 12, 3, 160, 34, (0.4, N + 0.6), (2.4, 4.1))
+    ch.grid(yticks=[2.6, 2.8, 3.0, 3.2, 3.4, 3.6, 3.8, 4.0], xticks=[1, 4, 8, 12, 16, 20, 24], yfmt=lambda v: f"{v:.1f}", xfmt=str, size=5.6)
     ch.labels("terms added", "", size=6)
     ch.hline(math.pi, stroke=ACCENT, sw=0.45, dash="1.2 0.8")
     s.text(ch.x0 + ch.w, ch.Y(math.pi) - 1.4, "π", size=8, anchor="end", weight=800, family="serif", fill=ACCENT_DEEP)
@@ -438,8 +438,8 @@ def sea_island() -> SVG:
     s.path(f"M2 {ground} Q12 8 22 {ground} Z", fill="#9DB88A", stroke=INK, sw=0.3)
     peak = (12, 21 - 0.3)
     peak = (12, 21)
-    h = 9
-    p1, p2 = 46, 70
+    h = 4.5
+    p1, p2 = 34, 52
     for px in (p1, p2):
         s.line(px, ground, px, ground - h, stroke=INK, sw=0.8)
     # sight points on the ground beyond each pole (eye at ground level, aligned with pole top and peak)
@@ -454,8 +454,8 @@ def sea_island() -> SVG:
         s.dot(gx, ground, 0.8, fill=ACCENT)
     s.dot(*peak, 0.9, fill=INK)
     s.text(12, 18, "peak?", size=6.2, anchor="middle", weight=700)
-    s.text(p1, ground - h - 1.5, "pole", size=5.8, anchor="middle", fill=INK2)
-    s.text(p2, ground - h - 1.5, "pole", size=5.8, anchor="middle", fill=INK2)
+    s.text(p1, ground + 3.2, "pole", size=5.8, anchor="middle", fill=INK2)
+    s.text(p2, ground + 3.2, "pole", size=5.8, anchor="middle", fill=INK2)
     s.text(W - 1, 6, "two sightings give the", size=5.8, anchor="end", fill=INK2)
     s.text(W - 1, 9.6, "island's height and distance", size=5.8, anchor="end", fill=INK2)
     return s

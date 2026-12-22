@@ -31,7 +31,7 @@ def record_chart() -> SVG:
     yt = list(range(3, 16, 3))
     names = {3: "thousand", 6: "million", 9: "billion", 12: "trillion", 15: "quadrillion"}
     ch.grid(yticks=yt, xticks=[1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020], yfmt=lambda v: "10" + str(v).translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")), xfmt=str, size=5.8)
-    for v in yt:
+    for v in yt[1:]:
         s.text(ch.x0 + 1, ch.Y(v) - 1, names[v], size=5, fill=INK2, weight=600)
     # least-squares trend line
     xs = [r[0] for r in RECORDS]; ys = [math.log10(r[1]) for r in RECORDS]
@@ -165,7 +165,7 @@ def m_zero() -> SVG:
     s.rect(4, 22, 3, 22, fill=PAPER, stroke=INK2, sw=0.3, rx=1.5)
     s.rect(4.8, 26, 1.4, 18, fill=ACCENT)
     s.circle(5.5, 45, 2.2, fill=ACCENT)
-    s.text(9, 26, "38 °C", size=5.4, weight=800, fill=ACCENT_DEEP, family="tight")
+    s.text(3, 19.6, "38 °C", size=5.4, weight=800, fill=ACCENT_DEEP, family="tight")
     s.text(25, 63.6, "m zero", size=7, anchor="middle", weight=800, family="tight", fill=INK)
     s.text(25, 67.6, "parts by mail order, about $70,000", size=4.6, anchor="middle", fill=INK2, family="tight")
     return s
@@ -191,8 +191,9 @@ def agm_squeeze() -> SVG:
         s.dot(X(a), y, 1.1, fill=NAVY); s.dot(X(b), y, 1.1, fill=ACCENT_DEEP)
         s.text(x0 - 1, y + 1.6, str(i), size=6, anchor="end", weight=800, family="tight", fill=INK2)
         if i < 2:
-            s.text(X(a) + 1.6, y - 1.8, f"a = {mpmath.nstr(a, 6)}", size=5, family="mono", fill=NAVY)
-            s.text(X(b) - 1.6, y - 1.8, f"b = {mpmath.nstr(b, 6)}", size=5, anchor="end", family="mono", fill=ACCENT_DEEP)
+            wide = i == 0            # the first pair is far apart: keep its labels inside the line
+            s.text(X(a) + (1 if wide else 1.6), y - 1.8, f"a = {mpmath.nstr(a, 6)}", size=5, anchor="end" if wide else "start", family="mono", fill=NAVY)
+            s.text(X(b) - (1 if wide else 1.6), y - 1.8, f"b = {mpmath.nstr(b, 6)}", size=5, anchor="start" if wide else "end", family="mono", fill=ACCENT_DEEP)
         else:
             s.text(X(a) + 2, y + 1.6, f"a = {mpmath.nstr(a, 12)}", size=5, family="mono", fill=NAVY)
             s.text(X(a) + 2, y - 2.6, f"b = {mpmath.nstr(b, 12)}", size=5, family="mono", fill=ACCENT_DEEP)

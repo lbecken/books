@@ -260,7 +260,7 @@ def cavalieri() -> SVG:
     s.line(2, y0 - z, 82, y0 - z, stroke=ACCENT, sw=0.2, stroke_dasharray="0.8 0.8")
     s.text(cx, y0 + 3.6, "hemisphere", size=6, anchor="middle", fill=INK2)
     s.text(cx2, y0 + 3.6, "cylinder minus cone", size=6, anchor="middle", fill=INK2)
-    s.text(80, y0 - z - 1.2, "height z", size=5.6, anchor="end", fill=ACCENT_DEEP, weight=650)
+    s.text(38.5, y0 - z - 1.4, "height z", size=5.6, anchor="middle", fill=ACCENT_DEEP, weight=650)
     return s
 
 

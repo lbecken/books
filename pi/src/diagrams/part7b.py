@@ -230,7 +230,7 @@ def bell_sigmas() -> SVG:
         xs = [-5 + i / 30 for i in range(301)]
         ch.line(xs, [math.exp(-x * x / (2 * sd * sd)) / (sd * math.sqrt(2 * math.pi)) for x in xs], stroke=col, sw=0.8)
         pk = 1 / (sd * math.sqrt(2 * math.pi))
-        s.text(ch.X(0) + 1.6, ch.Y(pk) - 0.8, f"σ = {sd:g}: peak {pk:.3f}", size=5, weight=750, fill=col, family="tight")
+        s.text(ch.X({0.5: 0.35, 1: 1.0, 2: 1.9}[sd]), ch.Y(pk) - 0.8, f"σ = {sd:g}: peak {pk:.3f}", size=5, weight=750, fill=col, family="tight")
     return s
 
 

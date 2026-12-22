@@ -20,7 +20,7 @@
             <tr class="hl"><td class="num">3,000 (30 groups pooled)</td><td class="num">1,910</td><td class="num">3.06 and 3.23</td></tr>
           </tbody>
         </table><p style="margin-top:1.6mm">The estimate improves only like 1 ÷ √<i>N</i>: a hundred times more drops buys just one more correct digit.</p></div>
-      <div class="further"><span class="lab">Going further</span><p>In 1901 Mario Lazzarini claimed 3.1415929 (that is 355⁄113) from 3,408 throws. Statisticians since have shown he almost certainly stopped when the answer looked good: a lesson in scientific honesty (<a class="ref" href="#buffon"></a>). A level: average the crossing chance <i>l</i> sin θ ÷ <i>d</i> over all angles: \(\frac{1}{\pi}\int_0^\pi \frac{l\sin\theta}{d}\,d\theta = \frac{2l}{\pi d}\).</p></div>
+      <div class="further"><span class="lab">Going further</span><p>In 1901 Mario Lazzarini claimed 3.1415929 (that is 355⁄113) from 3,408 throws of a needle 5⁄6 as long as the gap. Statisticians since have shown he almost certainly stopped when the answer looked good: a lesson in scientific honesty (<a class="ref" href="#buffon"></a>). A level: average the crossing chance <i>l</i> sin θ ÷ <i>d</i> over all angles: \(\frac{1}{\pi}\int_0^\pi \frac{l\sin\theta}{d}\,d\theta = \frac{2l}{\pi d}\).</p></div>
     </div></div>
     <div class="grid" style="margin-top:6mm;column-gap:7mm">
       <div class="c7">
@@ -46,7 +46,7 @@
         <div><ol class="steps"><li>Sprinkle grains evenly over the square from high above. Count the grains inside the quarter circle, <i>I</i>, and inside the whole square, <i>N</i>.</li><li>The quarter circle covers π⁄4 of the square, so π ≈ 4<i>I</i> ÷ <i>N</i>.</li><li>Now let a computer throw random points (<i>x</i>, <i>y</i>) with 0 ≤ <i>x</i>, <i>y</i> &lt; 1. A point is inside if <i>x</i>² + <i>y</i>² &lt; 1.</li><li>In a spreadsheet: A2 <span style="font-family:var(--mono)">=RAND()</span>, B2 <span style="font-family:var(--mono)">=RAND()</span>, C2 <span style="font-family:var(--mono)">=IF(A2^2+B2^2&lt;1,1,0)</span>. Fill down to row 1001; then <span style="font-family:var(--mono)">=4*AVERAGE(C2:C1001)</span>. Press F9 to throw again.</li></ol></div>
       </div>
       <div class="expect"><span class="lab">What to expect</span><div class="grid" style="column-gap:5mm;align-items:center">
-          <div class="c4"><include src="@dg/p10-mc.svg"/></div>
+          <div class="c4 fig-fill"><include src="@dg/p10-mc.svg"/></div>
           <div class="c8"><p>Rice gives errors of 5 to 10%. Random numbers do better, but slowly:</p><table class="data" style="margin-top:1.6mm">
             <thead><tr><th class="num">Points</th><th class="num">95% of results within</th></tr></thead>
             <tbody>

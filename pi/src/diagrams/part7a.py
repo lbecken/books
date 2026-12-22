@@ -27,7 +27,8 @@ def radian_wrap() -> SVG:
     a0, a1 = 6.0, 2 * math.pi
     pts = [(cx + r * math.cos(a0 + (a1 - a0) * t / 20), cy - r * math.sin(a0 + (a1 - a0) * t / 20)) for t in range(21)]
     s.poly(pts, closed=False, stroke=INK, sw=0.5)
-    s.text(cx + r + 2.4, cy + 7.4, "0.283 left over", size=5.6, weight=700, fill=INK2, family="tight")
+    s.text(cx + r + 2.4, cy + 7.4, "0.283", size=5.6, weight=700, fill=INK2, family="tight")
+    s.text(cx + r + 2.4, cy + 10.4, "left over", size=5.6, weight=700, fill=INK2, family="tight")
     # one radius, and the first radian wedge
     s.line(cx, cy, cx + r, cy, stroke=ACCENT_DEEP, sw=0.7)
     s.line(cx, cy, cx + r * math.cos(1), cy - r * math.sin(1), stroke=ACCENT_DEEP, sw=0.5, stroke_dasharray="1.2 0.7")
@@ -94,7 +95,7 @@ def circle_to_sine() -> SVG:
     s.path(f"M{f(cx + 6)} {f(cy)} A6 6 0 0 0 {f(cx + 6 * math.cos(th))} {f(cy - 6 * math.sin(th))}", stroke=INK2, sw=0.35)
     s.text(cx + 7.6, cy - 2, "θ", size=6.4, italic=True, family="serif", weight=700)
     s.dot(px, py, 1.2, fill=ACCENT)
-    s.text(px + 1.4, (py + cy) / 2 + 1, "sin θ", size=5.4, weight=700, fill=ACCENT_DEEP, family="tight")
+    s.text(px + 1, cy - 2, "sin θ", size=5.4, weight=700, fill=ACCENT_DEEP, family="tight")
     # the graph
     gx0, gx1 = 54, 170
     X = lambda t: gx0 + t / (2 * math.pi) * (gx1 - gx0)
@@ -170,7 +171,7 @@ def hatbox() -> SVG:
 
 # ------------------------------------------------------------------ 7.3 a doughnut: a circle swept round a circle (Pappus)
 def torus_pappus() -> SVG:
-    W, H = 86, 60
+    W, H = 86, 65
     s = SVG(W, H)
     cx, cy = 43, 30
     R, r = 20, 8
@@ -188,7 +189,7 @@ def torus_pappus() -> SVG:
     s.text(cx + R / 2, cy + 3.8, "R", size=6.6, anchor="middle", italic=True, family="serif", weight=700)
     s.text(cx + R + 1.4, cy - r / 2, "r", size=6.6, italic=True, family="serif", weight=700, fill=NAVY)
     s.dot(cx, cy, 0.8, fill=INK)
-    s.text(cx, cy - R + 3.4, "path of the centre: 2πR", size=5, anchor="middle", weight=700, fill=INK2, family="tight")
+    s.text(cx, cy + R + 13, "dashed: the path of the centre, 2πR", size=5, anchor="middle", weight=700, fill=INK2, family="tight")
     return s
 
 
@@ -214,7 +215,7 @@ def cone_net() -> SVG:
     s.path(f"M{f(sx)} {f(sy)} L{f(p0[0])} {f(p0[1])} A{f(l)} {f(l)} 0 0 0 {f(p1[0])} {f(p1[1])} Z", fill=ACCENT, stroke=ACCENT_DEEP, sw=0.5, opacity=0.5)
     s.text(sx, sy + l + 4.6, "arc = 2πr", size=5.6, anchor="middle", weight=700, fill=ACCENT_DEEP, family="tight")
     s.text(sx - 4, sy + l / 2, "l", size=7, italic=True, family="serif", weight=700)
-    s.arrow(33, 24, 44, 24, stroke=INK2, sw=0.4)
+    s.arrow(27, 10, 41, 10, stroke=INK2, sw=0.4)
     return s
 
 
@@ -268,8 +269,8 @@ def ellipse_errors() -> SVG:
                 xs.append(float(b)); ys.append(max(float(mpmath.log10(e)), -12))
         ch.line(xs, ys, stroke=col, sw=0.8)
     s.text(ch.X(0.55), ch.Y(-1.2), "π(a + b)", size=5.4, weight=750, fill=INK2, family="tight")
-    s.text(ch.X(0.42), ch.Y(-5.2), "Ramanujan I", size=5.4, weight=750, fill=NAVY, family="tight")
-    s.text(ch.X(0.2), ch.Y(-8.6), "Ramanujan II", size=5.4, weight=750, fill=ACCENT_DEEP, family="tight")
+    s.text(ch.X(0.62), ch.Y(-4.9), "Ramanujan I", size=5.4, weight=750, fill=NAVY, family="tight")
+    s.text(ch.X(0.12), ch.Y(-9.4), "Ramanujan II", size=5.4, weight=750, fill=ACCENT_DEEP, family="tight")
     ch.labels("b ÷ a (1 = a circle)", "relative error", size=5.2)
     return s
 
@@ -313,7 +314,8 @@ def unit_exact() -> SVG:
         s.line(x, y, x, oy, stroke=ACCENT, sw=0.3, stroke_dasharray="1 0.7")
         s.dot(x, y, 1.1, fill=ACCENT_DEEP)
         s.text(x + 1.8, y - 1.2, lab, size=6, weight=750, family="serif", fill=INK)
-        s.text(ox + 14 * math.cos(a) + 1.2, oy - 14 * math.sin(a) + 1.6, rad, size=5.2, weight=750, fill=ACCENT_DEEP, family="serif")
+        b = math.radians(deg - 7.5)                                # just below its line
+        s.text(ox + 26 * math.cos(b), oy - 26 * math.sin(b) + 0.8, rad, size=5.6, anchor="middle", weight=750, fill=ACCENT_DEEP, family="serif")
     s.dot(ox + r, oy, 1.1, fill=NAVY); s.text(ox + r - 1, oy + 4.6, "(1, 0)", size=5.6, anchor="middle", family="serif")
     s.dot(ox, oy - r, 1.1, fill=NAVY); s.text(ox + 2, oy - r + 1.6, "(0, 1)", size=5.6, family="serif")
     return s

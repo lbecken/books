@@ -70,7 +70,7 @@ def period_amplitude() -> SVG:
     ch.line(xs, ys, stroke=ACCENT, sw=0.8)
     ch.line(xs, [1 + math.radians(x) ** 2 / 16 for x in xs], stroke=INK3, sw=0.5, stroke_dasharray="1.2 0.8")
     s.dot(ch.X(90), ch.Y(float(1 / mpmath.agm(1, mpmath.cos(mpmath.pi / 4)))), 1.1, fill=ACCENT)
-    s.text(ch.X(92), ch.Y(1.18) - 2, "90°: 18% slow", size=5.2, weight=750, fill=ACCENT_DEEP, family="tight")
+    s.text(ch.X(88), ch.Y(1.18) - 2.6, "90°: 18% slow", size=5.2, anchor="end", weight=750, fill=ACCENT_DEEP, family="tight")
     ch.labels("amplitude", "period ÷ small-swing period", size=5.2)
     return s
 
@@ -275,8 +275,9 @@ def blackbody() -> SVG:
         ch.line(xs, ys, stroke=col, sw=0.8)
         lam = 2.897771955e-3 / T * 1e9
         lab = f"{T:,} K" + (" (× 8)" if T == 3000 else "") + (": the Sun" if T == 5772 else "")
-        s.text(ch.X(min(lam, 2300)) + 2, ch.Y(B(lam * 1e-9, T) / peak * (8 if T == 3000 else 1)) - 1.2, lab, size=4.8, weight=750, fill=col,
-               family="tight")
+        ky = ch.y0 + {10000: 3, 5772: 7.6, 3000: 12.2}[T]          # a key in the empty top right corner
+        s.line(ch.X(1150), ky - 0.9, ch.X(1150) + 4, ky - 0.9, stroke=col, sw=0.8)
+        s.text(ch.X(1150) + 5.4, ky, lab, size=5, weight=750, fill=col, family="tight")
     ch.labels("wavelength (nm)", "brightness (relative)", size=5)
     return s
 
@@ -315,16 +316,17 @@ def can_curve() -> SVG:
     ro = (V / (2 * math.pi)) ** (1 / 3)
     ao = 2 * math.pi * ro * ro + 2 * V / ro
     s.dot(ch.X(ro), ch.Y(ao), 1.2, fill=ACCENT)
-    s.text(ch.X(ro) + 1.4, ch.Y(ao) - 2.4, f"r = {ro:.2f} cm, height = width", size=5, weight=750, fill=ACCENT_DEEP, family="tight")
+    s.line(ch.X(ro), ch.Y(ao) - 2, ch.X(ro), ch.Y(ao) - 7.6, stroke=ACCENT, sw=0.25)
+    s.text(ch.X(ro), ch.Y(ao) - 8.8, f"r = {ro:.2f} cm: height = width", size=5, anchor="middle", weight=750, fill=ACCENT_DEEP, family="tight")
     ch.labels("radius (cm)", "metal needed (cm²)", size=5)
     return s
 
 
 # ------------------------------------------------------------------ 8.9 Eratosthenes: shadows and the Earth's centre
 def eratosthenes() -> SVG:
-    W, H = 86, 66
+    W, H = 86, 65
     s = SVG(W, H)
-    cx, cy, R = 30, 44, 26
+    cx, cy, R = 36, 41.5, 19
     s.circle(cx, cy, R, fill="#cfe0ea", stroke=NAVY, sw=0.5)
     a1, a2 = math.radians(90), math.radians(90 + 18)        # angle exaggerated for clarity
     p1 = (cx + R * math.cos(a1), cy - R * math.sin(a1))
@@ -332,14 +334,14 @@ def eratosthenes() -> SVG:
     s.line(cx, cy, p1[0], p1[1] - 6, stroke=INK, sw=0.4)
     s.line(cx, cy, p2[0] + 6 * math.cos(a2), p2[1] - 6 * math.sin(a2), stroke=INK, sw=0.4)
     s.path(f"M{f(cx)} {f(cy - 8)} A8 8 0 0 0 {f(cx + 8 * math.cos(a2))} {f(cy - 8 * math.sin(a2))}", stroke=ACCENT, sw=0.6)
-    s.text(cx - 2.4, cy - 10, "7.2°", size=5.4, anchor="end", weight=800, fill=ACCENT_DEEP, family="tight")
-    for x in (p1[0] - 6, p1[0], p1[0] + 6, p2[0] - 8, p2[0] - 2):
-        s.arrow(x + 14, 2, x + 14, 12, stroke="#E0A800", sw=0.4)
-    s.text(p1[0] + 1.6, p1[1] - 7, "Syene: no shadow", size=5, weight=750, family="tight")
-    s.text(p2[0] - 2, p2[1] - 8, "Alexandria", size=5, anchor="end", weight=750, family="tight")
-    s.text(p2[0] - 2, p2[1] - 4, "shadow 7.2°", size=5, anchor="end", fill=ACCENT_DEEP, weight=700, family="tight")
-    s.text(64, 30, "sunlight:", size=5.2, weight=700, family="tight", fill="#A57900")
-    s.text(64, 34.4, "parallel rays", size=5.2, family="tight", fill="#A57900")
+    s.text(cx + 1.6, cy - 8, "7.2°", size=5.4, weight=800, fill=ACCENT_DEEP, family="tight")
+    for k in range(-2, 3):                                  # parallel rays, straight down on Syene
+        s.arrow(cx + 8 * k, 2, cx + 8 * k, 11.5, stroke="#E0A800", sw=0.4)
+    s.text(p1[0] + 2, p1[1] - 3, "Syene: no shadow", size=5, weight=750, family="tight")
+    s.text(p2[0] - 3.4, p2[1] - 5, "Alexandria", size=5, anchor="end", weight=750, family="tight")
+    s.text(p2[0] - 3.4, p2[1] - 1, "shadow 7.2°", size=5, anchor="end", fill=ACCENT_DEEP, weight=700, family="tight")
+    s.text(56, 6, "sunlight:", size=5.2, weight=700, family="tight", fill="#A57900")
+    s.text(56, 10, "parallel rays", size=5.2, family="tight", fill="#A57900")
     s.text(cx, H - 0.6, "angle drawn larger than life", size=4.6, anchor="middle", fill=INK3, family="tight")
     return s
 
@@ -405,7 +407,7 @@ def seked() -> SVG:
 
 # ------------------------------------------------------------------ 8.12 the sunflower model: seeds at the golden angle
 def golden_spiral() -> SVG:
-    W, H = 86, 64
+    W, H = 86, 68
     s = SVG(W, H)
     cx, cy = 43, 32
     ga = math.pi * (3 - math.sqrt(5))

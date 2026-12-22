@@ -50,8 +50,8 @@ def rc_rules() -> SVG:
     W, H = 174, 50
     s = SVG(W, H)
     pw = 42
-    titles = ["1. A line through two points", "2. A circle with a centre and a point on it",
-              "3. New points where lines and circles cross", "Squaring a rectangle"]
+    titles = ["1. Line through two points", "2. Circle: centre and point",
+              "3. New points at crossings", "Squaring a rectangle"]
     for i, t in enumerate(titles):
         x = i * (pw + 2.8)
         s.rect(x, 0, pw, H, fill=TINT, stroke="none", rx=1.2)
@@ -63,7 +63,7 @@ def rc_rules() -> SVG:
     s.dot(ax, ay, 0.9, fill=ACCENT); s.dot(bx, by, 0.9, fill=ACCENT)
     s.text(ax + 1.6, ay + 3.6, "A", size=6, weight=700, family="serif", italic=True)
     s.text(bx + 1.6, by + 3.6, "B", size=6, weight=700, family="serif", italic=True)
-    s.text(4, 46.6, "no measuring marks on the ruler", size=5, fill=INK2)
+    s.text(4, 46.6, "a ruler with no marks on it", size=5, fill=INK2)
     # panel 2
     ox = pw + 2.8
     c, p = (ox + 20, 28), (ox + 31, 21)
@@ -72,7 +72,7 @@ def rc_rules() -> SVG:
     s.line(c[0], c[1], p[0], p[1], stroke=INK3, sw=0.3, stroke_dasharray="1 0.6")
     s.dot(c[0], c[1], 0.9, fill=ACCENT); s.dot(p[0], p[1], 0.9, fill=ACCENT)
     s.text(c[0] - 1.6, c[1] + 4, "O", size=6, weight=700, family="serif", italic=True, anchor="end")
-    s.text(ox + 4, 46.6, "compasses: any centre, any point", size=5, fill=INK2)
+    s.text(ox + 4, 46.6, "any centre, any point", size=5, fill=INK2)
     # panel 3: two circles and a line, intersections marked
     ox = 2 * (pw + 2.8)
     c1, c2, rr = (ox + 16, 27), (ox + 27, 27), 10
@@ -95,7 +95,7 @@ def rc_rules() -> SVG:
         for sg in (-1, 1):
             xx = (-B + sg * math.sqrt(disc)) / (2 * A)
             s.dot(xx, 38 + m * (xx - ox - 3), 1.1, fill=ACCENT_DEEP)
-    s.text(ox + 4, 46.6, "that is all: no other tools allowed", size=5, fill=INK2)
+    s.text(ox + 4, 46.6, "no other tools allowed", size=5, fill=INK2)
     # panel 4: square a rectangle a x b with the semicircle on a + b
     ox = 3 * (pw + 2.8)
     a, b = 22, 9          # mm
@@ -111,10 +111,10 @@ def rc_rules() -> SVG:
     s.line(x0, base, x0 + a + b, base, stroke=INK, sw=0.4)
     h = math.sqrt(a * b)
     s.line(x0 + a, base, x0 + a, base - h, stroke=ACCENT_DEEP, sw=0.7)
-    s.text(x0 + a + 1.2, base - h / 2, "√(ab)", size=5.6, weight=700, fill=ACCENT_DEEP)
+    s.text(x0 + a + 1.2, base - h / 2 + 3, "√(ab)", size=5.6, weight=700, fill=ACCENT_DEEP)
     s.text(x0 + a / 2, base + 3.8, "a", size=5.6, anchor="middle", family="serif", italic=True)
     s.text(x0 + a + b / 2, base + 3.8, "b", size=5.6, anchor="middle", family="serif", italic=True)
-    s.text(ox + 4, 46.6, "a square of side √(ab) has the same area", size=5, fill=INK2)
+    s.text(ox + 4, 46.6, "square on √(ab): same area", size=5, fill=INK2)
     return s
 
 
@@ -218,7 +218,7 @@ def bill_journey() -> SVG:
              ("19 Jan", ["Canals", "committee"], ["passes it on", "to Education"]),
              ("2 Feb", ["Education", "committee"], ["recommends", "\"do pass\""]),
              ("5 Feb", ["House of", "Representatives"], ["passes it", "67 votes to 0"]),
-             ("11 Feb", ["Senate"], ["sends it to the", "Temperance committee"]),
+             ("11 Feb", ["Senate"], ["sends it to the", "Temperance", "committee"]),
              ("12 Feb", ["Senate", "debate"], ["postponed", "indefinitely"])]
     n = len(steps)
     w = (W - (n - 1) * 2.4) / n
@@ -334,7 +334,7 @@ def ramanujan_1913() -> SVG:
 
 # ------------------------------------------------------------------ decimals per term: Machin, Ramanujan, Chudnovsky
 def digits_race() -> SVG:
-    W, H = 86, 52
+    W, H = 86, 56
     s = SVG(W, H)
 
     def machin(n):
@@ -352,7 +352,7 @@ def digits_race() -> SVG:
         return 1 / (12 * t)
     series = [("Machin (1706)", machin, INK3), ("Ramanujan (1914)", ramanujan, ACCENT), ("Chudnovsky (1988)", chud, NAVY)]
     vals = {name: [correct_decimals(fn(n)) for n in range(1, 5)] for name, fn, _ in series}
-    ch = Chart(s, 10, 8, 72, 34, (0.4, 4.6), (0, 60))
+    ch = Chart(s, 10, 12, 72, 34, (0.4, 4.6), (0, 60))
     ch.grid(yticks=[0, 20, 40, 60], xticks=[1, 2, 3, 4], yfmt=str, xfmt=str, size=5.6)
     ch.labels("terms added", "correct decimals", size=5.6)
     bw = 4.2

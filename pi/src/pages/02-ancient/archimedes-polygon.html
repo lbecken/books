@@ -9,7 +9,7 @@
     <figure style="margin:5mm 0 1mm">
       <include src="@dg/archimedes-polygons.svg"/>
     </figure>
-    <p class="cap" style="max-width:150mm"><b>Closing the trap.</b> The circle (black) is always longer than the inside polygon (blue) and shorter than the outside one (orange). Each time the sides double, the two polygons squeeze closer to the circle. By 96 sides they are almost impossible to tell apart.</p>
+    <p class="cap" style="max-width:150mm"><b>Closing the trap.</b> The circle (black) is always longer than the inside polygon (dark blue) and shorter than the outside one (brown). Each time the sides double, the two polygons squeeze closer to the circle. By 96 sides they are almost impossible to tell apart.</p>
 
     <div class="grid" style="margin-top:4mm">
       <div class="c8 cols2" style="column-gap:var(--gut)">
@@ -43,7 +43,7 @@
         <div class="ev"><div class="yr">c. 250 BCE</div><div class="tx"><b>Archimedes</b>, Syracuse: 96 sides, π to 2 decimals.</div></div>
         <div class="ev"><div class="yr">263 CE</div><div class="tx"><b>Liu Hui</b>, China: 3,072 sides, π ≈ 3.1416.</div></div>
         <div class="ev"><div class="yr">c. 480</div><div class="tx"><b>Zu Chongzhi</b>, China: 7 decimals, a record for almost 1,000 years.</div></div>
-        <div class="ev"><div class="yr">1424</div><div class="tx"><b>al-Kashi</b>, Samarkand: 805,306,368 sides, 16 decimals.</div></div>
+        <div class="ev"><div class="yr">1424</div><div class="tx"><b>al-Kāshī</b>, Samarkand: 805,306,368 sides, 16 decimals.</div></div>
         <div class="ev"><div class="yr">1610</div><div class="tx"><b>Ludolph van Ceulen</b>, Leiden: 35 decimals, later carved on his gravestone.</div></div>
       </div>
     </div>
@@ -66,11 +66,11 @@
             <tr style="color:var(--ink-3)"><td class="num">3,072</td><td class="num mono">3.141592</td><td class="num mono">3.141594</td><td class="num mono">0.000002</td></tr>
           </tbody>
         </table>
-        <p class="cap" style="margin-top:1.6mm"><b>Perimeters for a circle 1 unit across.</b> Each line halves the side length and divides the trap's width by about four. The last line, with 3,072 sides, is how far Liu Hui went in China in 263 CE (see Part 3).</p>
+        <p class="cap" style="margin-top:1.6mm"><b>Perimeters for a circle 1 unit across.</b> Down to 96 sides, each line halves the side length and divides the trap's width by about four. The last line, five doublings later at 3,072 sides, is how far Liu Hui went in China in 263 CE (see Part 3).</p>
       </div>
       <div class="c5">
         <h3 style="margin-top:1mm">Zooming in on 3.14</h3>
-        <figure><include src="@dg/archimedes-numberline.svg"/></figure>
+        <figure class="fig-fill"><include src="@dg/archimedes-numberline.svg"/></figure>
         <p class="cap" style="margin-top:1mm">Archimedes' fractions (pale band) sit just outside the true 96&#8209;gon values (dark band). π is inside both.</p>
         <div class="stat" style="margin-top:4mm">
           <div class="num">½ mm</div>
@@ -86,7 +86,7 @@
             <p>The inside hexagon is made of six equilateral triangles, so each side equals the radius \(r\). Its perimeter is \(6r = 3d\), and the circle is longer, so \(\pi d > 3d\), giving \(\pi > 3\).</p>
             <p>For the outside hexagon, the right-angled triangle in the picture has an angle of 30°, so half a side is \(r\tan 30^\circ = r/\sqrt3\). The perimeter is \(12r/\sqrt3 = 2\sqrt3\,d\), so \(\pi < 2\sqrt3 \approx 3.464\).</p>
           </div>
-          <figure><include src="@dg/archimedes-hexagon.svg"/></figure>
+          <figure class="fig-fill"><include src="@dg/archimedes-hexagon.svg"/></figure>
         </div>
         <h3 style="margin-top:1.5mm">Doubling the sides <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
         <p>For a circle of diameter 1, let \(a_n = n\tan\frac{\pi}{n}\) and \(b_n = n\sin\frac{\pi}{n}\) be the outside and inside perimeters, so \(b_n < \pi < a_n\). The half-angle formulae give</p>
@@ -96,7 +96,7 @@
       <div class="c5 stack">
         <div class="box try">
           <div class="box-head">Try it: be Archimedes</div>
-          <p>Archimedes took months. A spreadsheet takes a minute.</p>
+          <p>Archimedes did it all by hand. A spreadsheet takes a minute.</p>
           <ol>
             <li>Type <span class="mono">6</span> in A1, <span class="mono">=2*SQRT(3)</span> in B1 and <span class="mono">3</span> in C1.</li>
             <li>In row 2 type <span class="mono">=2*A1</span>, <span class="mono">=2*B1*C1/(B1+C1)</span> and <span class="mono">=SQRT(B2*C1)</span>.</li>

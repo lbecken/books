@@ -9,7 +9,7 @@
     <div class="grid" style="margin-top:6mm;column-gap:7mm">
       <div class="c6">
         <figure class="fig-fill"><include src="@dg/p7-digits-million.svg"/></figure>
-        <p class="cap" style="margin-top:1mm"><b>The first million decimals.</b> Each digit appears within 0.5% of 100,000 times. (The bars start at 99,000, which magnifies the tiny differences; from zero they would look identical.)</p>
+        <p class="cap" style="margin-top:1mm"><b>The first million decimals.</b> Each digit appears within 0.5% of 100,000 times; the labels show how many more or fewer. (The bars start at 99,000, which magnifies the tiny differences; from zero they would look identical.)</p>
       </div>
       <div class="c6">
         <h3>What "normal" means</h3>
@@ -68,12 +68,12 @@
       </div>
 
       <div class="c7 box maths">
-        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span><span class="lvl uni">Beyond</span></span></div>
+        <div class="box-head"><span>The maths</span><span class="badges"><span class="lvl alevel">A level</span></span></div>
         <h3>A fair dice test <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
         <p>Statisticians compare observed counts \(O\) with expected counts \(E\) using</p>
         \[ \chi^2 = \sum \frac{(O - E)^2}{E}. \]
         <p>For the first million decimals, with \(E = 100\,000\) for each digit, \(\chi^2 = 5.51\). A fair ten-sided dice would give more than 16.9 only 5% of the time; 5.51 is completely ordinary.</p>
-        <h3 style="margin-top:2mm">Birthday odds <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <h3 style="margin-top:2mm">Birthday odds <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
         <p style="margin:0">A particular six-digit string has a 1 in a million chance at each position, so in \(N\) positions it appears with probability about \(1 - e^{-N/10^6}\): 63% for a million decimals, 99% for 4.6 million.</p>
       </div>
       <div class="c5 stack">

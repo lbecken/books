@@ -35,10 +35,7 @@
   --sans-tight: 'Inter Tight', 'Inter', Arial, sans-serif;
   --mono: 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
 
-  --fs-body: 9.4pt;
-  --lh-body: 13.4pt;
-  --fs-cap: 7.3pt;
-  --lh-cap: 9.9pt;
+  /* sizes that follow --fit are set per page in base.css (.page) */
 
   /* default accent (overridden per part) */
   --accent: #C8323F;

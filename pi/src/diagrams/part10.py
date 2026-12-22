@@ -275,7 +275,7 @@ def pendulum_graph() -> SVG:
     c.labels("length L (m)", "T² (s²)", size=6)
     c.line([0, 1.6], [0, 4 * math.pi ** 2 * 1.6 / g], stroke=ACCENT, sw=0.5)
     c.dots(Ls, T2, r=0.9, fill=NAVY)
-    s.text(c.X(0.55), c.Y(4.6), "gradient 4π² ÷ g = 4.02", size=6.2, weight=750, fill=ACCENT_DEEP, family="tight")
+    s.text(c.X(0.38), c.Y(4.9), "gradient 4π² ÷ g = 4.02", size=6.2, weight=750, fill=ACCENT_DEEP, family="tight")
     return s
 
 
@@ -360,8 +360,8 @@ def speed_chart() -> SVG:
         a239 = sum(mp.mpf((-1) ** k) / ((2 * k + 1) * mp.mpf(239) ** (2 * k + 1)) for k in range(n))
         xs4.append(n); ys4.append(correct(16 * a5 - 4 * a239))
     c.line(xs4, ys4, stroke=ACCENT_DEEP, sw=0.7)
-    for txt, x, y, col in (("Machin", 40, 27.5, ACCENT_DEEP), ("Archimedes", 70, 18.5, PART_COLOURS[2]),
-                          ("Leibniz", 2e5, 7.2, PART_COLOURS[0]), ("random points", 3e4, 0.8, PART_COLOURS[3])):
+    for txt, x, y, col in (("Machin", 62, 27.5, ACCENT_DEEP), ("Archimedes", 170, 17.5, PART_COLOURS[2]),
+                          ("Leibniz", 2e5, 6.4, PART_COLOURS[0]), ("random points", 6e2, 3.4, PART_COLOURS[3])):
         s.text(c.X(x), c.Y(y), txt, size=5.8, weight=750, fill=col, family="tight", anchor="middle")
     RESULTS["speed"] = (ys[-1], ys3[-1], ys4[-1])
     return s

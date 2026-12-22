@@ -44,8 +44,8 @@
             <li>For a circle of diameter 1, the circumference is π. The hexagon inside has perimeter 3 and the hexagon outside has perimeter 2√3 ≈ 3.464, so 3 &lt; π &lt; 3.464.</li>
             <li>Column A holds the number of sides, B the outside perimeter and C the inside perimeter. Type the first two rows:</li>
           </ol>
-          <div class="code" style="margin:2mm 0">A2: 6         B2: =2*SQRT(3)           C2: 3
-A3: =2*A2     B3: =2*B2*C2/(B2+C2)     C3: =SQRT(B3*C2)</div>
+          <div class="code" style="margin:2mm 0">A2: 6       B2: =2*SQRT(3)         C2: 3
+A3: =2*A2   B3: =2*B2*C2/(B2+C2)   C3: =SQRT(B3*C2)</div>
           <ol class="steps" start="3">
             <li>Fill row 3 down to row 12. Each new outside perimeter is the harmonic mean of the old pair; each new inside perimeter is the geometric mean of the new outside and the old inside. These are Archimedes' own doubling rules.</li>
             <li>A level: add a check column D2: <span style="font-family:var(--mono)">=A2*SIN(PI()/A2)</span>. It uses π, so it only checks.</li>

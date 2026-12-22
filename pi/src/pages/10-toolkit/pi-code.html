@@ -17,7 +17,7 @@ print(4 * total)
       </div>
       <div class="c6">
         <h3>2 · Random points <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
-        <p class="small" style="margin:0 0 2mm">Activity 9 on a computer. A million points give about three correct decimals.</p>
+        <p class="small" style="margin:0 0 2mm">Activity 9 on a computer. A million points usually give two correct decimals.</p>
         <div class="code">import random
 N = 1_000_000
 inside = 0
@@ -82,7 +82,8 @@ for _ in range(10):
     return total
 
 digits = 50
-pi = 16 * arctan_inv(5, digits) - 4 * arctan_inv(239, digits)
+pi = (16 * arctan_inv(5, digits)
+      - 4 * arctan_inv(239, digits))
 s = str(pi // 10**10)
 print(s[0] + "." + s[1:])
 <span class="o">3.14159265358979323846264338327950288419716939937510</span></div>
@@ -114,11 +115,11 @@ print(s[0] + "." + s[1:])
         <thead><tr><th>Series</th><th>Formula</th><th class="num">After 10 terms</th><th class="num">After 1,000 terms</th></tr></thead>
         <tbody>
           <tr><td>Leibniz</td><td>π = 4(1 − ⅓ + ⅕ − 1⁄7 + …)</td><td class="num">3.0418</td><td class="num">3.1406</td></tr>
-          <tr class="hl"><td>Nilakantha</td><td>π = 3 + 4⁄(2·3·4) − 4⁄(4·5·6) + 4⁄(6·7·8) − …</td><td class="num">3.14141</td><td class="num">3.141592653</td></tr>
+          <tr class="hl"><td>Nīlakaṇṭha</td><td>π = 3 + 4⁄(2·3·4) − 4⁄(4·5·6) + 4⁄(6·7·8) − …</td><td class="num">3.14141</td><td class="num">3.141592653</td></tr>
           <tr><td>Wallis</td><td>π⁄2 = (2⁄1 · 2⁄3)(4⁄3 · 4⁄5)(6⁄5 · 6⁄7)…</td><td class="num">3.0677</td><td class="num">3.1408</td></tr>
         </tbody>
       </table>
-      <div class="expect"><span class="lab">What to expect</span><p>Nilakantha wins easily, with nine correct decimals after 1,000 terms; Leibniz needs about 100,000 terms for five. Speed Leibniz up by averaging two neighbouring partial sums, then try Machin's formula: it is not even close.</p></div>
+      <div class="expect"><span class="lab">What to expect</span><p>Nīlakaṇṭha wins easily, with nine correct decimals after 1,000 terms; Leibniz first reads 3.14159 after about 136,000 terms. Speed Leibniz up by averaging two neighbouring partial sums, then try Machin's formula: it is not even close.</p></div>
     </div>
   </div>
 </article>
