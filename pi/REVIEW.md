@@ -4,12 +4,14 @@ Reviewed: `dist/pi.pdf`, 210 pages, commit `6434cbd`. Page numbers are the print
 
 > **Status, December 2026: applied.** The points in sections 1 to 3 have been dealt with in the source and `dist/pi.pdf` has been rebuilt (still 210 pages). In short:
 >
-> - **Errors**: all corrected. Van Roomen now has 15 decimals throughout. His 2³⁰ sides stay, because the book's research notes cite two sources for it, but other sources differ.
-> - **Type**: body text, boxes, captions and diagram labels are larger. On 22 full pages the text is a little smaller (up to 10%) than on the rest. Labels aim for at least 6.5 pt, not the 7 pt suggested here. A few on p36 (6.3 pt) and the punched-card digits on p79 (5.3 pt) are smaller.
+> - **Errors**: all corrected. Van Roomen now has 15 decimals throughout and 251,658,240 sides (p49), checked against a scan of his 1593 book, p. 97. The 2³⁰ found in many histories is wrong.
+> - **Type**: body text, boxes, captions and diagram labels are larger. On 22 full pages the text is a little smaller (up to 10%) than on the rest. Labels are at least 6.5 pt, apart from the punched-card digits on p79 (5.3 pt), which are part of the picture.
 > - **Layout**: the collisions listed are fixed, and so are others that turned up in a check of the diagrams.
 > - **Levels**: page 7 has "Where to start" routes, the contents list shows each topic's levels, and the badges are corrected.
-> - **Not done**: most of the optional trims in section 4, and new KS3 material. Some pages still have white space.
+> - **New for KS3**: eleven "Try it" boxes with a KS3 badge, on pp25, 43, 102, 109, 117, 119, 121, 128, 132, 141 and 153, and a number hunt for √2 on p19.
+> - **Trims**: the proof that √2 is irrational is now only on p120, and p25 mentions the 14 m gap only in its diagram. The other repeats in section 4 stay.
 > - **Also fixed**: the random-points program on p188 runs correctly, but a million points give about two correct decimals, not three as the page said.
+> - **Left as it is**: some white space, mostly on reference pages and between blocks.
 
 ## Verdict
 

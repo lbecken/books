@@ -575,8 +575,9 @@ Each entry follows the same template:
   - Archimedes' method with polygons of **2³⁰ sides** (MacTutor; Gourdon).
   - The DSB (Encyclopedia.com) instead says he used the side of a **251,658,240-gon** (= 15 × 2²⁴).
   - In *Ideae mathematicae pars prima* (Antwerp, 1593).
+  - **Settled from the book itself** (p. 97, scan bub_gb_qinevzxnHFoC, Internet Archive): the table for the inscribed polygon gives the index "2.5165.8240", so **251,658,240 sides**, and the value 3.1415 9265 3589 7930, right to 15 decimals. 2³⁰ is wrong.
 - **Anecdote:** In the same book he challenged "mathematicians all over the world" to solve an equation of degree 45. When the Dutch ambassador boasted that no Frenchman could solve it, Henri IV asked Viète, who solved it by seeing that it was a trigonometric identity, and published in 1595. The two became friends (MacTutor).
-- **Confidence:** [verified] for 1593 and 15–16 decimals. The polygon size is [commonly stated but disputed].
+- **Confidence:** [verified] for 1593 and 15–16 decimals. The polygon size is [verified] in the 1593 book; 2³⁰ is a common error.
 - **Sources:**
   - https://mathshistory.st-andrews.ac.uk/Biographies/Roomen/
   - https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/roomen-adriaan-van
@@ -1200,7 +1201,7 @@ Each entry follows the same template:
 | 1424 | al-Kāshī, Samarkand | 3×2²⁸-gon | 3.14159265358979325 | 16 | ≈ 1 × 10⁻¹⁷ |
 | 1573 | Valentin Otho | 355/113 | 3.14159292… | 6 | +2.7 × 10⁻⁷ |
 | 1593 | Viète | 393,216-gon | 3.1415926535–7 | 9 | – |
-| 1593 | van Roomen | 2³⁰-gon (disputed) | – | 15 (16 claimed) | – |
+| 1593 | van Roomen | 251,658,240-gon | – | 15 (16 claimed) | – |
 | 1596 | van Ceulen | – | – | 20 | – |
 | 1615 / 1621 | van Ceulen (posthumous) | 2⁶²-gon | – | 33 / 35 | – |
 | 1621 | Snell | 2³⁰-gon plus refinements | – | 34 | – |
@@ -1304,7 +1305,7 @@ Wording is as given in the cited source or translation. Check the translation's 
 8. Bellard's formula speed claim, from his own page only.
 9. Newton's exact π digit count (15 vs 16) and date (1665–66 vs 1671).
 10. Ptolemy's chord-table derivation of 377/120. It is a plausible modern explanation; I have not checked the *Almagest* myself.
-11. Van Roomen's polygon (2³⁰ vs 15 × 2²⁴) and van Ceulen's 1596 polygon (15 × 2³¹ vs 60 × 2³³). Sources disagree.
+11. Van Roomen's polygon (settled: 15 × 2²⁴, see 8.4) and van Ceulen's 1596 polygon (15 × 2³¹ vs 60 × 2³³). Sources disagree.
 12. Vega's 1789 and 1794 digit counts. Sources disagree.
 13. Whether Guinness separately certified the 2019, 2021 or 2022 records. I verified Guinness certification only for 2025 (300T) and 2025 (314T).
 14. The title of Lindemann's 1882 Berlin Sitzungsberichte announcement, "Über die Ludolph'sche Zahl" (from MacTutor only).

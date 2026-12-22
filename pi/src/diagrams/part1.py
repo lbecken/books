@@ -353,7 +353,7 @@ if __name__ == "__main__":
 def same_perimeter() -> SVG:
     """Four shapes with the same perimeter (12 units): the circle encloses the most."""
     u = 3.2  # mm per unit
-    W, H = 66, 40
+    W, H = 71, 40
     s = SVG(W, H)
     shapes = []
     # triangle side 4, square side 3, hexagon side 2, circle r = 12 / (2 pi)

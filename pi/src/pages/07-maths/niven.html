@@ -25,7 +25,7 @@
       </div>
       <div class="c4 stack">
         <div class="margin-note"><b>Why this \(f\)?</b> It is zero at both ends, 0 and π, and positive in between, and every derivative has whole-number values at the ends. Those two facts are all the proof needs.</div>
-        <div class="margin-note"><b>Proof by contradiction</b> is the same method as the famous proof that √2 is irrational: assume it is a fraction and reach something impossible.</div>
+        <div class="margin-note"><b>Proof by contradiction</b> is also how the warm-up below works: assume a number is a fraction and reach something impossible.</div>
         <div class="who" style="grid-template-columns:1fr">
           <div><div class="name">Ivan Niven</div><div class="dates">1915–1999 · Canada, USA</div></div>
           <div style="margin-top:1mm">Number theorist at the University of Oregon. His 1947 proof filled a single page of the <i>Bulletin of the American Mathematical Society</i>.</div>
@@ -35,9 +35,11 @@
 
     <div class="grid" style="margin-top:6mm">
       <div class="c7 box maths">
-        <div class="box-head"><span>Warm-up</span><span class="badges"><span class="lvl alevel">A level</span></span></div>
-        <h3>Why log<sub>10</sub> 2 is not a fraction <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
-        <p style="margin:0">Suppose \(\log_{10}2 = \frac ab\), with \(a\) and \(b\) positive whole numbers. Then \(10^{a/b} = 2\), so \(10^a = 2^b\). But \(10^a\) ends in 0, while the powers of 2 end in 2, 4, 8, 6, 2, 4, 8, 6, … and never in 0: contradiction. The proof that √2 is irrational (<a class="ref" href="#never-ends-2"></a>) works in the same way, and so does the proof for π, with much cleverer machinery.</p>
+        <div class="box-head"><span>Warm-up</span><span class="badges"><span class="lvl gcse">GCSE</span><span class="lvl alevel">A level</span></span></div>
+        <h3>Why √2 is irrational <span class="lvl gcse" style="transform:scale(.85)">GCSE</span></h3>
+        <p>Suppose \(\sqrt2 = \tfrac{a}{b}\) in lowest terms. Then \(a^2 = 2b^2\), so \(a^2\) is even, so \(a\) is even: \(a = 2c\). Then \(4c^2 = 2b^2\), so \(b^2 = 2c^2\) and \(b\) is even too. But then \(\tfrac ab\) was not in lowest terms: contradiction.</p>
+        <h3 style="margin-top:2mm">Why log<sub>10</sub> 2 is not a fraction <span class="lvl alevel" style="transform:scale(.85)">A level</span></h3>
+        <p style="margin:0">Suppose \(\log_{10}2 = \frac ab\), with \(a\) and \(b\) positive whole numbers. Then \(10^{a/b} = 2\), so \(10^a = 2^b\). But \(10^a\) ends in 0, while the powers of 2 end in 2, 4, 8, 6, 2, 4, 8, 6, … and never in 0: contradiction. The proof for π works in the same way, with much cleverer machinery.</p>
       </div>
       <div class="c5">
         <h3 style="margin-bottom:2.4mm">Four proofs about π</h3>
@@ -112,5 +114,10 @@
         <p style="margin:0">Take \(n = 1\), so \(f(x) = x(a - bx)\) and \(F = f - f''\). Work out \(F'' + F\) by hand and check that it equals \(f\). Then try \(n = 2\).</p>
       </div>
     </div>
+
+    <div class="box try" style="margin-top:6mm">
+        <div class="box-head"><span>Try it: your first proof by contradiction</span><span class="lvl ks3">KS3</span></div>
+        <p style="margin:0">Suppose someone says they know the biggest whole number. Add 1 to it: now you have a bigger one, so theirs was not the biggest after all. Whatever number they say, this always works, so there is no biggest whole number. Now prove in the same way that there is no smallest fraction above zero. (Hint: halve it.)</p>
+      </div>
   </div>
 </article>

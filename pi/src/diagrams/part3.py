@@ -75,9 +75,9 @@ CHINA = [
 
 
 def china_chart() -> SVG:
-    W, H = 100, 58
+    W, H = 100, 66
     s = SVG(W, H)
-    ch = Chart(s, 12, 5, 84, 42, (-20, 520), (2.98, 3.2))
+    ch = Chart(s, 12, 5, 84, 50, (-20, 520), (2.98, 3.2))
     ch.grid(yticks=[3.0, 3.05, 3.1, 3.15, 3.2], xticks=[0, 100, 200, 300, 400, 500], yfmt=lambda v: f"{v:.2f}", xfmt=lambda v: f"{v} CE" if v else "0", size=5.8)
     ch.labels("year", "value used for π", size=6)
     ch.hline(math.pi, stroke=ACCENT, sw=0.45, dash="1.2 0.8")
@@ -87,7 +87,10 @@ def china_chart() -> SVG:
         s.dot(x, y, 1.2, fill=NAVY)
         dy = -2.2 if name not in ("Liu Hui", "Zu Chongzhi") else 4.2
         anchor = "start" if yr < 400 else "end"
-        s.text(x + (1.8 if anchor == "start" else -1.8), y + dy, name, size=5.8, anchor=anchor, weight=650)
+        dx = 1.8 if anchor == "start" else -1.8
+        if name.startswith("Zhang"):                          # centred over its dot, clear of Wang Fan
+            anchor, dx, dy = "middle", 0, -4.4
+        s.text(x + dx, y + dy, name, size=6.6, anchor=anchor, weight=650)
     return s
 
 
