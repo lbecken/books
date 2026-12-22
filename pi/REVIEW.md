@@ -9,6 +9,7 @@ Reviewed: `dist/pi.pdf`, 210 pages, commit `6434cbd`. Page numbers are the print
 > - **Layout**: the collisions listed are fixed, and so are others that turned up in a check of the diagrams.
 > - **Levels**: page 7 has "Where to start" routes, the contents list shows each topic's levels, and the badges are corrected.
 > - **New for KS3**: eleven "Try it" boxes with a KS3 badge, on pp25, 43, 102, 109, 117, 119, 121, 128, 132, 141 and 153, and a number hunt for √2 on p19.
+> - **KS3 badges**: 27 older "Try it" activities that need only Years 7 to 9 maths now carry the badge too, and the contents list shows it.
 > - **Trims**: the proof that √2 is irrational is now only on p120, and p25 mentions the 14 m gap only in its diagram. The other repeats in section 4 stay.
 > - **Also fixed**: the random-points program on p188 runs correctly, but a million points give about two correct decimals, not three as the page said.
 > - **Left as it is**: some white space, mostly on reference pages and between blocks.
