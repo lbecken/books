@@ -9,7 +9,7 @@ Reviewed: `dist/pi.pdf`, 210 pages, commit `6434cbd`. Page numbers are the print
 > - **Layout**: the collisions listed are fixed, and so are others that turned up in a check of the diagrams.
 > - **Levels**: page 7 has "Where to start" routes, the contents list shows each topic's levels, and the badges are corrected.
 > - **Not done**: most of the optional trims in section 4, and new KS3 material. Some pages still have white space.
-> - **Also fixed**: the random-points program on p189 runs correctly, but a million points give about two correct decimals, not three as the page said.
+> - **Also fixed**: the random-points program on p188 runs correctly, but a million points give about two correct decimals, not three as the page said.
 
 ## Verdict
 
